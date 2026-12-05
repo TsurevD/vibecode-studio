@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeCode Studio — Коммерческий вайбкодинг, 10 ИИ-моделей и экосистема Google</title>
+  <meta name="description" content="Интерактивный атлас 42 инструментов Google AI, Cloud, разработки и маркетинга: 4 трека обучения с прогрессом, калькулятор стоимости Gemini 4, матрица бесплатных лимитов и радар отключений." />
+  <meta property="og:title" content="Google AI Ecosystem Explorer — 42 инструмента Google AI и Cloud" />
+  <meta property="og:description" content="Сравнение сервисов Google, 4 трека обучения, калькулятор токенов Gemini 4 и бесплатные альтернативы для MVP." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Google AI Ecosystem Explorer" />
+  <meta name="twitter:description" content="Интерактивная карта 42 инструментов Google AI, Cloud и разработки с проверенными бесплатными лимитами." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Google AI Ecosystem Explorer",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "description": "Интерактивная база знаний и система сравнения 42 инструментов Google AI, Google Cloud, разработки и маркетинга с 4 треками обучения и калькулятором стоимости.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "В чём разница между Google AI Studio и Google Antigravity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google AI Studio — веб-песочница для тестирования отдельных промптов Gemini 4 и выпуска API-ключей, а Google Antigravity — полноценная агентная среда разработки (IDE и CLI) для работы со всем проектом, тестами, Git и браузером."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Где получить бесплатные GPU от Google для обучения и тестов моделей?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kaggle предоставляет стабильную бесплатную квоту от 30 часов в неделю на NVIDIA T4 x2 и около 20 часов TPU, а Google Colab Free даёт доступ к T4 при наличии свободных ресурсов."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261205-8" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge">V</div>
+          <div>
+            <h1>VibeCode Studio</h1>
+            <p class="subtitle">Коммерческий вайбкодинг и ИИ Google · 10 моделей, шаблоны, смета и Antigravity · Обновлено: <span id="meta-updated">2026-12-05</span></p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-quick-search" class="btn btn-outline" type="button" title="Быстрый поиск (Ctrl+K)">
+            Поиск <code>Ctrl+K</code>
+          </button>
+          <button id="btn-compare-tray" class="btn btn-outline" type="button" title="Открыть выбранные инструменты в сравнении">
+            <span>Сравнить (<span id="compare-count">0</span>/3)</span>
+          </button>
+          <button id="btn-theme-toggle" class="btn btn-outline" type="button" title="Переключить тему оформления">
+            Тёмная тема
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Основные разделы">
+        <button class="nav-tab active" data-view="map" type="button">1. Старт</button>
+        <button class="nav-tab" data-view="rivals" type="button">2. Модели и цены</button>
+        <button class="nav-tab" data-view="vibecoding" type="button">3. Проекты и продажа</button>
+        <button class="nav-tab" data-view="agy-commands" type="button">4. Antigravity</button>
+        <button class="nav-tab" data-view="catalog" type="button">5. Экосистема Google</button>
+      </nav>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <!-- 1. С чего начать (простой старт) -->
+      <section id="view-map" class="view active"></section>
+
+      <!-- 2. Объективное сравнение 10 моделей и сервисов -->
+      <section id="view-rivals" class="view"></section>
+
+      <!-- 3. Вайбкодинг качественно и законная продажа клиентам -->
+      <section id="view-vibecoding" class="view"></section>
+
+      <!-- 4. Полный справочник команд Antigravity -->
+      <section id="view-agy-commands" class="view"></section>
+
+      <!-- 4. Интерактивные треки обучения -->
+      <section id="view-learn" class="view"></section>
+
+      <!-- 4. Каталог с поиском и фильтрами -->
+      <section id="view-catalog" class="view"></section>
+
+      <!-- 5. Сравнения (сценарные таблицы + интерактивный выбор) -->
+      <section id="view-compare" class="view"></section>
+
+      <!-- 6. Схема взаимосвязей -->
+      <section id="view-graph" class="view"></section>
+
+      <!-- 7. Калькулятор и матрица стоимости -->
+      <section id="view-matrix" class="view"></section>
+
+      <!-- 8. Что использовать для моей задачи? -->
+      <section id="view-wizard" class="view"></section>
+
+      <!-- 9. Раздел новых инструментов и обновлений -->
+      <section id="view-updates" class="view"></section>
+    </main>
+
+    <footer class="footer">
+      <div>AI-KNOWLEDGE-BASE · Верифицировано по официальным источникам (<code>SOURCES.md</code>) · Факты отделены от экспертных оценок</div>
+    </footer>
+  </div>
+
+  <!-- Модальная карточка инструмента (12 пунктов) -->
+  <div id="tool-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Модальный быстрый поиск Ctrl+K -->
+  <div id="quick-search-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Быстрый поиск">
+    <div class="modal-dialog" style="max-width: 680px;">
+      <button id="qs-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
+      <h3 style="margin:0 0 10px;">Быстрый поиск по инструментам и шагам обучения</h3>
+      <input id="qs-input" class="qs-input" type="search" placeholder="Введите название, задачу или лимит (например: BigQuery, GPU, Ollama, JSON)..." />
+      <div id="qs-results" class="qs-results"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data/ecosystem-meta.js?v=20261205-5"></script>
+  <script src="data/tools-part1.js?v=20261205-5"></script>
+  <script src="data/tools-part2.js?v=20261205-5"></script>
+  <script src="data/learning-and-calc.js?v=20261205-5"></script>
+  <script src="data/rivals-comparison.js?v=20261205-5"></script>
+  <script src="data/vibecoding-toolkit.js?v=20261205-5"></script>
+  <script src="data/antigravity-commands.js?v=20261205-5"></script>
+  <script src="core/state.js?v=20261205-5"></script>
+  <script src="views/home-view.js?v=20261205-8"></script>
+  <script src="views/rivals-view.js?v=20261205-5"></script>
+  <script src="views/vibecoding-view.js?v=20261205-5"></script>
+  <script src="views/antigravity-commands-view.js?v=20261205-5"></script>
+  <script src="views/catalog-views.js?v=20261205-5"></script>
+  <script src="views/wizard-view.js?v=20261205-5"></script>
+  <script src="views/analytics-views.js?v=20261205-5"></script>
+  <script src="views/updates-view.js?v=20261205-5"></script>
+  <script src="app.js?v=20261205-5"></script>
+</body>
+</html>

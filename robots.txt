@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tsurevd.github.io/vibecode-studio/sitemap.xml
