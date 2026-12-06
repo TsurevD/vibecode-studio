@@ -153,6 +153,20 @@
       )
       .join("");
 
+    const maxCatCount = Math.max(1, ...META.categories.map((c) => TOOLS.filter((t) => t.categoryId === c.id).length));
+    const ecoBarsHtml = META.categories
+      .map((cat) => {
+        const count = TOOLS.filter((t) => t.categoryId === cat.id).length;
+        const pct = Math.round((count / maxCatCount) * 100);
+        return `
+          <button class="eco-bar-row" type="button" data-go-cat="${esc(cat.id)}">
+            <span class="eco-bar-label"><span class="dot" style="background:${cat.color}"></span>${esc(cat.shortName || cat.name)}</span>
+            <span class="eco-bar-track"><span class="eco-bar-fill" style="width:${pct}%;background:${cat.color};"></span></span>
+            <strong class="eco-bar-val">${count}</strong>
+          </button>`;
+      })
+      .join("");
+
     document.getElementById("view-map").innerHTML = `
       <section class="hero-editorial">
         <div class="hero-main">
@@ -160,29 +174,35 @@
           <h2>От выбора ИИ-модели до платной сдачи проекта клиенту</h2>
           <p class="hero-lead">Всё собрано по логике реальной работы: сначала выбираете модель и считаете бюджет, затем берёте готовый SPEC и смету, работаете по шпаргалке Antigravity и проверяете хостинг/обновления Google.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary" type="button" data-go-view="vibecoding">Открыть шаблоны и расчёт сделки</button>
+            <button class="btn btn-primary" type="button" data-go-view="quest">Пройти квест по ИИ-моделям</button>
             <button class="btn btn-outline" type="button" data-go-view="rivals">Сравнить 10 ИИ-моделей</button>
-            <button class="btn btn-outline" type="button" data-go-view="agy-commands">Команды Antigravity</button>
+            <button class="btn btn-outline" type="button" data-go-view="vibecoding">Шаблоны и смета</button>
+          </div>
+          <div class="hero-mini-kpis" aria-label="Сводка сервиса">
+            <div class="hero-mini-kpi"><strong>10</strong><span>ИИ-моделей</span></div>
+            <div class="hero-mini-kpi"><strong>${TOOLS.length}</strong><span>сервисов Google</span></div>
+            <div class="hero-mini-kpi"><strong>38</strong><span>команд Antigravity</span></div>
+            <div class="hero-mini-kpi"><strong>₪ / $</strong><span>смета Fiverr · Upwork · IL</span></div>
           </div>
         </div>
-        <aside class="hero-stats-card" aria-label="Сводка сервиса">
-          <div class="hero-stat-item">
-            <span class="hero-stat-num">10</span>
-            <span class="hero-stat-lbl">ИИ-моделей с честным рейтингом</span>
+        <div class="hero-visual-frame">
+          <img src="assets/hero-studio.jpg" alt="VibeCode Studio — архитектура коммерческого вайбкодинга" loading="eager" />
+        </div>
+      </section>
+
+      <section class="visual-banner-card quest-promo-card">
+        <div class="visual-banner-media">
+          <img src="assets/quest-arena.jpg" alt="Квест по ИИ-моделям 2026" loading="lazy" />
+        </div>
+        <div class="visual-banner-copy">
+          <span class="hero-kicker">Новое · Интерактивный тренажёр на реальных данных дек. 2026</span>
+          <h3 style="margin:6px 0 8px;font-size:21px;">Квест: Архитектор ИИ-стека 2026 (7 боевых миссий)</h3>
+          <p>Проверьте себя в 7 реальных задачах — от финтеха под строгим NDA и MVP за $0 до массового API на 500k отзывов и офлайн-клиники. В конце — ваш ранг (S/A/B/C) и визуальный радар навыков.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn btn-primary" type="button" data-go-view="quest">Запустить квест →</button>
+            <button class="btn btn-outline" type="button" data-go-view="rivals">Смотреть карту 10 моделей</button>
           </div>
-          <div class="hero-stat-item">
-            <span class="hero-stat-num">${TOOLS.length}</span>
-            <span class="hero-stat-lbl">сервисов Google (включая Stitch)</span>
-          </div>
-          <div class="hero-stat-item">
-            <span class="hero-stat-num">38</span>
-            <span class="hero-stat-lbl">команд чата и CLI Antigravity</span>
-          </div>
-          <div class="hero-stat-item">
-            <span class="hero-stat-num">₪ / $</span>
-            <span class="hero-stat-lbl">смета с рынком Fiverr, Upwork, IL</span>
-          </div>
-        </aside>
+        </div>
       </section>
 
       <div class="workflow-steps-bar" aria-label="Маршрут коммерческого вайбкодинга">
@@ -250,8 +270,19 @@
       </div>
 
       <h3 class="section-title-sm">2. Четыре главных инструмента Google, с которых стоит начать</h3>
-      <p class="section-sub-sm">Все 42 сервиса учить не нужно — в 90% случаев достаточно этих четырёх.</p>
+      <p class="section-sub-sm">Все ${TOOLS.length} сервисов учить не нужно — в 90% случаев достаточно этих четырёх.</p>
       <div class="starter-grid">${starterHtml}</div>
+
+      <div class="panel" style="margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;">Визуальный срез экосистемы Google AI (${TOOLS.length} сервисов по 8 категориям)</h3>
+            <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Нажмите на любую полосу, чтобы сразу открыть эту категорию в каталоге.</p>
+          </div>
+          <button class="btn btn-sm btn-outline" type="button" data-go-view="graph">Открыть граф связей →</button>
+        </div>
+        <div class="eco-bars-chart">${ecoBarsHtml}</div>
+      </div>
 
       <details class="details-box">
         <summary>
@@ -275,6 +306,13 @@
       btn.addEventListener("click", () => {
         state.startTaskId = btn.dataset.startTask;
         renderMapView();
+      });
+    });
+
+    document.querySelectorAll("[data-go-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.category = btn.dataset.goCat;
+        if (typeof ctx.switchView === "function") ctx.switchView("catalog");
       });
     });
   }

@@ -190,16 +190,20 @@
 
     document.getElementById("view-vibecoding").innerHTML = `
       ${sectionSubnavHtml("projects", "vibecoding")}
-      <div class="section-header">
-        <div>
+      <section class="visual-banner-card">
+        <div class="visual-banner-copy">
+          <span class="hero-kicker">Коммерческая сдача · От SPEC до оплаты</span>
           <h2>Вайбкодинг клиентам: станок, экономика сделки и закон</h2>
-          <p>Боевые шаблоны в репозиторий, расчёт маржи заказа, топ-7 ловушек, чеклист качества и юридически чистая продажа</p>
+          <p>Боевые шаблоны в репозиторий, расчёт маржи заказа в ₪ / $, топ-7 ловушек, чеклист качества и юридически чистая продажа.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn btn-primary" type="button" data-go-view="quest">Проверить навыки в квесте</button>
+            <button class="btn btn-outline" type="button" data-go-view="learn">4 трека практики →</button>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-outline" type="button" data-go-view="rivals">Рейтинг 10 моделей</button>
-          <button class="btn btn-outline" type="button" data-go-view="learn">4 трека практики →</button>
+        <div class="visual-banner-media">
+          <img src="assets/vibe-workflow.jpg" alt="Пайплайн коммерческого вайбкодинга от прототипа до деплоя" loading="lazy" />
         </div>
-      </div>
+      </section>
 
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
