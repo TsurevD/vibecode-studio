@@ -7,51 +7,82 @@
   const { RIVALS, toolById, state, esc, ndaBadgeClass, sectionSubnavHtml, nextStepBannerHtml } = ctx;
 
   function renderModelsScatterSvg(providers, activeFilter) {
-    const W = 760;
-    const H = 310;
-    const padL = 56;
-    const padR = 28;
-    const padT = 26;
-    const padB = 46;
+    const W = 880;
+    const H = 370;
+    const padL = 64;
+    const padR = 138;
+    const padT = 52;
+    const padB = 48;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
 
-    const toX = (val) => padL + ((Math.max(4, Math.min(10, val)) - 4) / 6) * plotW;
-    const toY = (val) => padT + plotH - ((Math.max(4, Math.min(10, val)) - 4) / 6) * plotH;
+    const minX = 5.0;
+    const maxX = 10.0;
+    const minY = 7.5;
+    const maxY = 10.0;
 
-    const gridLines = [4, 5, 6, 7, 8, 9, 10]
+    const toX = (val) => padL + ((Math.max(minX, Math.min(maxX, val)) - minX) / (maxX - minX)) * plotW;
+    const toY = (val) => padT + plotH - ((Math.max(minY, Math.min(maxY, val)) - minY) / (maxY - minY)) * plotH;
+
+    const xTicks = [5, 6, 7, 8, 9, 10]
       .map((v) => {
         const x = toX(v);
-        const y = toY(v);
         return `
           <line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1" />
+          <text x="${x.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11.5" font-weight="500" fill="var(--text-muted)">${v}</text>`;
+      })
+      .join("");
+
+    const yTicks = [7.5, 8.0, 8.5, 9.0, 9.5, 10.0]
+      .map((v) => {
+        const y = toY(v);
+        return `
           <line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + plotW}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1" />
-          <text x="${x.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${v}</text>
-          <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--text-muted)">${v}</text>`;
+          <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="500" fill="var(--text-muted)">${v.toFixed(1)}</text>`;
       })
       .join("");
 
     const midX = toX(7.5);
-    const midY = toY(7.8);
+    const midY = toY(8.6);
+
+    const LABEL_LAYOUT = {
+      claude: { text: "Claude · 9.7", dx: 16, dy: 4, anchor: "start" },
+      chatgpt: { text: "ChatGPT · 9.3", dx: 0, dy: -15, anchor: "middle" },
+      manus: { text: "Manus · 7.8", dx: 0, dy: -15, anchor: "middle" },
+      grok: { text: "Grok + Build · 8.2", dx: 0, dy: -15, anchor: "middle" },
+      kimi: { text: "Kimi · 8.4", dx: 0, dy: -15, anchor: "middle" },
+      google: { text: "Google AI · 9.0", dx: -22, dy: -14, anchor: "end", line: true },
+      deepseek: { text: "DeepSeek · 8.9", dx: 18, dy: -6, anchor: "start", line: true },
+      qwen: { text: "Qwen 3 · 8.8", dx: -22, dy: 20, anchor: "end", line: true },
+      openrouter: { text: "OpenRouter / Groq · 8.0", dx: -22, dy: -10, anchor: "end", line: true },
+      ollama: { text: "Ollama · 7.9", dx: 18, dy: 6, anchor: "start", line: true }
+    };
 
     const points = providers
-      .map((p, idx) => {
-        const r = p.ratings || { code: 7, value: 7, overallVibe: 7 };
+      .map((p) => {
+        const r = p.ratings || { code: 8, value: 8 };
         const isBest = activeFilter !== "all" && Array.isArray(p.bestFor) && p.bestFor.includes(activeFilter);
         const isDimmed = activeFilter !== "all" && !isBest;
-        const jx = ((idx % 3) - 1) * 5;
-        const jy = (((idx + 1) % 3) - 1) * 5;
-        const cx = toX(r.value || 7) + jx;
-        const cy = toY(r.code || 7) + jy;
+        const cx = toX(r.value || 8);
+        const cy = toY(r.code || 8);
         const color = p.ndaLevel === "safe" ? "#15803d" : p.ndaLevel === "paid_only" ? "#1d4ed8" : "#d97706";
-        const shortName = String(p.name || "").split("(")[0].trim().slice(0, 18);
-        const labelY = cy < padT + 26 ? cy + 20 : cy - 12;
-        const anchor = cx > W - 110 ? "end" : cx < padL + 80 ? "start" : "middle";
+        const cfg = LABEL_LAYOUT[p.id] || {
+          text: `${String(p.name || "").split("(")[0].trim()} · ${(r.code || 0).toFixed(1)}`,
+          dx: 0,
+          dy: -14,
+          anchor: "middle"
+        };
+        const lx = cx + cfg.dx;
+        const ly = cy + cfg.dy;
+        const lineEndX = cfg.anchor === "end" ? lx + 4 : cfg.anchor === "start" ? lx - 4 : lx;
+        const lineEndY = ly - 3;
+
         return `
-          <g style="opacity:${isDimmed ? "0.26" : "1"};transition:opacity .2s;">
+          <g data-jump-rival="${esc(p.id)}" style="opacity:${isDimmed ? "0.24" : "1"};cursor:pointer;transition:opacity .2s;">
+            ${cfg.line ? `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${lineEndX.toFixed(1)}" y2="${lineEndY.toFixed(1)}" stroke="${color}" stroke-opacity="0.55" stroke-width="1.3" />` : ""}
             ${isBest ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="15" fill="${color}" fill-opacity="0.18" />` : ""}
-            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isBest ? "8" : "6.5"}" fill="${color}" stroke="var(--bg-card)" stroke-width="2" />
-            <text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="${isBest ? "700" : "600"}" fill="var(--text)">${esc(shortName)}</text>
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isBest ? "8" : "6.8"}" fill="${color}" stroke="var(--bg-card)" stroke-width="2.2" />
+            <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${cfg.anchor}" font-size="12" font-weight="${isBest ? "750" : "650"}" paint-order="stroke" stroke="var(--bg-card)" stroke-width="4" stroke-linejoin="round" fill="var(--text)">${esc(cfg.text)}</text>
           </g>`;
       })
       .join("");
@@ -61,7 +92,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
           <div>
             <h3 style="margin:0;">Карта позиционирования: Сила в коде vs Выгода и $0</h3>
-            <p style="margin:3px 0 0;font-size:13.5px;color:var(--text-muted);">Выше — круче пишет код. Правее — дешевле тарифы и щедрее бесплатные лимиты.</p>
+            <p style="margin:3px 0 0;font-size:13.5px;color:var(--text-muted);">Выше — круче пишет код (шкала 7.5–10). Правее — дешевле тарифы и щедрее бесплатные лимиты (5–10). Клик по точке открывает карточку.</p>
           </div>
           <div class="scatter-legend">
             <span><i style="background:#15803d;"></i> NDA безопасно</span>
@@ -72,13 +103,14 @@
         <div class="scatter-chart-wrap">
           <svg viewBox="0 0 ${W} ${H}" class="scatter-svg" role="img" aria-label="Карта 10 ИИ-моделей: сила в коде против цены">
             <rect x="${midX.toFixed(1)}" y="${padT}" width="${(padL + plotW - midX).toFixed(1)}" height="${(midY - padT).toFixed(1)}" fill="var(--accent)" fill-opacity="0.06" rx="8" />
-            ${gridLines}
-            <line x1="${midX.toFixed(1)}" y1="${padT}" x2="${midX.toFixed(1)}" y2="${padT + plotH}" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="4 4" />
-            <line x1="${padL}" y1="${midY.toFixed(1)}" x2="${padL + plotW}" y2="${midY.toFixed(1)}" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="4 4" />
-            <text x="${(padL + plotW - 10).toFixed(1)}" y="${padT + 16}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--accent)">Оптимум: сильный код + доступная цена</text>
-            <text x="${padL + 10}" y="${padT + 16}" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--text-muted)">Премиум для самой сложной логики</text>
-            <text x="${W / 2}" y="${H - 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-soft)">Выгода и бесплатные лимиты $0 (4 → 10) →</text>
-            <text x="16" y="${H / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-soft)" transform="rotate(-90 16 ${H / 2})">Сила в коде (4 → 10) →</text>
+            ${xTicks}
+            ${yTicks}
+            <line x1="${midX.toFixed(1)}" y1="${padT}" x2="${midX.toFixed(1)}" y2="${padT + plotH}" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="5 4" />
+            <line x1="${padL}" y1="${midY.toFixed(1)}" x2="${padL + plotW}" y2="${midY.toFixed(1)}" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="5 4" />
+            <text x="${padL}" y="${padT - 14}" text-anchor="start" font-size="12" font-weight="650" fill="var(--text-muted)">← Премиум для самой сложной логики</text>
+            <text x="${padL + plotW}" y="${padT - 14}" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent)">Золотой квадрат: сильный код + выгода / $0 →</text>
+            <text x="${padL + plotW / 2}" y="${H - 4}" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--text-soft)">Выгода, цена API и бесплатные квоты $0 (5 → 10) →</text>
+            <text x="18" y="${padT + plotH / 2}" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--text-soft)" transform="rotate(-90 18 ${padT + plotH / 2})">Сила в коде (7.5 → 10) →</text>
             ${points}
           </svg>
         </div>
