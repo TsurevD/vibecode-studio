@@ -1,4 +1,4 @@
-// Главный экран «С чего начать»: быстрый подбор задачи, 4 базовых инструмента и 2-недельный дайджест Google
+// Главный экран «1. Старт»: понятный 3-шаговый навигатор без перегруза
 (function () {
   "use strict";
   const ctx = window.ExplorerCtx;
@@ -8,60 +8,89 @@
 
   const QUICK_TASKS = [
     {
-      id: "chat",
-      title: "Просто спросить / написать текст",
-      sub: "Переписка, идеи, перевод, черновики без настройки.",
-      tools: ["gemini-app", "google-ai-studio"],
-      cost: "Бесплатно ($0) в обычном Gemini и AI Studio.",
-      firstStep: "Если нужен быстрый бытовой чат — откройте Gemini App. Если хотите контролировать модель и системную инструкцию — откройте Google AI Studio.",
-      rivalTip: "Для живых текстов и редактуры также часто выбирают Claude или ChatGPT."
+      id: "code",
+      tag: "Разработка",
+      title: "Собрать сайт или приложение",
+      sub: "Дизайн экранов, логика, база данных и деплой.",
+      tools: ["google-stitch", "google-antigravity", "gemini-api"],
+      cost: "Бесплатно ($0): Stitch (~550 экранов/мес) + Antigravity + Gemini Free Tier.",
+      firstStep: "Соберите UI-макеты в Google Stitch (экспорт в HTML/React), затем откройте проект в Antigravity.",
+      targetView: "vibecoding",
+      targetLabel: "Посчитать смету и взять SPEC.md →",
+      rivalTip: "Для сложного коммерческого бэкенда сравните Claude Pro, GPT-5.4 и DeepSeek."
     },
     {
-      id: "code",
-      title: "Написать код или собрать сайт",
-      sub: "Помощь с проектом, страницами, API и ошибками.",
-      tools: ["google-stitch", "google-antigravity", "gemini-api"],
-      cost: "Бесплатно ($0): Google Stitch (~550 экранов/мес), Antigravity и Gemini API Free Tier.",
-      firstStep: "Сначала набросайте экраны и дизайн в Google Stitch (экспорт в React/HTML), затем подключите логику и БД в Google Antigravity.",
-      rivalTip: "Для сложного рефакторинга и коммерческих заказов сравните Claude Pro, ChatGPT, DeepSeek и Google."
+      id: "chat",
+      tag: "Тексты и идеи",
+      title: "Написать текст, промпт или перевод",
+      sub: "Быстрые ответы, редактура, брейншторм без настройки.",
+      tools: ["gemini-app", "google-ai-studio"],
+      cost: "Бесплатно ($0) в Gemini App и Google AI Studio.",
+      firstStep: "Для обычного диалога откройте Gemini App; для тонкой настройки системного промпта — AI Studio.",
+      targetView: "rivals",
+      targetLabel: "Сравнить с Claude и ChatGPT →",
+      rivalTip: "Для живой редактуры и копирайтинга также отлично подходят Claude 4.6 и ChatGPT."
     },
     {
       id: "docs",
-      title: "Разобрать PDF, книги и ссылки",
-      sub: "Конспекты, ответы строго по вашим файлам без выдумок.",
+      tag: "Документы",
+      title: "Разобрать PDF, книги и записи встреч",
+      sub: "Ответы строго по вашим файлам с точными цитатами.",
       tools: ["notebooklm", "gemini-4"],
       cost: "Бесплатно ($0) до 50 источников в блокноте NotebookLM.",
-      firstStep: "Создайте блокнот в NotebookLM, загрузите 2–5 PDF или YouTube-роликов и задайте вопрос с цитатами.",
-      rivalTip: "В работе с большими пачками документов и аудио-разборами NotebookLM сейчас сильнее большинства конкурентов."
+      firstStep: "Создайте блокнот в NotebookLM, загрузите PDF или ссылки на YouTube и задайте вопрос.",
+      targetView: "catalog",
+      targetLabel: "Открыть в каталоге Google →",
+      rivalTip: "В работе с пачками документов и аудио-обзорами NotebookLM лидирует на рынке."
     },
     {
       id: "media",
-      title: "Сгенерировать картинки и видео",
-      sub: "Обложки, ролики для соцсетей, монтаж сцен.",
+      tag: "Дизайн и видео",
+      title: "Сгенерировать иллюстрации и видео",
+      sub: "Обложки для сайтов, рекламные креативы, монтаж сцен.",
       tools: ["imagen", "veo", "google-flow"],
       cost: "Есть бесплатные квоты и кредиты в тарифах Google AI Plus / Pro.",
-      firstStep: "Для изображений откройте Imagen / Nano Banana, для видео и сцен — Veo 3.1 Lite или Gemini Omni 1.2 в Google Flow.",
-      rivalTip: "По качеству видеогенерации Google Veo уверенно держит лидерство среди массовых платформ."
+      firstStep: "Для графики откройте Imagen, для видеороликов со звуком — Veo и сцену в Google Flow.",
+      targetView: "catalog",
+      targetLabel: "Смотреть медиа-сервисы →",
+      rivalTip: "По физике движения и звуку в видео Google Veo держит топ-уровень среди платформ."
     },
     {
       id: "automate",
+      tag: "Автоматизация",
       title: "Автоматизировать Таблицы и Почту",
-      sub: "Скрипты для Google Sheets, Gmail и ежедневных отчётов.",
+      sub: "Скрипты в Google Sheets, сводки писем, отчёты по расписанию.",
       tools: ["apps-script", "google-workspace-ai"],
-      cost: "Бесплатно ($0) внутри обычного Google-аккаунта через Apps Script.",
-      firstStep: "Откройте Google Таблицу → Расширения → Apps Script и подключите вызов Gemini API по расписанию.",
-      rivalTip: "Если нужно, чтобы ИИ сам ходил по сторонним сайтам и собирал слайды — посмотрите Manus."
+      cost: "Бесплатно ($0) в обычном Google-аккаунте через Apps Script.",
+      firstStep: "В Google Таблице нажмите Расширения → Apps Script и добавьте вызов Gemini API по триггеру.",
+      targetView: "wizard",
+      targetLabel: "Подобрать стек автоматизации →",
+      rivalTip: "Для автономного сбора данных по сторонним сайтам сравните с агентом Manus."
     },
     {
       id: "free_gpu",
-      title: "Обучать модели и запускать ИИ бесплатно",
-      sub: "Бесплатные GPU/TPU или приватный запуск на своём ПК.",
+      tag: "Локально и GPU",
+      title: "Запустить ИИ приватно или на бесплатной GPU",
+      sub: "100% офлайн под строгий NDA или ноутбуки с бесплатными T4.",
       tools: ["kaggle", "gemma-4"],
-      cost: "Бесплатно ($0): 30+ часов GPU T4 в неделю на Kaggle или локальная Gemma 4 / Qwen в Ollama.",
-      firstStep: "Возьмите бесплатный ноутбук с GPU на Kaggle или скачайте открытую Gemma 4 / Qwen через Ollama для запуска без интернета.",
-      rivalTip: "Таких бесплатных GPU-квот и открытых весов (Gemma 4) у Claude, ChatGPT и Manus нет."
+      cost: "Бесплатно ($0): 30+ ч/нед GPU T4 на Kaggle или локально через Ollama.",
+      firstStep: "Для облачных тестов откройте Kaggle Notebooks; для работы без интернета скачайте Ollama + Gemma 4 / Qwen 3.",
+      targetView: "rivals",
+      targetLabel: "Смотреть локальные и $0 модели →",
+      rivalTip: "Локальные веса (Ollama + Qwen/Gemma) — единственный вариант, где 0 байт уходит в облако."
     }
   ];
+
+  function getQuestProgressLabel() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("vibecode_quest_progress_v1") || "{}");
+      const count = raw.answers ? Object.keys(raw.answers).length : 0;
+      if (count > 0) return `Пройдено ${count} из 7 миссий · Продолжить →`;
+    } catch {
+      // ignore
+    }
+    return "Начать квест (7 миссий) →";
+  }
 
   function renderMapView() {
     const selectedTask = QUICK_TASKS.find((t) => t.id === state.startTaskId) || QUICK_TASKS[0];
@@ -69,16 +98,17 @@
     const taskCardsHtml = QUICK_TASKS.map(
       (t) => `
       <button class="task-pick-card ${t.id === selectedTask.id ? "active" : ""}" type="button" data-start-task="${esc(t.id)}">
+        <span class="task-pick-tag">${esc(t.tag)}</span>
         <div class="task-pick-title">${esc(t.title)}</div>
         <div class="task-pick-sub">${esc(t.sub)}</div>
       </button>`
     ).join("");
 
     const starterIds = [
-      { id: "google-ai-studio", simple: "Веб-песочница, чтобы бесплатно пробовать модели Gemini 4 и сразу получить API-ключ." },
-      { id: "notebooklm", simple: "Умный блокнот: загружаете свои PDF, статьи и ссылки — ИИ отвечает только по ним и даёт цитаты." },
-      { id: "google-antigravity", simple: "Среда разработки с ИИ-агентами: сама редактирует файлы проекта, запускает команды и проверяет сайт." },
-      { id: "gemini-4", simple: "Линейка моделей нового поколения от лёгкой Hydrogen до флагмана Carbon и 1M Neon." }
+      { id: "google-stitch", simple: "Генерация чистого UI-дизайна по тексту и экспорт готовой вёрстки в HTML / React (~550 экранов/мес бесплатно)." },
+      { id: "google-antigravity", simple: "Агентная IDE и CLI: редактирует код проекта, запускает терминал, проверяет браузер и деплоит." },
+      { id: "google-ai-studio", simple: "Самый быстрый способ бесплатно протестировать модели Gemini 4 и за 10 секунд выпустить API-ключ." },
+      { id: "notebooklm", simple: "Работа с вашими PDF, ТЗ и YouTube-видео без выдумок — каждый ответ снабжён точной ссылкой на источник." }
     ];
 
     const starterHtml = starterIds
@@ -88,7 +118,7 @@
         return `
         <article class="starter-card">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
               ${categoryPill(t.categoryId)}
               <span class="pill" style="background:var(--bg-soft);color:var(--text-soft);">${esc(costLabel(t.costTier))}</span>
             </div>
@@ -97,9 +127,23 @@
           </div>
           <div class="starter-card-foot">
             <span>Проверено: ${esc(t.lastChecked)}</span>
-            <button class="btn btn-sm btn-primary" type="button" data-open-tool="${esc(t.id)}">Открыть карточку</button>
+            <button class="btn btn-sm btn-outline" type="button" data-open-tool="${esc(t.id)}">Подробнее →</button>
           </div>
         </article>`;
+      })
+      .join("");
+
+    const maxCatCount = Math.max(1, ...META.categories.map((c) => TOOLS.filter((t) => t.categoryId === c.id).length));
+    const ecoBarsHtml = META.categories
+      .map((cat) => {
+        const count = TOOLS.filter((t) => t.categoryId === cat.id).length;
+        const pct = Math.round((count / maxCatCount) * 100);
+        return `
+          <button class="eco-bar-row" type="button" data-go-cat="${esc(cat.id)}">
+            <span class="eco-bar-label"><span class="dot" style="background:${cat.color}"></span>${esc(cat.shortName || cat.name)}</span>
+            <span class="eco-bar-track"><span class="eco-bar-fill" style="width:${pct}%;background:${cat.color};"></span></span>
+            <strong class="eco-bar-val">${count}</strong>
+          </button>`;
       })
       .join("");
 
@@ -127,179 +171,180 @@
       )
       .join("");
 
-    const catsHtml = META.categories
-      .map((cat) => {
-        const list = TOOLS.filter((t) => t.categoryId === cat.id);
-        return `
-        <div class="cat-card" style="--cat-color:${cat.color}">
-          <div class="cat-card-header">
-            <h3>${esc(cat.name)}</h3>
-            <span class="cat-count">${list.length}</span>
-          </div>
-          <p class="cat-desc">${esc(cat.description)}</p>
-          <div class="chips-wrap">${list.map((t) => toolChip(t.id)).join("")}</div>
-        </div>`;
-      })
-      .join("");
-
     const overlapsHtml = META.overlapGroups
       .map(
         (g) => `
       <div class="detail-block">
         <h4>${esc(g.title)}</h4>
         <div class="chips-wrap" style="margin-bottom:8px;">${g.toolIds.map(toolChip).join("")}</div>
-        <p style="margin:0;font-size:13px;color:var(--text-soft);">${esc(g.summary)}</p>
+        <p style="margin:0;font-size:13.5px;color:var(--text-soft);">${esc(g.summary)}</p>
       </div>`
       )
-      .join("");
-
-    const maxCatCount = Math.max(1, ...META.categories.map((c) => TOOLS.filter((t) => t.categoryId === c.id).length));
-    const ecoBarsHtml = META.categories
-      .map((cat) => {
-        const count = TOOLS.filter((t) => t.categoryId === cat.id).length;
-        const pct = Math.round((count / maxCatCount) * 100);
-        return `
-          <button class="eco-bar-row" type="button" data-go-cat="${esc(cat.id)}">
-            <span class="eco-bar-label"><span class="dot" style="background:${cat.color}"></span>${esc(cat.shortName || cat.name)}</span>
-            <span class="eco-bar-track"><span class="eco-bar-fill" style="width:${pct}%;background:${cat.color};"></span></span>
-            <strong class="eco-bar-val">${count}</strong>
-          </button>`;
-      })
       .join("");
 
     document.getElementById("view-map").innerHTML = `
       <section class="hero-editorial">
         <div class="hero-main">
-          <span class="hero-kicker">Сервис для коммерческого вайбкодинга · Актуально на декабрь 2026</span>
-          <h2>От выбора ИИ-модели до платной сдачи проекта клиенту</h2>
-          <p class="hero-lead">Всё собрано по логике реальной работы: сначала выбираете модель и считаете бюджет, затем берёте готовый SPEC и смету, работаете по шпаргалке Antigravity и проверяете хостинг/обновления Google.</p>
+          <span class="hero-kicker">Практический навигатор · Декабрь 2026</span>
+          <h2>Понятный путь от выбора ИИ-модели до готового проекта</h2>
+          <p class="hero-lead">Никакой каши из десятков сервисов: выберите свою задачу ниже — сайт сразу подскажет лучшие бесплатные и платные модели, даст шаблон ТЗ, посчитает честную смету и защитит от ошибок с NDA.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary" type="button" data-go-view="quest">Пройти квест по ИИ-моделям</button>
-            <button class="btn btn-outline" type="button" data-go-view="rivals">Сравнить 10 ИИ-моделей</button>
-            <button class="btn btn-outline" type="button" data-go-view="vibecoding">Шаблоны и смета</button>
+            <button class="btn btn-primary" type="button" data-go-view="vibecoding">Рассчитать стоимость проекта</button>
+            <button class="btn btn-outline" type="button" data-go-view="rivals">Рейтинг 10 ИИ-моделей</button>
+            <button class="btn btn-outline" type="button" data-go-view="quest">★ Квест по моделям</button>
           </div>
-          <div class="hero-mini-kpis" aria-label="Сводка сервиса">
-            <div class="hero-mini-kpi"><strong>10</strong><span>ИИ-моделей</span></div>
-            <div class="hero-mini-kpi"><strong>${TOOLS.length}</strong><span>сервисов Google</span></div>
-            <div class="hero-mini-kpi"><strong>38</strong><span>команд Antigravity</span></div>
-            <div class="hero-mini-kpi"><strong>₪ / $</strong><span>смета Fiverr · Upwork · IL</span></div>
+          <div class="hero-mini-kpis" aria-label="Ключевые разделы">
+            <div class="hero-mini-kpi"><strong>10</strong><span>ИИ-платформ в сравнении</span></div>
+            <div class="hero-mini-kpi"><strong>${TOOLS.length}</strong><span>сервиса Google AI</span></div>
+            <div class="hero-mini-kpi"><strong>₪ / $</strong><span>калькулятор заказа</span></div>
+            <div class="hero-mini-kpi"><strong>7 миссий</strong><span>интерактивный квест</span></div>
           </div>
         </div>
         <div class="hero-visual-frame">
-          <img src="assets/hero-studio.jpg" alt="VibeCode Studio — архитектура коммерческого вайбкодинга" loading="eager" />
+          <img src="assets/hero-studio.jpg" alt="VibeCode Studio — навигатор по ИИ-моделям и разработке" loading="eager" />
         </div>
       </section>
 
-      <section class="visual-banner-card quest-promo-card">
-        <div class="visual-banner-media">
-          <img src="assets/quest-arena.jpg" alt="Квест по ИИ-моделям 2026" loading="lazy" />
+      <!-- ШАГ 1: Интерактивный выбор задачи -->
+      <section class="home-block">
+        <div class="block-heading">
+          <span class="step-pill">Шаг 1</span>
+          <div>
+            <h3>Какая у вас сейчас задача?</h3>
+            <p>Нажмите на карточку — готовая связка инструментов и первый шаг появятся сразу под ней.</p>
+          </div>
         </div>
-        <div class="visual-banner-copy">
-          <span class="hero-kicker">Новое · Интерактивный тренажёр на реальных данных дек. 2026</span>
-          <h3 style="margin:6px 0 8px;font-size:21px;">Квест: Архитектор ИИ-стека 2026 (7 боевых миссий)</h3>
-          <p>Проверьте себя в 7 реальных задачах — от финтеха под строгим NDA и MVP за $0 до массового API на 500k отзывов и офлайн-клиники. В конце — ваш ранг (S/A/B/C) и визуальный радар навыков.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-            <button class="btn btn-primary" type="button" data-go-view="quest">Запустить квест →</button>
-            <button class="btn btn-outline" type="button" data-go-view="rivals">Смотреть карту 10 моделей</button>
+
+        <div class="task-picker-grid">${taskCardsHtml}</div>
+
+        <div class="task-answer-box" aria-live="polite">
+          <div class="task-answer-top">
+            <div>
+              <span class="answer-kicker">Рекомендуемое решение</span>
+              <h4>${esc(selectedTask.title)}</h4>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" data-go-view="${esc(selectedTask.targetView)}">${esc(selectedTask.targetLabel)}</button>
+          </div>
+          <div class="task-answer-grid task-answer-grid-3">
+            <div class="answer-item">
+              <div class="answer-label">1. Какие инструменты открыть</div>
+              <div class="chips-wrap" style="margin-bottom:6px;">${selectedTask.tools.map(toolChip).join("")}</div>
+              <div style="font-size:12.5px;color:var(--text-muted);">${esc(selectedTask.cost)}</div>
+            </div>
+            <div class="answer-item">
+              <div class="answer-label">2. С чего начать прямо сейчас</div>
+              <div style="font-size:14px;color:var(--text);">${esc(selectedTask.firstStep)}</div>
+            </div>
+            <div class="answer-item">
+              <div class="answer-label">3. Альтернатива у конкурентов</div>
+              <div style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px;">${esc(selectedTask.rivalTip)}</div>
+              <button class="btn btn-sm btn-outline" type="button" data-go-view="rivals">Таблица 10 ИИ-моделей →</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <div class="workflow-steps-bar" aria-label="Маршрут коммерческого вайбкодинга">
-        <button class="workflow-step-btn" type="button" data-go-view="rivals">
-          <div class="workflow-step-num">Шаг 1 · Модели и цены</div>
-          <div class="workflow-step-title">Выбрать модель и NDA</div>
-          <div class="workflow-step-sub">10 моделей (платные, $0, локально) + калькулятор токенов</div>
-        </button>
-        <button class="workflow-step-btn" type="button" data-go-view="vibecoding">
-          <div class="workflow-step-num">Шаг 2 · Проекты и продажа</div>
-          <div class="workflow-step-title">SPEC, смета и закон</div>
-          <div class="workflow-step-sub">4 шаблона, расчёт цены клиенту, чеклист качества и NDA</div>
-        </button>
-        <button class="workflow-step-btn" type="button" data-go-view="agy-commands">
-          <div class="workflow-step-num">Шаг 3 · Antigravity</div>
-          <div class="workflow-step-title">Сборка в IDE и CLI</div>
-          <div class="workflow-step-sub">9 моделей меню + 38 команд (/plan, /compact, agy mcp)</div>
-        </button>
-        <button class="workflow-step-btn" type="button" data-go-view="catalog">
-          <div class="workflow-step-num">Шаг 4 · Экосистема Google</div>
-          <div class="workflow-step-title">Хостинг и обновления</div>
-          <div class="workflow-step-sub">42 сервиса Google, граф связей и радар отключений</div>
-        </button>
-      </div>
-
-      <div class="digest-strip">
-        <div class="digest-strip-head">
+      <!-- ШАГ 2: Логика работы в 4 этапа + Тренажёр-квест -->
+      <section class="home-block">
+        <div class="block-heading">
+          <span class="step-pill">Шаг 2</span>
           <div>
-            <strong>Главное на платформах Google за последние 2 недели (21 ноя – 5 дек 2026)</strong>
-            <div style="font-size:12.5px;color:var(--text-muted);">Отключения Veo 3.1 / Gemini 2.5 Pro / Vertex AI Extensions + расширение Gemini 4 и Antigravity</div>
-          </div>
-          <button class="btn btn-sm btn-outline" type="button" data-go-view="updates">Все 10 обновлений →</button>
-        </div>
-        <div class="digest-list">${topGoogleDigest}</div>
-      </div>
-
-      <h3 class="section-title-sm">1. Что вы хотите сделать прямо сейчас?</h3>
-      <p class="section-sub-sm">Нажмите на любую карточку — рекомендация обновится сразу под выбором.</p>
-      <div class="task-picker-grid">${taskCardsHtml}</div>
-
-      <div class="task-answer-box" aria-live="polite">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-          <strong style="font-size:16px;">Рекомендация для задачи: ${esc(selectedTask.title)}</strong>
-          <button class="btn btn-sm btn-outline" type="button" data-go-view="wizard">Открыть детальный подбор стека →</button>
-        </div>
-        <div class="task-answer-grid">
-          <div class="answer-item">
-            <div class="answer-label">Что открыть у Google</div>
-            <div class="chips-wrap">${selectedTask.tools.map(toolChip).join("")}</div>
-          </div>
-          <div class="answer-item">
-            <div class="answer-label">Сколько это стоит</div>
-            <div style="font-size:13.5px;">${esc(selectedTask.cost)}</div>
-          </div>
-          <div class="answer-item">
-            <div class="answer-label">Первый шаг прямо сейчас</div>
-            <div style="font-size:13.5px;">${esc(selectedTask.firstStep)}</div>
-          </div>
-          <div class="answer-item">
-            <div class="answer-label">А если сравнить с конкурентами?</div>
-            <div style="font-size:13.5px;margin-bottom:6px;">${esc(selectedTask.rivalTip)}</div>
-            <button class="btn btn-sm btn-outline" type="button" data-go-view="rivals">Открыть сравнение 10 моделей →</button>
+            <h3>Весь процесс работы в 4 понятных разделах</h3>
+            <p>Двигайтесь по порядку от выбора модели до деплоя — или проверьте интуицию в интерактивном квесте.</p>
           </div>
         </div>
-      </div>
 
-      <h3 class="section-title-sm">2. Четыре главных инструмента Google, с которых стоит начать</h3>
-      <p class="section-sub-sm">Все ${TOOLS.length} сервисов учить не нужно — в 90% случаев достаточно этих четырёх.</p>
-      <div class="starter-grid">${starterHtml}</div>
+        <div class="workflow-steps-bar" aria-label="Маршрут по разделам сайта">
+          <button class="workflow-step-btn" type="button" data-go-view="rivals">
+            <div class="workflow-step-num">Раздел 2 · Модели</div>
+            <div class="workflow-step-title">Выбрать ИИ и проверить NDA</div>
+            <div class="workflow-step-sub">2D-карта «Код vs Цена», лимиты $0 и калькулятор токенов</div>
+          </button>
+          <button class="workflow-step-btn" type="button" data-go-view="vibecoding">
+            <div class="workflow-step-num">Раздел 3 · Смета и ТЗ</div>
+            <div class="workflow-step-title">Оценить заказ в ₪ / $</div>
+            <div class="workflow-step-sub">Цены Fiverr/Upwork/Израиль, 4 шаблона SPEC и чеклист сдачи</div>
+          </button>
+          <button class="workflow-step-btn" type="button" data-go-view="agy-commands">
+            <div class="workflow-step-num">Раздел 4 · Antigravity</div>
+            <div class="workflow-step-title">Собрать проект без рутины</div>
+            <div class="workflow-step-sub">Шпаргалка по 9 моделям и 38 командам чата и терминала</div>
+          </button>
+          <button class="workflow-step-btn" type="button" data-go-view="catalog">
+            <div class="workflow-step-num">Раздел 5 · Экосистема</div>
+            <div class="workflow-step-title">Задеплоить и масштабировать</div>
+            <div class="workflow-step-sub">${TOOLS.length} сервиса Google, граф связей и свежие обновления</div>
+          </button>
+        </div>
 
-      <div class="panel" style="margin-top:20px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div class="visual-banner-card quest-promo-card" style="margin-top:16px;margin-bottom:0;">
+          <div class="visual-banner-media">
+            <img src="assets/quest-arena.jpg" alt="Квест по ИИ-моделям 2026" loading="lazy" />
+          </div>
+          <div class="visual-banner-copy">
+            <span class="hero-kicker">Практика · 5 минут</span>
+            <h3 style="margin:4px 0 8px;font-size:20px;">Квест: Архитектор ИИ-стека 2026</h3>
+            <p>7 жизненных ситуаций: строгий финтех-NDA, запуск MVP за $0, разбор 40 PDF, 500k запросов по API и офлайн-клиника. Узнайте свой ранг и получите радар навыков.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+              <button class="btn btn-primary" type="button" data-go-view="quest">${esc(getQuestProgressLabel())}</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ШАГ 3: 4 базовых сервиса Google и карта экосистемы -->
+      <section class="home-block">
+        <div class="block-heading">
+          <span class="step-pill">Шаг 3</span>
           <div>
-            <h3 style="margin:0;">Визуальный срез экосистемы Google AI (${TOOLS.length} сервисов по 8 категориям)</h3>
-            <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Нажмите на любую полосу, чтобы сразу открыть эту категорию в каталоге.</p>
+            <h3>Базовый минимум Google AI (4 главных сервиса)</h3>
+            <p>Не нужно учить все ${TOOLS.length} продукта сразу — эти четыре закрывают 90% повседневных задач.</p>
           </div>
-          <button class="btn btn-sm btn-outline" type="button" data-go-view="graph">Открыть граф связей →</button>
         </div>
-        <div class="eco-bars-chart">${ecoBarsHtml}</div>
-      </div>
 
-      <details class="details-box">
-        <summary>
-          <span>Показать полную карту: все 8 категорий (${TOOLS.length} инструментов), 3 уровня приоритета и дублирования</span>
-          <span style="font-size:12.5px;color:var(--text-muted);">Нажмите, чтобы развернуть</span>
-        </summary>
-        <div style="margin-top:18px;">
-          <h4 style="margin:0 0 10px;">Маршрут изучения в 3 уровня</h4>
-          <div class="tiers-grid">${tiersHtml}</div>
-          <h4 style="margin:24px 0 8px;">Все 8 категорий</h4>
-          <div class="map-grid">${catsHtml}</div>
-          <h4 style="margin:24px 0 8px;">Где инструменты Google дублируют друг друга</h4>
-          <div class="modal-grid">${overlapsHtml}</div>
+        <div class="starter-grid">${starterHtml}</div>
+
+        <div class="home-two-col">
+          <div class="panel" style="margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+              <div>
+                <h4 style="margin:0;font-size:16px;">Все ${TOOLS.length} сервиса Google по 8 категориям</h4>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-muted);">Нажмите на категорию, чтобы отфильтровать каталог</p>
+              </div>
+              <button class="btn btn-sm btn-outline" type="button" data-go-view="graph">Граф связей →</button>
+            </div>
+            <div class="eco-bars-chart">${ecoBarsHtml}</div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+                <h4 style="margin:0;font-size:16px;">Свежие изменения платформ</h4>
+                <button class="btn btn-sm btn-outline" type="button" data-go-view="updates">Все 10 →</button>
+              </div>
+              <div class="digest-stack">${topGoogleDigest}</div>
+            </div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-muted);">
+              Следим за отключениями старых моделей и новыми бесплатными лимитами.
+            </div>
+          </div>
         </div>
-      </details>
 
-      ${nextStepBannerHtml("Следующий шаг маршрута · 2 из 5", "Выбрать оптимальную ИИ-модель и проверить цену токенов", "Сравните 10 платных, бесплатных и локальных моделей по силе кода и безопасности для NDA.", "rivals", "Перейти к «2. Модели и цены» →")}
+        <details class="details-box" style="margin-top:18px;">
+          <summary>
+            <span>Справочник: 3 уровня приоритета изучения и где сервисы Google дублируют друг друга</span>
+            <span style="font-size:12.5px;color:var(--accent);font-weight:600;">Развернуть ↓</span>
+          </summary>
+          <div style="margin-top:18px;">
+            <h4 style="margin:0 0 10px;">Маршрут изучения в 3 уровня</h4>
+            <div class="tiers-grid">${tiersHtml}</div>
+            <h4 style="margin:24px 0 8px;">Где инструменты Google пересекаются по функциям</h4>
+            <div class="modal-grid">${overlapsHtml}</div>
+          </div>
+        </details>
+      </section>
+
+      ${nextStepBannerHtml("Следующий раздел · 2 из 5", "Сравните 10 ИИ-моделей на визуальной карте «Код против Цены»", "Посмотрите честный расклад по Claude, ChatGPT, Google, DeepSeek, Qwen и локальному Ollama.", "rivals", "Перейти к «Модели и цены» →")}
     `;
 
     document.querySelectorAll("[data-start-task]").forEach((btn) => {

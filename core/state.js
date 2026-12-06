@@ -62,8 +62,11 @@
 
   const state = {
     view: "map",
-    startTaskId: "chat",
+    startTaskId: "code",
     rivalFilter: "all",
+    rivalsTab: "overview",
+    rivalsExpandAll: false,
+    vibeTab: "calc",
     updatesScope: "google",
     agyGroup: "all",
     agySearch: "",
@@ -188,9 +191,9 @@
         { id: "matrix", label: "Калькулятор API и лимиты $0" }
       ],
       projects: [
-        { id: "vibecoding", label: "Шаблоны, смета и закон" },
-        { id: "learn", label: "Обучение (4 трека)" },
-        { id: "wizard", label: "Подбор стека под задачу" }
+        { id: "vibecoding", label: "Смета, шаблоны и NDA" },
+        { id: "wizard", label: "Подбор стека под задачу" },
+        { id: "learn", label: "Практикум (4 трека)" }
       ],
       google: [
         { id: "catalog", label: `Каталог (${TOOLS.length})` },

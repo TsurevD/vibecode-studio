@@ -1,4 +1,4 @@
-// Экран «Сравнение ИИ (10)»: объективный рейтинг платных, бесплатных и локальных моделей
+// Экран «2. Модели и цены»: понятное сравнение 10 ИИ-платформ с переключателем режимов и раскрытием деталей
 (function () {
   "use strict";
   const ctx = window.ExplorerCtx;
@@ -8,7 +8,7 @@
 
   function renderModelsScatterSvg(providers, activeFilter) {
     const W = 760;
-    const H = 320;
+    const H = 310;
     const padL = 56;
     const padR = 28;
     const padT = 26;
@@ -39,9 +39,8 @@
         const r = p.ratings || { code: 7, value: 7, overallVibe: 7 };
         const isBest = activeFilter !== "all" && Array.isArray(p.bestFor) && p.bestFor.includes(activeFilter);
         const isDimmed = activeFilter !== "all" && !isBest;
-        // Slight deterministic jitter so overlapping points stay readable
-        const jx = ((idx % 3) - 1) * 4;
-        const jy = (((idx + 1) % 3) - 1) * 4;
+        const jx = ((idx % 3) - 1) * 5;
+        const jy = (((idx + 1) % 3) - 1) * 5;
         const cx = toX(r.value || 7) + jx;
         const cy = toY(r.code || 7) + jy;
         const color = p.ndaLevel === "safe" ? "#15803d" : p.ndaLevel === "paid_only" ? "#1d4ed8" : "#d97706";
@@ -49,9 +48,9 @@
         const labelY = cy < padT + 26 ? cy + 20 : cy - 12;
         const anchor = cx > W - 110 ? "end" : cx < padL + 80 ? "start" : "middle";
         return `
-          <g style="opacity:${isDimmed ? "0.28" : "1"};transition:opacity .2s;">
-            ${isBest ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="14" fill="${color}" fill-opacity="0.18" />` : ""}
-            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isBest ? "8" : "6.5"}" fill="${color}" stroke="var(--surface)" stroke-width="2" />
+          <g style="opacity:${isDimmed ? "0.26" : "1"};transition:opacity .2s;">
+            ${isBest ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="15" fill="${color}" fill-opacity="0.18" />` : ""}
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isBest ? "8" : "6.5"}" fill="${color}" stroke="var(--bg-card)" stroke-width="2" />
             <text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="${isBest ? "700" : "600"}" fill="var(--text)">${esc(shortName)}</text>
           </g>`;
       })
@@ -59,26 +58,26 @@
 
     return `
       <div class="panel scatter-panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
           <div>
-            <h3 style="margin:0;">Визуальная карта 10 ИИ-моделей: Сила в коде vs Цена и $0</h3>
-            <p style="margin:3px 0 0;font-size:13px;color:var(--text-muted);">Чем выше точка — тем сильнее код; чем правее — тем выгоднее цена и бесплатные квоты. Цвет показывает статус NDA.</p>
+            <h3 style="margin:0;">Карта позиционирования: Сила в коде vs Выгода и $0</h3>
+            <p style="margin:3px 0 0;font-size:13.5px;color:var(--text-muted);">Выше — круче пишет код. Правее — дешевле тарифы и щедрее бесплатные лимиты.</p>
           </div>
           <div class="scatter-legend">
-            <span><i style="background:#15803d;"></i> Безопасно для NDA</span>
+            <span><i style="background:#15803d;"></i> NDA безопасно</span>
             <span><i style="background:#1d4ed8;"></i> NDA только Paid API</span>
-            <span><i style="background:#d97706;"></i> Осторожно / проверять</span>
+            <span><i style="background:#d97706;"></i> Осторожно с данными</span>
           </div>
         </div>
         <div class="scatter-chart-wrap">
           <svg viewBox="0 0 ${W} ${H}" class="scatter-svg" role="img" aria-label="Карта 10 ИИ-моделей: сила в коде против цены">
-            <rect x="${midX.toFixed(1)}" y="${padT}" width="${(padL + plotW - midX).toFixed(1)}" height="${(midY - padT).toFixed(1)}" fill="var(--accent)" fill-opacity="0.06" rx="6" />
+            <rect x="${midX.toFixed(1)}" y="${padT}" width="${(padL + plotW - midX).toFixed(1)}" height="${(midY - padT).toFixed(1)}" fill="var(--accent)" fill-opacity="0.06" rx="8" />
             ${gridLines}
             <line x1="${midX.toFixed(1)}" y1="${padT}" x2="${midX.toFixed(1)}" y2="${padT + plotH}" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="4 4" />
             <line x1="${padL}" y1="${midY.toFixed(1)}" x2="${padL + plotW}" y2="${midY.toFixed(1)}" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="4 4" />
-            <text x="${(padL + plotW - 8).toFixed(1)}" y="${padT + 16}" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent)">Золотой квадрат: топ-код + выгода</text>
-            <text x="${padL + 8}" y="${padT + 16}" text-anchor="start" font-size="11" font-weight="600" fill="var(--text-muted)">Премиум-флагманы для сложного кода</text>
-            <text x="${W / 2}" y="${H - 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-soft)">Цена и бесплатные квоты $0 (4 → 10) →</text>
+            <text x="${(padL + plotW - 10).toFixed(1)}" y="${padT + 16}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--accent)">Оптимум: сильный код + доступная цена</text>
+            <text x="${padL + 10}" y="${padT + 16}" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--text-muted)">Премиум для самой сложной логики</text>
+            <text x="${W / 2}" y="${H - 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-soft)">Выгода и бесплатные лимиты $0 (4 → 10) →</text>
             <text x="16" y="${H / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-soft)" transform="rotate(-90 16 ${H / 2})">Сила в коде (4 → 10) →</text>
             ${points}
           </svg>
@@ -89,6 +88,8 @@
   function renderRivalsView() {
     const filters = RIVALS.taskFilters || [];
     const activeFilter = state.rivalFilter || "all";
+    const activeTab = state.rivalsTab || "overview";
+    const expandAll = Boolean(state.rivalsExpandAll);
     const bannerText = (RIVALS.filterSummaries && RIVALS.filterSummaries[activeFilter]) || "";
     const providers = (RIVALS.providers || [])
       .slice()
@@ -103,51 +104,62 @@
     const summaryRowsHtml = providers
       .map((p, idx) => {
         const r = p.ratings || {};
+        const isBest = activeFilter !== "all" && Array.isArray(p.bestFor) && p.bestFor.includes(activeFilter);
         return `
-        <tr>
+        <tr class="${isBest ? "row-highlighted" : ""}">
           <td>
-            <strong>${idx + 1}. ${esc(p.name)}</strong>
-            <div style="font-size:12px;color:var(--text-muted);">${esc(p.rankLabel || p.company)}</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="rank-num-badge">${idx + 1}</span>
+              <div>
+                <strong>${esc(p.name)}</strong>
+                <div style="font-size:12px;color:var(--text-muted);">${esc(p.rankLabel || p.company)}</div>
+              </div>
+            </div>
           </td>
-          <td><strong>${(r.code || 0).toFixed(1)}/10</strong><div style="font-size:11.5px;color:var(--text-muted);">Итог: ${(r.overallVibe || 0).toFixed(1)}</div></td>
-          <td style="font-size:12.5px;">${esc(p.freeTier)}</td>
+          <td>
+            <strong>${(r.code || 0).toFixed(1)}/10</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);">Общий: ${(r.overallVibe || 0).toFixed(1)}</div>
+          </td>
+          <td style="font-size:13px;">${esc(p.freeTier)}</td>
           <td><span class="pill ${ndaBadgeClass(p.ndaLevel)}">${esc(p.ndaLabel || "Проверить")}</span></td>
-          <td style="font-size:12.5px;">${esc(p.tableBest)}</td>
-          <td style="font-size:12.5px;color:var(--text-muted);">${esc(p.tableWeak)}</td>
+          <td style="font-size:13px;">${esc(p.tableBest)}</td>
+          <td>
+            <button class="btn btn-sm btn-outline" type="button" data-jump-rival="${esc(p.id)}">Карточка →</button>
+          </td>
         </tr>`;
       })
       .join("");
 
     const cardsHtml = providers
-      .map((p) => {
+      .map((p, idx) => {
         const isBest = activeFilter !== "all" && Array.isArray(p.bestFor) && p.bestFor.includes(activeFilter);
         const isDimmed = activeFilter !== "all" && !isBest;
         const reason = isBest && p.bestForReason ? p.bestForReason[activeFilter] : "";
         const r = p.ratings || { code: 0, architecture: 0, value: 0, nda: 0 };
         const bars = [
-          { lbl: "Код / вайбкод", val: r.code },
+          { lbl: "Код", val: r.code },
           { lbl: "Архитектура", val: r.architecture },
-          { lbl: "Цена и $0", val: r.value },
-          { lbl: "NDA клиента", val: r.nda }
+          { lbl: "Выгода / $0", val: r.value },
+          { lbl: "Защита NDA", val: r.nda }
         ];
         return `
-        <article class="rival-card ${isBest ? "is-recommended" : ""} ${isDimmed ? "is-dimmed" : ""}">
+        <article id="rival-card-${esc(p.id)}" class="rival-card ${isBest ? "is-recommended" : ""} ${isDimmed ? "is-dimmed" : ""}">
           <div>
             <div class="rival-head">
               <div>
-                <div class="rival-company">${esc(p.company)} · ${esc(p.categoryTag || "")}</div>
+                <div class="rival-company">#${idx + 1} в рейтинге · ${esc(p.company)}</div>
                 <h3>${esc(p.name)}</h3>
               </div>
               <span class="pill ${ndaBadgeClass(p.ndaLevel)}">${esc(p.ndaLabel || "")}</span>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
               <span class="pill" style="background:var(--bg-soft);color:var(--text);">${esc(p.rankLabel || "")}</span>
-              ${isBest ? `<span class="pill" style="background:var(--accent-bg);color:var(--accent);">Лучший выбор под фильтр</span>` : ""}
+              ${isBest ? `<span class="pill" style="background:var(--accent-bg);color:var(--accent);">Рекомендовано под фильтр</span>` : ""}
             </div>
             <p class="rival-tagline">${esc(p.tagline)}</p>
           </div>
 
-          ${reason ? `<div class="rival-reason-box"><strong>Почему подходит сюда:</strong> ${esc(reason)}</div>` : ""}
+          ${reason ? `<div class="rival-reason-box"><strong>Почему подходит:</strong> ${esc(reason)}</div>` : ""}
 
           <div class="rating-bars-mini">
             ${bars
@@ -162,28 +174,35 @@
               .join("")}
           </div>
 
-          <div class="rival-meta-list">
-            <div><strong>Модели:</strong> ${esc(p.models)}</div>
-            <div><strong>Бесплатно:</strong> ${esc(p.freeTier)}</div>
-            <div><strong>Подписка:</strong> ${esc(p.paidPlan)}</div>
-            <div><strong>API:</strong> ${esc(p.apiPrice)}</div>
-            <div><strong>Лицензия и NDA:</strong> ${esc(p.licenseAndNda)}</div>
+          <div class="rival-quick-facts">
+            <div class="quick-fact"><span>Бесплатно:</span> <strong>${esc(p.freeTier)}</strong></div>
+            <div class="quick-fact"><span>Подписка:</span> <strong>${esc(p.paidPlan)}</strong></div>
           </div>
 
-          <div class="rival-lists">
-            <div>
-              <strong style="color:var(--success);">Где силён:</strong>
-              <ul>${(p.pros || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          <details class="rival-expand" ${expandAll || isBest ? "open" : ""}>
+            <summary>Показать плюсы, минусы, модели и API-цены</summary>
+            <div class="rival-expand-body">
+              <div class="rival-meta-list" style="margin-bottom:12px;">
+                <div><strong>Актуальные модели:</strong> ${esc(p.models)}</div>
+                <div><strong>Стоимость API:</strong> ${esc(p.apiPrice)}</div>
+                <div><strong>Лицензия и NDA:</strong> ${esc(p.licenseAndNda)}</div>
+              </div>
+              <div class="rival-lists">
+                <div>
+                  <strong style="color:var(--success);">Сильные стороны:</strong>
+                  <ul>${(p.pros || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+                </div>
+                <div>
+                  <strong style="color:var(--danger);">Ограничения:</strong>
+                  <ul>${(p.cons || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+                </div>
+              </div>
             </div>
-            <div>
-              <strong style="color:var(--danger);">Честные минусы:</strong>
-              <ul>${(p.cons || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-            </div>
-          </div>
+          </details>
 
           <div style="padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;">
             <span style="color:var(--text-muted);">${esc(p.googleEquivalent)}</span>
-            ${p.toolId && toolById[p.toolId] ? `<button class="btn btn-sm btn-outline" type="button" data-open-tool="${esc(p.toolId)}">Открыть в каталоге →</button>` : ""}
+            ${p.toolId && toolById[p.toolId] ? `<button class="btn btn-sm btn-outline" type="button" data-open-tool="${esc(p.toolId)}">В каталоге →</button>` : ""}
           </div>
         </article>`;
       })
@@ -196,61 +215,87 @@
         <h4>${esc(c.title)}</h4>
         <div class="combo-audience">${esc(c.audience)}</div>
         <div class="combo-stack">${esc(c.stack)}</div>
-        <p style="margin:0;font-size:13.5px;color:var(--text-soft);">${esc(c.why)}</p>
+        <p style="margin:0;font-size:14px;color:var(--text-soft);line-height:1.55;">${esc(c.why)}</p>
       </article>`
       )
       .join("");
 
-    document.getElementById("view-rivals").innerHTML = `
-      ${sectionSubnavHtml("models", "rivals")}
-      <section class="visual-banner-card">
-        <div class="visual-banner-copy">
-          <span class="hero-kicker">Объективный рейтинг · Обновлено декабрь 2026</span>
-          <h2>Объективное сравнение 10 ИИ-моделей и платформ</h2>
-          <p>Честная оценка: кто сильнее по коду, где реально бесплатно (DeepSeek, Qwen, Ollama, OpenRouter), а что нельзя брать под NDA.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button class="btn btn-primary" type="button" data-go-view="quest">Пройти квест по моделям →</button>
-            <button class="btn btn-outline" type="button" data-go-view="matrix">Калькулятор цен API</button>
-          </div>
-        </div>
-        <div class="visual-banner-media">
-          <img src="assets/models-landscape.jpg" alt="Экосистема облачных и локальных ИИ-моделей 2026" loading="lazy" />
-        </div>
-      </section>
-
-      <div class="cat-pills-row">${filterBtnsHtml}</div>
-      <div class="rivals-banner">${esc(bannerText)}</div>
-
+    const overviewSection = `
       ${renderModelsScatterSvg(providers, activeFilter)}
-
       <div class="panel">
-        <h3>Сводный рейтинг: кто реально сильнее (отсортировано по силе для разработки)</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;">Сводная таблица 10 ИИ-экосистем</h3>
+            <p style="margin:3px 0 0;font-size:13px;color:var(--text-muted);">Отсортировано по реальной пользе в разработке. Нажмите «Карточка →» для детального разбора.</p>
+          </div>
+          <button class="btn btn-sm btn-outline" type="button" data-rivals-tab="cards">Открыть все 10 карточек →</button>
+        </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Платформа и роль</th>
-                <th>Код (1–10)</th>
-                <th>Бесплатный доступ</th>
-                <th>Лицензия / NDA</th>
-                <th>В чём сильнее всех</th>
-                <th>Главный минус</th>
+                <th>Платформа</th>
+                <th>Код</th>
+                <th>Что дают за $0</th>
+                <th>Статус NDA</th>
+                <th>Главная суперсила</th>
+                <th>Детали</th>
               </tr>
             </thead>
             <tbody>${summaryRowsHtml}</tbody>
           </table>
         </div>
+      </div>`;
+
+    const cardsSection = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 16px;">
+        <div>
+          <h3 style="margin:0;font-size:19px;">Детальные карточки 10 платформ</h3>
+          <p style="margin:3px 0 0;font-size:13.5px;color:var(--text-muted);">Главные цифры вынесены наверх, а списки плюсов/минусов аккуратно сворачиваются.</p>
+        </div>
+        <button class="btn btn-sm btn-outline" type="button" id="btn-toggle-expand-all">${expandAll ? "Свернуть подробности" : "Развернуть все подробности"}</button>
+      </div>
+      <div class="rivals-grid">${cardsHtml}</div>`;
+
+    const combosSection = `
+      <div style="margin:6px 0 16px;">
+        <h3 style="margin:0;font-size:19px;">3 готовые связки под разный бюджет</h3>
+        <p style="margin:4px 0 0;font-size:14px;color:var(--text-muted);">Оптимальные комбинации моделей, чтобы не переплачивать за лишние подписки.</p>
+      </div>
+      <div class="combos-grid">${combosHtml}</div>`;
+
+    document.getElementById("view-rivals").innerHTML = `
+      ${sectionSubnavHtml("models", "rivals")}
+      <section class="visual-banner-card">
+        <div class="visual-banner-copy">
+          <span class="hero-kicker">Честное сравнение · Декабрь 2026</span>
+          <h2>10 ИИ-моделей: кто сильнее в коде, где $0 и как не нарушить NDA</h2>
+          <p>Выберите вашу задачу фильтром ниже — карта и рейтинг мгновенно подсветят лучших кандидатов.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+            <button class="btn btn-primary" type="button" data-go-view="quest">★ Проверить себя в квесте</button>
+            <button class="btn btn-outline" type="button" data-go-view="matrix">Калькулятор токенов API</button>
+          </div>
+        </div>
+        <div class="visual-banner-media">
+          <img src="assets/models-landscape.jpg" alt="Сравнение облачных и локальных ИИ-моделей 2026" loading="lazy" />
+        </div>
+      </section>
+
+      <div class="filter-panel-clean">
+        <div class="filter-panel-label">1. Фильтр по задаче или бюджету:</div>
+        <div class="cat-pills-row" style="margin-bottom:10px;">${filterBtnsHtml}</div>
+        <div class="rivals-banner" style="margin-bottom:0;">${esc(bannerText)}</div>
       </div>
 
-      <h3 class="section-title-sm">Подробные карточки по всем 10 платформам</h3>
-      <p class="section-sub-sm">Нажмите фильтр сверху, чтобы выделить победителей под вашу задачу или бюджет.</p>
-      <div class="rivals-grid">${cardsHtml}</div>
+      <div class="workspace-tabs" role="tablist" aria-label="Режим просмотра моделей">
+        <button class="workspace-tab ${activeTab === "overview" ? "active" : ""}" type="button" data-rivals-tab="overview">1. Карта и сводная таблица</button>
+        <button class="workspace-tab ${activeTab === "cards" ? "active" : ""}" type="button" data-rivals-tab="cards">2. Карточки платформ (10)</button>
+        <button class="workspace-tab ${activeTab === "combos" ? "active" : ""}" type="button" data-rivals-tab="combos">3. Готовые связки (3)</button>
+      </div>
 
-      <h3 class="section-title-sm">3 проверенные связки под разный бюджет</h3>
-      <p class="section-sub-sm">Необязательно платить за всё — комбинируйте сильные стороны каждой платформы.</p>
-      <div class="combos-grid">${combosHtml}</div>
+      ${activeTab === "overview" ? overviewSection : activeTab === "cards" ? cardsSection : combosSection}
 
-      ${nextStepBannerHtml("Следующий шаг маршрута · 3 из 5", "Подготовить SPEC.md, смету клиенту и юридическую базу", "Заберите 4 готовых шаблона, посчитайте маржу заказа и проверьте лицензии/NDA.", "vibecoding", "Перейти к «3. Проекты и продажа» →")}
+      ${nextStepBannerHtml("Следующий раздел · 3 из 5", "Посчитайте стоимость заказа для клиента и заберите шаблон SPEC.md", "Реальные рыночные вилки Fiverr, Upwork и Израиля (₪ / $) + 4 готовых документа в репозиторий.", "vibecoding", "Перейти к «Смета и шаблоны» →")}
     `;
 
     document.querySelectorAll("[data-rival-filter]").forEach((btn) => {
@@ -259,6 +304,37 @@
         renderRivalsView();
       });
     });
+
+    document.querySelectorAll("[data-rivals-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.rivalsTab = btn.dataset.rivalsTab;
+        renderRivalsView();
+      });
+    });
+
+    document.querySelectorAll("[data-jump-rival]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.jumpRival;
+        state.rivalsTab = "cards";
+        renderRivalsView();
+        setTimeout(() => {
+          const el = document.getElementById(`rival-card-${id}`);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            const det = el.querySelector("details");
+            if (det) det.open = true;
+          }
+        }, 40);
+      });
+    });
+
+    const expandBtn = document.getElementById("btn-toggle-expand-all");
+    if (expandBtn) {
+      expandBtn.addEventListener("click", () => {
+        state.rivalsExpandAll = !state.rivalsExpandAll;
+        renderRivalsView();
+      });
+    }
   }
 
   ctx.registerView("rivals", renderRivalsView);

@@ -51,18 +51,18 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261206-1" />
+  <link rel="stylesheet" href="styles.css?v=20261206-2" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand">
+        <div class="brand" data-go-view="map" role="button" tabindex="0" title="На главную (Старт)">
           <div class="brand-badge">V</div>
           <div>
             <h1>VibeCode Studio</h1>
-            <p class="subtitle">Коммерческий вайбкодинг и ИИ Google · 10 моделей, шаблоны, смета и Antigravity · Обновлено: <span id="meta-updated">2026-12-05</span></p>
+            <p class="subtitle">Понятный навигатор по ИИ-моделям, смете проектов и Google AI · Обновлено: <span id="meta-updated">2026-12-06</span></p>
           </div>
         </div>
         <div class="topbar-actions">
@@ -79,12 +79,12 @@
       </div>
 
       <nav class="nav-tabs" aria-label="Основные разделы">
-        <button class="nav-tab active" data-view="map" type="button">1. Старт</button>
-        <button class="nav-tab" data-view="rivals" type="button">2. Модели и цены</button>
-        <button class="nav-tab" data-view="vibecoding" type="button">3. Проекты и продажа</button>
-        <button class="nav-tab" data-view="agy-commands" type="button">4. Antigravity</button>
-        <button class="nav-tab" data-view="catalog" type="button">5. Экосистема Google</button>
-        <button class="nav-tab nav-tab-quest" data-view="quest" type="button">Квест ИИ</button>
+        <button class="nav-tab active" data-view="map" type="button"><span class="tab-step">1</span>Старт</button>
+        <button class="nav-tab" data-view="rivals" type="button"><span class="tab-step">2</span>Модели и цены</button>
+        <button class="nav-tab" data-view="vibecoding" type="button"><span class="tab-step">3</span>Смета и шаблоны</button>
+        <button class="nav-tab" data-view="agy-commands" type="button"><span class="tab-step">4</span>Antigravity</button>
+        <button class="nav-tab" data-view="catalog" type="button"><span class="tab-step">5</span>Каталог Google</button>
+        <button class="nav-tab nav-tab-quest" data-view="quest" type="button">★ Квест ИИ</button>
       </nav>
     </header>
 
@@ -127,7 +127,7 @@
     </main>
 
     <footer class="footer">
-      <div>AI-KNOWLEDGE-BASE · Верифицировано по официальным источникам (<code>SOURCES.md</code>) · Факты отделены от экспертных оценок</div>
+      <div>VibeCode Studio · Открытый гид по ИИ-моделям, коммерческому вайбкодингу и экосистеме Google AI · Факты отделены от экспертных оценок</div>
     </footer>
   </div>
 
@@ -158,17 +158,17 @@
   <script src="data/rivals-comparison.js?v=20261205-5"></script>
   <script src="data/vibecoding-toolkit.js?v=20261205-5"></script>
   <script src="data/antigravity-commands.js?v=20261205-5"></script>
-  <script src="data/quest-data.js?v=20261206-1"></script>
-  <script src="core/state.js?v=20261205-5"></script>
-  <script src="views/home-view.js?v=20261206-1"></script>
-  <script src="views/rivals-view.js?v=20261206-1"></script>
-  <script src="views/vibecoding-view.js?v=20261206-1"></script>
+  <script src="data/quest-data.js?v=20261206-2"></script>
+  <script src="core/state.js?v=20261206-2"></script>
+  <script src="views/home-view.js?v=20261206-2"></script>
+  <script src="views/rivals-view.js?v=20261206-2"></script>
+  <script src="views/vibecoding-view.js?v=20261206-2"></script>
   <script src="views/antigravity-commands-view.js?v=20261205-5"></script>
   <script src="views/catalog-views.js?v=20261205-5"></script>
   <script src="views/wizard-view.js?v=20261205-5"></script>
   <script src="views/analytics-views.js?v=20261205-5"></script>
   <script src="views/updates-view.js?v=20261205-5"></script>
-  <script src="views/quest-view.js?v=20261206-1"></script>
-  <script src="app.js?v=20261206-1"></script>
+  <script src="views/quest-view.js?v=20261206-2"></script>
+  <script src="app.js?v=20261206-2"></script>
 </body>
 </html>

@@ -188,49 +188,13 @@
       )
       .join("");
 
-    document.getElementById("view-vibecoding").innerHTML = `
-      ${sectionSubnavHtml("projects", "vibecoding")}
-      <section class="visual-banner-card">
-        <div class="visual-banner-copy">
-          <span class="hero-kicker">Коммерческая сдача · От SPEC до оплаты</span>
-          <h2>Вайбкодинг клиентам: станок, экономика сделки и закон</h2>
-          <p>Боевые шаблоны в репозиторий, расчёт маржи заказа в ₪ / $, топ-7 ловушек, чеклист качества и юридически чистая продажа.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button class="btn btn-primary" type="button" data-go-view="quest">Проверить навыки в квесте</button>
-            <button class="btn btn-outline" type="button" data-go-view="learn">4 трека практики →</button>
-          </div>
-        </div>
-        <div class="visual-banner-media">
-          <img src="assets/vibe-workflow.jpg" alt="Пайплайн коммерческого вайбкодинга от прототипа до деплоя" loading="lazy" />
-        </div>
-      </section>
-
+    const activeTab = state.vibeTab || "calc";
+    const calcBlock = `
       <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
           <div>
-            <h3 style="margin:0;">1. Боевой набор шаблонов в 1 клик</h3>
-            <p style="margin:4px 0 0;font-size:13.5px;color:var(--text-muted);">Скопируйте в проект перед началом работы — экономит часы правок и защищает от дыр.</p>
-          </div>
-          ${activeTpl ? `<button id="btn-copy-tpl" class="btn btn-primary btn-sm" type="button">Скопировать ${esc(activeTpl.fileName)}</button>` : ""}
-        </div>
-        <div class="cat-pills-row">${tplBtnsHtml}</div>
-        ${
-          activeTpl
-            ? `<div class="snippet-box" style="margin-top:0;">
-                <div class="snippet-head">
-                  <span><strong>${esc(activeTpl.title)}</strong> — ${esc(activeTpl.whenToUse)}</span>
-                </div>
-                <pre class="template-code-pre">${esc(activeTpl.content)}</pre>
-              </div>`
-            : ""
-        }
-      </div>
-
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
-          <div>
-            <h3 style="margin:0;">2. Калькулятор сделки с клиентом (в ₪ / $ + реальные цены площадок)</h3>
-            <p style="margin:4px 0 0;font-size:13.5px;color:var(--text-muted);">Считает цену, комиссию биржи, расход на ИИ и сразу сравнивает с реальным рынком Fiverr, Upwork и Израиля.</p>
+            <h3 style="margin:0;">Калькулятор сделки с клиентом (в ₪ / $ + реальные цены площадок)</h3>
+            <p style="margin:4px 0 0;font-size:14px;color:var(--text-muted);">Считает вашу чистую прибыль после комиссии площадки, расход на ИИ и показывает рыночные вилки Fiverr, Upwork и Израиля.</p>
           </div>
           <div class="subnav-pills" style="margin:0;">
             <button class="subnav-pill ${state.dealCurrency === "ILS" ? "active" : ""}" type="button" data-deal-cur="ILS">₪ Шекели (ILS)</button>
@@ -245,13 +209,13 @@
             </select>
           </div>
           <div class="filter-field">
-            <label for="d-platform">Где продаёте (комиссия)</label>
+            <label for="d-platform">Площадка (комиссия)</label>
             <select id="d-platform">
               ${(TOOLKIT.platforms || []).map((pl) => `<option value="${esc(pl.id)}" ${pl.id === state.dealPlatformId ? "selected" : ""}>${esc(pl.label)}</option>`).join("")}
             </select>
           </div>
           <div class="filter-field">
-            <label for="d-hours">Оценка часов (с тестами)</label>
+            <label for="d-hours">Часы работы (с тестами)</label>
             <input id="d-hours" type="number" min="4" max="500" step="1" value="${state.dealHours}" />
           </div>
           <div class="filter-field">
@@ -259,47 +223,69 @@
             <input id="d-rate" type="number" min="10" max="1500" step="5" value="${state.dealRate}" />
           </div>
           <div class="filter-field">
-            <label for="d-stack">Стек ИИ на разработку</label>
+            <label for="d-stack">Расход на ИИ-стек</label>
             <select id="d-stack">
               ${(TOOLKIT.aiStackCosts || []).map((s) => `<option value="${esc(s.id)}" ${s.id === state.dealStackId ? "selected" : ""}>${esc(s.label)}</option>`).join("")}
             </select>
           </div>
         </div>
-        <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:14px;cursor:pointer;">
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:16px;cursor:pointer;">
           <input id="d-support" type="checkbox" ${state.dealIncludeSupport ? "checked" : ""} />
-          Включить предложение ежемесячной поддержки (SLA + правки)
+          Добавить ежемесячную поддержку после сдачи (SLA + мелкие правки)
         </label>
         <div id="deal-results">${dealResultsHtml()}</div>
-      </div>
+      </div>`;
 
-      <h3 class="section-title-sm">3. Топ-7 ловушек, на которых горят в вайбкодинге</h3>
-      <p class="section-sub-sm">Отличие инженера от новичка — умение заранее обойти эти 7 проблем.</p>
-      <div class="pitfalls-grid">${pitfallsHtml}</div>
-
-      <h3 class="section-title-sm">4. Кто реально сильнее из моделей — по ролям</h3>
-      <p class="section-sub-sm">Не ищите «одну волшебную модель» — распределяйте роли по цене и качеству.</p>
-      <div class="vibe-roles-grid">${rolesHtml}</div>
-
+    const templatesBlock = `
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
           <div>
-            <h3 style="margin:0;">5. Чеклист качества перед сдачей проекта клиенту (${doneCount} из ${checklist.length})</h3>
-            <p style="margin:4px 0 0;font-size:13.5px;color:var(--text-muted);">Отмечайте пункты по мере проверки — прогресс сохраняется в браузере.</p>
+            <h3 style="margin:0;">Готовые шаблоны в репозиторий (копирование в 1 клик)</h3>
+            <p style="margin:4px 0 0;font-size:14px;color:var(--text-muted);">Положите эти файлы в корень проекта перед стартом — ИИ перестанет ломать архитектуру и забывать требования.</p>
           </div>
-          ${doneCount > 0 ? `<button id="btn-reset-vibe" class="btn btn-sm btn-outline" type="button">Сбросить чеклист</button>` : ""}
+          ${activeTpl ? `<button id="btn-copy-tpl" class="btn btn-primary btn-sm" type="button">Скопировать ${esc(activeTpl.fileName)}</button>` : ""}
+        </div>
+        <div class="cat-pills-row">${tplBtnsHtml}</div>
+        ${
+          activeTpl
+            ? `<div class="snippet-box" style="margin-top:0;">
+                <div class="snippet-head">
+                  <span><strong>${esc(activeTpl.title)}</strong> — ${esc(activeTpl.whenToUse)}</span>
+                </div>
+                <pre class="template-code-pre">${esc(activeTpl.content)}</pre>
+              </div>`
+            : ""
+        }
+      </div>`;
+
+    const qualityBlock = `
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0;">Чеклист перед передачей проекта клиенту (${doneCount} из ${checklist.length})</h3>
+            <p style="margin:4px 0 0;font-size:14px;color:var(--text-muted);">Отмечайте готовые пункты — галочки автоматически сохраняются в вашем браузере.</p>
+          </div>
+          ${doneCount > 0 ? `<button id="btn-reset-vibe" class="btn btn-sm btn-outline" type="button">Сбросить отметки</button>` : ""}
         </div>
         ${checksHtml}
       </div>
+      <h3 class="section-title-sm">Топ-7 ловушек вайбкодинга (и как их обходят профи)</h3>
+      <p class="section-sub-sm">Проверьте эти узкие места до того, как проект уйдёт в продакшен.</p>
+      <div class="pitfalls-grid">${pitfallsHtml}</div>
+      <h3 class="section-title-sm">Распределение ролей между ИИ-моделями</h3>
+      <p class="section-sub-sm">Какую модель ставить на архитектуру, какую на рутину, а какую на NDA.</p>
+      <div class="vibe-roles-grid">${rolesHtml}</div>`;
 
+    const legalBlock = `
       <div class="panel">
-        <h3>6. Лицензии и приватность: что можно и нельзя продавать клиентам</h3>
+        <h3 style="margin-top:0;">Лицензии и приватность: что безопасно продавать клиентам</h3>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
                 <th>Источник / Тариф</th>
                 <th>Учёба и демо</th>
-                <th>Коммерческий проект</th>
+                <th>Коммерческий заказ</th>
                 <th>Строгий NDA / ПДн</th>
                 <th>Главное правило</th>
               </tr>
@@ -308,17 +294,49 @@
           </table>
         </div>
         <div class="legal-note">
-          <strong>Важное уточнение:</strong> материал выше — практический чеклист разработчика, а не индивидуальная юридическая консультация. Для крупных контрактов и международных NDA обязательно согласуйте договор с юристом в вашей юрисдикции.
+          <strong>Важное уточнение:</strong> таблица выше — практическая инженерная памятка, а не юридическое заключение. Для крупных международных контрактов сверяйте условия NDA с профильным юристом.
         </div>
       </div>
-
-      <h3 class="section-title-sm">7. Пять правил законной продажи и 4-недельный план</h3>
-      <p class="section-sub-sm">Как оформить права, аккаунты клиента и дойти до первых стабильных заказов.</p>
+      <h3 class="section-title-sm">5 правил передачи прав и аккаунтов + 4-недельный план выхода на заказы</h3>
+      <p class="section-sub-sm">Как чисто оформить инфраструктуру на клиента и выстроить поток проектов.</p>
       <div class="modal-grid" style="margin-bottom:24px;">${salesHtml}</div>
-      <div class="roadmap-grid">${roadmapHtml}</div>
+      <div class="roadmap-grid">${roadmapHtml}</div>`;
 
-      ${nextStepBannerHtml("Следующий шаг маршрута · 4 из 5", "Перейти к рабочему станку: модели и команды Antigravity", "Откройте шпаргалку по 9 моделям меню и всем 38 командам чата и CLI agy.", "agy-commands", "Перейти к «4. Antigravity» →")}
+    document.getElementById("view-vibecoding").innerHTML = `
+      ${sectionSubnavHtml("projects", "vibecoding")}
+      <section class="visual-banner-card">
+        <div class="visual-banner-copy">
+          <span class="hero-kicker">Экономика и стандарты · Декабрь 2026</span>
+          <h2>Смета проекта, готовые шаблоны ТЗ и юридическая чистота</h2>
+          <p>Все рабочие инструменты коммерческого разработчика разложены по 4 вкладкам ниже — без длинной простыни текста.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+            <button class="btn btn-primary" type="button" data-go-view="wizard">Подобрать стек под проект</button>
+            <button class="btn btn-outline" type="button" data-go-view="learn">Практикум (4 трека) →</button>
+          </div>
+        </div>
+        <div class="visual-banner-media">
+          <img src="assets/vibe-workflow.jpg" alt="Пайплайн коммерческого вайбкодинга от прототипа до деплоя" loading="lazy" />
+        </div>
+      </section>
+
+      <div class="workspace-tabs" role="tablist" aria-label="Инструменты работы с проектом">
+        <button class="workspace-tab ${activeTab === "calc" ? "active" : ""}" type="button" data-vibe-tab="calc">1. Калькулятор сметы (₪ / $)</button>
+        <button class="workspace-tab ${activeTab === "templates" ? "active" : ""}" type="button" data-vibe-tab="templates">2. Шаблоны в проект (4)</button>
+        <button class="workspace-tab ${activeTab === "quality" ? "active" : ""}" type="button" data-vibe-tab="quality">3. Чеклист сдачи (${doneCount}/${checklist.length}) и грабли</button>
+        <button class="workspace-tab ${activeTab === "legal" ? "active" : ""}" type="button" data-vibe-tab="legal">4. NDA, лицензии и продажи</button>
+      </div>
+
+      ${activeTab === "calc" ? calcBlock : activeTab === "templates" ? templatesBlock : activeTab === "quality" ? qualityBlock : legalBlock}
+
+      ${nextStepBannerHtml("Следующий раздел · 4 из 5", "Перейдите к рабочему станку: модели и команды Antigravity", "Быстрый поиск по 9 моделям меню и всем 38 командам чата и терминала agy.", "agy-commands", "Перейти к «Antigravity» →")}
     `;
+
+    document.querySelectorAll("[data-vibe-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.vibeTab = btn.dataset.vibeTab;
+        renderVibeCodingView();
+      });
+    });
 
     document.querySelectorAll("[data-tpl-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -345,41 +363,59 @@
       });
     });
 
-    document.getElementById("d-platform").addEventListener("change", (e) => {
-      state.dealPlatformId = e.target.value;
-      document.getElementById("deal-results").innerHTML = dealResultsHtml();
-    });
+    const platEl = document.getElementById("d-platform");
+    if (platEl) {
+      platEl.addEventListener("change", (e) => {
+        state.dealPlatformId = e.target.value;
+        document.getElementById("deal-results").innerHTML = dealResultsHtml();
+      });
+    }
 
-    document.getElementById("d-preset").addEventListener("change", (e) => {
-      state.dealPresetId = e.target.value;
-      const p = (TOOLKIT.dealPresets || []).find((x) => x.id === state.dealPresetId);
-      if (p) {
-        state.dealHours = p.defaultHours;
-        const hInp = document.getElementById("d-hours");
-        if (hInp) hInp.value = String(p.defaultHours);
-      }
-      document.getElementById("deal-results").innerHTML = dealResultsHtml();
-    });
+    const presetEl = document.getElementById("d-preset");
+    if (presetEl) {
+      presetEl.addEventListener("change", (e) => {
+        state.dealPresetId = e.target.value;
+        const p = (TOOLKIT.dealPresets || []).find((x) => x.id === state.dealPresetId);
+        if (p) {
+          state.dealHours = p.defaultHours;
+          const hInp = document.getElementById("d-hours");
+          if (hInp) hInp.value = String(p.defaultHours);
+        }
+        document.getElementById("deal-results").innerHTML = dealResultsHtml();
+      });
+    }
 
-    document.getElementById("d-hours").addEventListener("input", (e) => {
-      state.dealHours = Math.max(1, Number(e.target.value) || 1);
-      document.getElementById("deal-results").innerHTML = dealResultsHtml();
-    });
+    const hoursEl = document.getElementById("d-hours");
+    if (hoursEl) {
+      hoursEl.addEventListener("input", (e) => {
+        state.dealHours = Math.max(1, Number(e.target.value) || 1);
+        document.getElementById("deal-results").innerHTML = dealResultsHtml();
+      });
+    }
 
-    document.getElementById("d-rate").addEventListener("input", (e) => {
-      state.dealRate = Math.max(5, Number(e.target.value) || 5);
-      document.getElementById("deal-results").innerHTML = dealResultsHtml();
-    });
+    const rateEl = document.getElementById("d-rate");
+    if (rateEl) {
+      rateEl.addEventListener("input", (e) => {
+        state.dealRate = Math.max(5, Number(e.target.value) || 5);
+        document.getElementById("deal-results").innerHTML = dealResultsHtml();
+      });
+    }
 
-    document.getElementById("d-stack").addEventListener("change", (e) => {
-      state.dealStackId = e.target.value;
-      document.getElementById("deal-results").innerHTML = dealResultsHtml();
-    });
+    const stackEl = document.getElementById("d-stack");
+    if (stackEl) {
+      stackEl.addEventListener("change", (e) => {
+        state.dealStackId = e.target.value;
+        document.getElementById("deal-results").innerHTML = dealResultsHtml();
+      });
+    }
 
-    document.getElementById("d-support").addEventListener("change", (e) => {
-      state.dealIncludeSupport = e.target.checked;
-      document.getElementById("deal-results").innerHTML = dealResultsHtml();
-    });
+    const supEl = document.getElementById("d-support");
+    if (supEl) {
+      supEl.addEventListener("change", (e) => {
+        state.dealIncludeSupport = e.target.checked;
+        document.getElementById("deal-results").innerHTML = dealResultsHtml();
+      });
+    }
 
     document.querySelectorAll("[data-vibe-check]").forEach((cb) => {
       cb.addEventListener("change", () => {
