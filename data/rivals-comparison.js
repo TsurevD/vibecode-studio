@@ -1,7 +1,7 @@
 // Объективное сравнение 10 ИИ-платформ, руководство по качественному вайбкодингу и законной продаже клиентам,
 // а также дайджест обновлений за последние 2 недели (21 ноября – 5 декабря 2026) с акцентом на Google.
 window.ECOSYSTEM_RIVALS = {
-  lastUpdated: "2026-12-05",
+  lastUpdated: "2026-12-07",
 
   taskFilters: [
     { id: "all", label: "Все 10 платформ" },
@@ -548,6 +548,46 @@ window.ECOSYSTEM_RIVALS = {
   },
 
   twoWeekDigest: [
+    {
+      date: "2026-12-07",
+      scope: "google",
+      platform: "Gemini Live API / AI Studio",
+      severity: "HIGH",
+      title: "Релиз gemini-4-live (TTFT в 3× быстрее), 12-часовой SSD-кэш за $0 и маршрут Argon → Carbon",
+      summary: "В Gemini Live API вышла модель gemini-4-live, объединяющая мгновенный диалог и фоновый reasoning. Для линейки Gemini 4 включено Durable Implicit Caching (хранение префиксов на шифрованном SSD до 12 часов без доплаты), с середины декабря запросы gemini-4-argon в AI Studio переводятся на gemini-4-carbon, а в образах Vertex Workbench старый Gemini CLI окончательно заменён на Antigravity CLI.",
+      actionForBuilder: "Используйте gemini-4-live для голосовых и живых ассистентов (с thinking_level: MINIMAL), держите стабильные системные промпты для бесплатного 12-часового SSD-кэша и проверьте тарифы перед автопереходом Argon → Carbon.",
+      toolIds: ["gemini-4", "gemini-api", "google-ai-studio", "google-antigravity"]
+    },
+    {
+      date: "2026-12-07",
+      scope: "rivals",
+      platform: "Anthropic Claude",
+      severity: "HIGH",
+      title: "Claude Design встроен прямо в чат, Claude Code v2.1.334+ и обновление селектора моделей (8 дек)",
+      summary: "Anthropic встроила Claude Design непосредственно в меню Output и Artifacts основного чата, выпустила Claude Code v2.1.334+ с установкой плагинов по Git-адресу (/plugin install <git>) и фоновым запуском скиллов, а также предупредила о выводе старого пункта Sonnet 4.6 из общего веб-селектора 8 декабря в пользу актуальных сборок 5.5.",
+      actionForBuilder: "Обновите Claude Code в терминале для быстрой установки Git-плагинов и проверьте закреплённые модели в рабочих процессах команды до 8 декабря.",
+      toolIds: []
+    },
+    {
+      date: "2026-12-06",
+      scope: "rivals",
+      platform: "OpenAI ChatGPT / Codex",
+      severity: "MEDIUM",
+      title: "Выход Composer Predictions из беты, Codex CLI v0.174+ (--cloud) и интеграция с 1Password",
+      summary: "В ChatGPT (Pro, Business, Enterprise) стали общедоступны предсказания следующей реплики по клавише Tab, встроенный визуальный редактор плагинов и безопасная авторизация облачных браузерных задач через 1Password. Терминальный Codex CLI получил флаги --cloud и --env для переключения окружений.",
+      actionForBuilder: "Если используете Codex CLI или облачных браузерных агентов в команде, обновите CLI до v0.174+.",
+      toolIds: []
+    },
+    {
+      date: "2026-12-04",
+      scope: "rivals",
+      platform: "Alibaba Qwen / Ollama",
+      severity: "HIGH",
+      title: "Открытый MoE-релиз Qwen4-35B-A3B (Apache 2.0, контекст 1M, текст + фото + видео)",
+      summary: "Команда Qwen опубликовала мультимодальную открытую модель Qwen4-35B-A3B (35B параметров всего и лишь 3B активных на токен) под коммерчески чистой лицензией Apache 2.0 с окном 1 млн токенов и поддержкой локального запуска через квантованные сборки в Ollama.",
+      actionForBuilder: "Отличный кандидат для быстрых локальных пайплайнов под строгий NDA (высокая скорость за счёт 3B активных параметров) и недорогого мультимодального API.",
+      toolIds: ["gemma-4"]
+    },
     {
       date: "2026-12-05",
       scope: "google",
