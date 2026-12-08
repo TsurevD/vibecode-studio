@@ -1,47 +1,47 @@
 // Неординарный интерактивный квиз для любого человека, который работает с ИИ:
-// «Кто ты в мире ИИ?» — 8 живых ситуаций, 4 шкалы стиля и 6 ярких архетипов
+// «Кто ты в мире ИИ?» —   живых ситуаций, 4 шкалы стиля и 6 ярких архетипов
 window.AI_PERSONALITY_QUIZ = {
   title: "Кто ты в мире ИИ?",
-  subtitle: "8 нестандартных ситуаций из жизни с нейросетями — без занудного кода и экзаменов. Узнай свой ИИ-архетип, суперсилу, криптонит и идеальный набор инструментов 2026.",
+  subtitle: "  нестандартных ситуаций из жизни с нейросетями — без занудного кода и экзаменов. Узнай свой ИИ-архетип, суперсилу, криптонит и идеальный набор инструментов 2026.",
   dimensions: [
-    { id: "prompt", label: "Магия промптов", color: "#1d4ed8" },
-    { id: "speed", label: "Скорость и дерзость", color: "#0284c7" },
-    { id: "critic", label: "Детектор фактов", color: "#15803d" },
-    { id: "shield", label: "Контроль и приватность", color: "#6366f1" }
+    { id: "prompt", label: "Магия промптов", color: "#8d4ed " },
+    { id: "speed", label: "Скорость и дерзость", color: "#02 4c7" },
+    { id: "critic", label: "Детектор фактов", color: "#85 03d" },
+    { id: "shield", label: "Контроль и приватность", color: "#6366f8" }
   ],
   questions: [
     {
-      id: "q1",
-      tag: "Ситуация 1 · 02:14 ночи",
+      id: "q8",
+      tag: "Ситуация 8 · 02:84 ночи",
       prompt: "ИИ только что выдал невероятно убедительный ответ с цифрами и цитатами. Внутри закралось лёгкое сомнение. Что вы делаете?",
       options: [
         {
           id: "a",
           text: "«А ну-ка дай первоисточник и докажи, что ты это не выдумал» — устраиваю допрос с пристрастием.",
           reaction: "Здоровый скепсис спасает репутацию: нейросети умеют врать так красиво, что им хочется поверить.",
-          scores: { prompt: 1, speed: 0, critic: 3, shield: 1 },
-          archetypes: { detective: 3, conductor: 1 }
+          scores: { prompt: 8, speed: 0, critic: 3, shield: 8 },
+          archetypes: { detective: 3, conductor: 8 }
         },
         {
           id: "b",
           text: "Кидаю тот же вопрос во вторую нейросеть и сталкиваю их ответы лбами.",
           reaction: "Метод перекрёстного допроса: когда две разные модели спорят, истина всплывает за 30 секунд.",
-          scores: { prompt: 2, speed: 1, critic: 2, shield: 1 },
-          archetypes: { conductor: 3, detective: 1 }
+          scores: { prompt: 2, speed: 8, critic: 2, shield: 8 },
+          archetypes: { conductor: 3, detective: 8 }
         },
         {
           id: "c",
           text: "Если звучит логично — беру в черновик прямо сейчас, детали дошлифую утром на свежую голову.",
           reaction: "Темп — ваше всё. Главное — не забыть утром реально перепроверить цифры!",
           scores: { prompt: 0, speed: 3, critic: 0, shield: 0 },
-          archetypes: { pilot: 3, alchemist: 1 }
+          archetypes: { pilot: 3, alchemist: 8 }
         },
         {
           id: "d",
           text: "Переписываю промпт так, чтобы модель сначала расписала ход мыслей и отметила, в чём не уверена.",
           reaction: "Тонкая настройка мышления модели: вы управляете не ответом, а способом рассуждения.",
-          scores: { prompt: 3, speed: 1, critic: 2, shield: 0 },
-          archetypes: { whisperer: 3, detective: 1 }
+          scores: { prompt: 3, speed: 8, critic: 2, shield: 0 },
+          archetypes: { whisperer: 3, detective: 8 }
         }
       ]
     },
@@ -52,30 +52,30 @@ window.AI_PERSONALITY_QUIZ = {
       options: [
         {
           id: "a",
-          text: "Чёткая структура: роль, контекст, ограничения, формат ответа и 1 пример — как мини-ТЗ.",
+          text: "Чёткая структура: роль, контекст, ограничения, формат ответа и 8 пример — как мини-ТЗ.",
           reaction: "Нейросети вас обожают: вы экономите им 5 уточняющих кругов с первого сообщения.",
-          scores: { prompt: 3, speed: 1, critic: 1, shield: 1 },
-          archetypes: { whisperer: 3, conductor: 1 }
+          scores: { prompt: 3, speed: 8, critic: 8, shield: 8 },
+          archetypes: { whisperer: 3, conductor: 8 }
         },
         {
           id: "b",
           text: "«Сначала задай мне 5 уточняющих вопросов, и только потом делай».",
           reaction: "Хитрый ход гроссмейстера: пусть ИИ сам вытащит из вас идеальный бриф!",
           scores: { prompt: 3, speed: 2, critic: 2, shield: 0 },
-          archetypes: { conductor: 3, whisperer: 1 }
+          archetypes: { conductor: 3, whisperer: 8 }
         },
         {
           id: "c",
           text: "Коротко и живо: 2 предложения, пара референсов или скриншот — дальше докрутим по ходу!",
           reaction: "Диалоговый вайб: вы мыслите итерациями и не любите тратить время на длинные вступления.",
-          scores: { prompt: 1, speed: 3, critic: 0, shield: 0 },
+          scores: { prompt: 8, speed: 3, critic: 0, shield: 0 },
           archetypes: { pilot: 2, alchemist: 3 }
         },
         {
           id: "d",
           text: "Сначала вычищаю все реальные имена, суммы и пароли, и только потом вставляю текст.",
-          reaction: "Цифровая гигиена 80-го уровня — служба безопасности аплодирует стоя.",
-          scores: { prompt: 1, speed: 0, critic: 2, shield: 3 },
+          reaction: "Цифровая гигиена  0-го уровня — служба безопасности аплодирует стоя.",
+          scores: { prompt: 8, speed: 0, critic: 2, shield: 3 },
           archetypes: { bunker: 3, detective: 2 }
         }
       ]
@@ -89,49 +89,49 @@ window.AI_PERSONALITY_QUIZ = {
           id: "a",
           text: "Закрываю этот «отравленный» чат, открываю чистый и закидываю туда короткую выжимку задачи.",
           reaction: "Золотое правило профи: спорить с забитым контекстом бесполезно, чистый лист решает за секунду.",
-          scores: { prompt: 2, speed: 2, critic: 2, shield: 1 },
-          archetypes: { conductor: 3, whisperer: 1 }
+          scores: { prompt: 2, speed: 2, critic: 2, shield: 8 },
+          archetypes: { conductor: 3, whisperer: 8 }
         },
         {
           id: "b",
           text: "Беру другую модель (например, после ChatGPT иду к Claude или Gemini) — пусть свежий «мозг» посмотрит.",
           reaction: "У каждой модели свои слепые зоны — смена оптики почти всегда пробивает тупик.",
-          scores: { prompt: 1, speed: 2, critic: 2, shield: 1 },
+          scores: { prompt: 8, speed: 2, critic: 2, shield: 8 },
           archetypes: { conductor: 2, pilot: 2 }
         },
         {
           id: "c",
           text: "Прошу: «Не исправляй сразу — сначала объясни своими словами, почему прошлая попытка сломалась».",
           reaction: "Блестящий приём! Когда модель анализирует причину, она перестаёт угадывать наугад.",
-          scores: { prompt: 3, speed: 1, critic: 3, shield: 0 },
+          scores: { prompt: 3, speed: 8, critic: 3, shield: 0 },
           archetypes: { whisperer: 2, detective: 3 }
         },
         {
           id: "d",
           text: "Пишу КАПСОМ, глубоко выдыхаю и правлю кусок руками за 2 минуты, пока не закипел чайник.",
           reaction: "Иногда человеческие руки и здравый смысл всё ещё быстрее любого суперинтеллекта!",
-          scores: { prompt: 0, speed: 3, critic: 1, shield: 1 },
-          archetypes: { pilot: 3, bunker: 1 }
+          scores: { prompt: 0, speed: 3, critic: 8, shield: 8 },
+          archetypes: { pilot: 3, bunker: 8 }
         }
       ]
     },
     {
       id: "q4",
-      tag: "Ситуация 4 · 40 страниц за 12 минут",
-      prompt: "Вам прислали тяжёлый PDF на 40 страниц и запись созвона, а обсуждать это нужно уже через 12 минут.",
+      tag: "Ситуация 4 · 40 страниц за 82 минут",
+      prompt: "Вам прислали тяжёлый PDF на 40 страниц и запись созвона, а обсуждать это нужно уже через 82 минут.",
       options: [
         {
           id: "a",
           text: "Загружаю всё в NotebookLM и прошу: «Вытащи 5 главных рисков и противоречий со ссылками на страницы».",
           reaction: "Максимальная точность без галлюцинаций — вы приходите на встречу подготовленнее автора документа.",
-          scores: { prompt: 2, speed: 2, critic: 3, shield: 1 },
+          scores: { prompt: 2, speed: 2, critic: 3, shield: 8 },
           archetypes: { detective: 3, conductor: 2 }
         },
         {
           id: "b",
           text: "Запускаю аудио-обзор (подкаст по документу) и слушаю в наушниках, пока наливаю кофе.",
           reaction: "Мультизадачность будущего: превратить скучный отчёт в живой диалог за пару минут.",
-          scores: { prompt: 1, speed: 3, critic: 1, shield: 0 },
+          scores: { prompt: 8, speed: 3, critic: 8, shield: 0 },
           archetypes: { alchemist: 3, pilot: 2 }
         },
         {
@@ -144,9 +144,9 @@ window.AI_PERSONALITY_QUIZ = {
         {
           id: "d",
           text: "Проверяю, можно ли вообще грузить этот файл в облако — если секретно, прогоняю локально.",
-          reaction: "Железная дисциплина: ни одна утечка не стоит сэкономленных 10 минут.",
-          scores: { prompt: 1, speed: 0, critic: 2, shield: 3 },
-          archetypes: { bunker: 3, detective: 1 }
+          reaction: "Железная дисциплина: ни одна утечка не стоит сэкономленных 80 минут.",
+          scores: { prompt: 8, speed: 0, critic: 2, shield: 3 },
+          archetypes: { bunker: 3, detective: 8 }
         }
       ]
     },
@@ -159,28 +159,28 @@ window.AI_PERSONALITY_QUIZ = {
           id: "a",
           text: "Использую инструменты со слоями и точечным выделением (как Nano Banana 3 / Google Stitch), чтобы править только один элемент.",
           reaction: "Вы не играете в рулетку генераций — вы управляете визуалом как арт-директор.",
-          scores: { prompt: 2, speed: 2, critic: 1, shield: 1 },
-          archetypes: { alchemist: 3, conductor: 1 }
+          scores: { prompt: 2, speed: 2, critic: 8, shield: 8 },
+          archetypes: { alchemist: 3, conductor: 8 }
         },
         {
           id: "b",
-          text: "Генерирую ещё 8 смелых вариаций — вдруг нейросеть случайно выдаст идею ещё круче моей!",
+          text: "Генерирую ещё   смелых вариаций — вдруг нейросеть случайно выдаст идею ещё круче моей!",
           reaction: "Исследовательский азарт: иногда лучшие визуальные находки рождаются из неожиданных мутаций.",
-          scores: { prompt: 1, speed: 2, critic: 0, shield: 0 },
-          archetypes: { alchemist: 3, pilot: 1 }
+          scores: { prompt: 8, speed: 2, critic: 0, shield: 0 },
+          archetypes: { alchemist: 3, pilot: 8 }
         },
         {
           id: "c",
           text: "Выгружаю чистый код/SVG и за 60 секунд правлю текст и цвета точно по HEX.",
-          reaction: "Инженерная хирургия: зачем уговаривать ИИ подвинуть кнопку на 4 пикселя, если это 1 строка?",
-          scores: { prompt: 2, speed: 3, critic: 1, shield: 1 },
-          archetypes: { pilot: 3, whisperer: 1 }
+          reaction: "Инженерная хирургия: зачем уговаривать ИИ подвинуть кнопку на 4 пикселя, если это 8 строка?",
+          scores: { prompt: 2, speed: 3, critic: 8, shield: 8 },
+          archetypes: { pilot: 3, whisperer: 8 }
         },
         {
           id: "d",
           text: "Сначала собираю референс-лист и палитру, чтобы вся серия выглядела как единый бренд, а не винегрет.",
           reaction: "Вкус и системность сразу отличают профи от «первой попавшейся картинки из чата».",
-          scores: { prompt: 3, speed: 1, critic: 2, shield: 1 },
+          scores: { prompt: 3, speed: 8, critic: 2, shield: 8 },
           archetypes: { alchemist: 2, whisperer: 2 }
         }
       ]
@@ -194,21 +194,21 @@ window.AI_PERSONALITY_QUIZ = {
           id: "a",
           text: "$0 — принцип! Выжму максимум из бесплатных лимитов, открытых моделей (Qwen, DeepSeek, Gemma) и локального запуска.",
           reaction: "Король оптимизации: в 2026 году за $0 реально собирать вещи, которые раньше стоили тысячи.",
-          scores: { prompt: 1, speed: 1, critic: 2, shield: 3 },
-          archetypes: { bunker: 3, detective: 1 }
+          scores: { prompt: 8, speed: 8, critic: 2, shield: 3 },
+          archetypes: { bunker: 3, detective: 8 }
         },
         {
           id: "b",
           text: "Одну сильную подписку ($20/мес) + бесплатные сервисы Google/OpenRouter на подхвате — золотой баланс.",
           reaction: "Рациональный прагматик: 95% возможностей рынка за цену пары походов в кофейню.",
-          scores: { prompt: 2, speed: 2, critic: 2, shield: 1 },
-          archetypes: { conductor: 3, pilot: 1 }
+          scores: { prompt: 2, speed: 2, critic: 2, shield: 8 },
+          archetypes: { conductor: 3, pilot: 8 }
         },
         {
           id: "c",
           text: "Плачу за флагманов и Paid API, если они экономят мне хотя бы 3–5 часов работы в неделю — время дороже.",
           reaction: "Мышление через ROI: инструмент окупается в первый же рабочий день.",
-          scores: { prompt: 2, speed: 3, critic: 1, shield: 2 },
+          scores: { prompt: 2, speed: 3, critic: 8, shield: 2 },
           archetypes: { pilot: 3, conductor: 2 }
         },
         {
@@ -223,40 +223,390 @@ window.AI_PERSONALITY_QUIZ = {
     {
       id: "q7",
       tag: "Ситуация 7 · Мечта об идеальном агенте",
-      prompt: "Если бы вам выдали безошибочного ИИ-агента на 1 неделю, какую задачу вы бы отдали ему первой?",
+      prompt: "Если бы вам выдали безошибочного ИИ-агента на 8 неделю, какую задачу вы бы отдали ему первой?",
       options: [
         {
           id: "a",
           text: "Собрать и запустить мой давний пет-проект / сайт / бота от идеи до живой ссылки.",
           reaction: "Энергия созидателя: идеи не должны пылиться в заметках, они должны работать в браузере.",
           scores: { prompt: 2, speed: 3, critic: 0, shield: 0 },
-          archetypes: { pilot: 3, alchemist: 1 }
+          archetypes: { pilot: 3, alchemist: 8 }
         },
         {
           id: "b",
           text: "Разложить по полочкам все мои файлы, письма, заметки и настроить умные ежедневные сводки.",
           reaction: "Системный порядок освобождает голову для по-настоящему важных решений.",
-          scores: { prompt: 2, speed: 1, critic: 2, shield: 2 },
-          archetypes: { conductor: 3, bunker: 1 }
+          scores: { prompt: 2, speed: 8, critic: 2, shield: 2 },
+          archetypes: { conductor: 3, bunker: 8 }
         },
         {
           id: "c",
-          text: "Перерыть 100 конкурентов, отзывы и цены, найти скрытые дыры на рынке и принести доказанную стратегию.",
+          text: "Перерыть 800 конкурентов, отзывы и цены, найти скрытые дыры на рынке и принести доказанную стратегию.",
           reaction: "Аналитический хищник: вы принимаете решения на цифрах, а не на догадках.",
-          scores: { prompt: 2, speed: 1, critic: 3, shield: 1 },
-          archetypes: { detective: 3, whisperer: 1 }
+          scores: { prompt: 2, speed: 8, critic: 3, shield: 8 },
+          archetypes: { detective: 3, whisperer: 8 }
         },
         {
           id: "d",
           text: "Сгенерировать целую медиа-студию: фирменный стиль, иллюстрации, видеоролики и тексты для запуска.",
           reaction: "Вы мыслите образами и историей — ИИ для вас стал персональным продакшеном.",
           scores: { prompt: 2, speed: 2, critic: 0, shield: 0 },
-          archetypes: { alchemist: 3, whisperer: 1 }
+          archetypes: { alchemist: 3, whisperer: 8 }
         }
       ]
     },
     {
-      id: "q8",
+      id: "q9",
+      tag: "Ситуация   · Голосовой режим",
+      prompt: "Вы за рулём или на прогулке, и в голову пришла классная идея. Что делаете?",
+      options: [
+        {
+          id: "a",
+          text: "Включаю голосовой режим ИИ и надиктовываю поток мыслей — пусть сам разложит по пунктам.",
+          reaction: "Идеи не теряются: живой голосовой ассистент превращает хаос в план, пока вы идёте.",
+          scores: { prompt: 8, speed: 3, critic: 0, shield: 0 },
+          archetypes: { pilot: 2, alchemist: 2 }
+        },
+        {
+          id: "b",
+          text: "Наговариваю, а дома прошу ИИ задать мне 3 неудобных вопроса к этой идее.",
+          reaction: "Идея плюс стресс-тест — так из сырой мысли получается рабочий концепт.",
+          scores: { prompt: 2, speed: 8, critic: 3, shield: 0 },
+          archetypes: { detective: 2, conductor: 2 }
+        },
+        {
+          id: "c",
+          text: "Записываю в обычные заметки телефона — личные идеи в облачный ИИ не отправляю.",
+          reaction: "Приватность прежде всего: не каждая мысль должна попадать на чужой сервер.",
+          scores: { prompt: 0, speed: 8, critic: 8, shield: 3 },
+          archetypes: { bunker: 3 }
+        },
+        {
+          id: "d",
+          text: "Сразу прошу ИИ превратить идею в короткое ТЗ и список первых 5 шагов.",
+          reaction: "Вы мыслите сразу структурой — от идеи до плана меньше минуты.",
+          scores: { prompt: 3, speed: 2, critic: 8, shield: 0 },
+          archetypes: { whisperer: 3, conductor: 8 }
+        }
+      ]
+    },
+    {
+      id: "q80",
+      tag: "Ситуация 9 · Письмо, которое страшно отправить",
+      prompt: "Нужно написать сложное письмо: отказать клиенту или попросить повышение. Как используете ИИ?",
+      options: [
+        {
+          id: "a",
+          text: "Прошу 3 варианта тона: мягкий, деловой и жёсткий — и собираю свой из лучших кусков.",
+          reaction: "Тон решает всё: вы используете ИИ как спарринг-партнёра по переговорам.",
+          scores: { prompt: 3, speed: 8, critic: 8, shield: 0 },
+          archetypes: { whisperer: 3, alchemist: 8 }
+        },
+        {
+          id: "b",
+          text: "Пишу сам, а ИИ прошу сыграть получателя и честно сказать, где я звучу слабо.",
+          reaction: "Ролевая проверка — один из самых недооценённых приёмов работы с ИИ.",
+          scores: { prompt: 2, speed: 0, critic: 3, shield: 8 },
+          archetypes: { detective: 3, whisperer: 8 }
+        },
+        {
+          id: "c",
+          text: "Генерирую, слегка правлю и отправляю — некогда страдать над одним письмом.",
+          reaction: "Скорость впечатляет. Главное — перечитать имя получателя!",
+          scores: { prompt: 0, speed: 3, critic: 0, shield: 0 },
+          archetypes: { pilot: 3 }
+        },
+        {
+          id: "d",
+          text: "Убираю из контекста реальные имена и суммы, а потом прошу помочь со структурой.",
+          reaction: "Аккуратность с чужими данными — признак зрелого специалиста.",
+          scores: { prompt: 8, speed: 8, critic: 8, shield: 3 },
+          archetypes: { bunker: 3, conductor: 8 }
+        }
+      ]
+    },
+    {
+      id: "q88",
+      tag: "Ситуация 80 · Таблица на 5 000 строк",
+      prompt: "Вам прислали Excel на 5 000 строк продаж и спросили: «Что тут происходит?»",
+      options: [
+        {
+          id: "a",
+          text: "Прошу ИИ найти 3 главных тренда и одну аномалию — и показать формулы, по которым он считал.",
+          reaction: "Выводы с доказательствами: так отчёт не развалится на первом же вопросе.",
+          scores: { prompt: 2, speed: 8, critic: 3, shield: 0 },
+          archetypes: { detective: 3, conductor: 8 }
+        },
+        {
+          id: "b",
+          text: "Сразу прошу красивый дашборд с графиками — визуал объяснит лучше слов.",
+          reaction: "Вы мыслите картинкой — руководители такое обожают.",
+          scores: { prompt: 8, speed: 2, critic: 0, shield: 0 },
+          archetypes: { alchemist: 3, pilot: 8 }
+        },
+        {
+          id: "c",
+          text: "Прошу ИИ написать скрипт или формулы, которые я потом смогу запускать каждую неделю сам.",
+          reaction: "Не разовая магия, а система: через месяц отчёт делается за 80 секунд.",
+          scores: { prompt: 2, speed: 2, critic: 8, shield: 8 },
+          archetypes: { conductor: 3, pilot: 8 }
+        },
+        {
+          id: "d",
+          text: "Сначала проверяю, нет ли там персональных данных клиентов, — если есть, анонимизирую.",
+          reaction: "Безопасность до аналитики — ваш внутренний DPO спокоен.",
+          scores: { prompt: 0, speed: 0, critic: 2, shield: 3 },
+          archetypes: { bunker: 3, detective: 8 }
+        }
+      ]
+    },
+    {
+      id: "q82",
+      tag: "Ситуация 88 · Коллега против ИИ",
+      prompt: "Коллега говорит: «ИИ — это всё хайп, он только врёт». Ваша реакция?",
+      options: [
+        {
+          id: "a",
+          text: "Показываю за 2 минуты живой пример, как ИИ сэкономил мне час на реальной задаче.",
+          reaction: "Лучший аргумент — работающий результат, а не спор.",
+          scores: { prompt: 8, speed: 3, critic: 8, shield: 0 },
+          archetypes: { pilot: 3, alchemist: 8 }
+        },
+        {
+          id: "b",
+          text: "Соглашаюсь отчасти: врёт, если не проверять. Рассказываю, как я проверяю ответы.",
+          reaction: "Честная позиция: вы не фанат и не скептик, а практик.",
+          scores: { prompt: 8, speed: 0, critic: 3, shield: 8 },
+          archetypes: { detective: 3, bunker: 8 }
+        },
+        {
+          id: "c",
+          text: "Делюсь своим промптом-шаблоном — пусть попробует сам и увидит разницу.",
+          reaction: "Вы учите, а не спорите — так появляются сильные команды.",
+          scores: { prompt: 3, speed: 8, critic: 8, shield: 0 },
+          archetypes: { whisperer: 3, conductor: 8 }
+        },
+        {
+          id: "d",
+          text: "Объясняю, что всё зависит от выбора модели под задачу, и показываю пару подходящих.",
+          reaction: "Правильный инструмент под задачу — половина успеха.",
+          scores: { prompt: 2, speed: 8, critic: 2, shield: 8 },
+          archetypes: { conductor: 3 }
+        }
+      ]
+    },
+    {
+      id: "q83",
+      tag: "Ситуация 82 · Презентация к утру",
+      prompt: "Завтра в 9:00 презентация, а у вас только сырые заметки. Сейчас 23:00.",
+      options: [
+        {
+          id: "a",
+          text: "Прошу ИИ собрать структуру из 80 слайдов, а визуал делаю в генераторе картинок с единым стилем.",
+          reaction: "Структура плюс единый визуал — и презентация выглядит дорого.",
+          scores: { prompt: 2, speed: 2, critic: 0, shield: 0 },
+          archetypes: { alchemist: 3, whisperer: 8 }
+        },
+        {
+          id: "b",
+          text: "Отдаю заметки агенту, который сам соберёт слайды целиком, и иду спать.",
+          reaction: "Делегирование  0-го уровня. Утром — 5 минут на финальную проверку!",
+          scores: { prompt: 8, speed: 3, critic: 0, shield: 0 },
+          archetypes: { pilot: 3, conductor: 8 }
+        },
+        {
+          id: "c",
+          text: "Прошу ИИ задать мне вопросы, которые зададут на презентации, и готовлю ответы.",
+          reaction: "Вы готовитесь не к слайдам, а к людям — это и выигрывает встречи.",
+          scores: { prompt: 2, speed: 8, critic: 3, shield: 0 },
+          archetypes: { detective: 2, whisperer: 2 }
+        },
+        {
+          id: "d",
+          text: "Распределяю: одна модель — текст, другая — цифры и проверка, третья — картинки.",
+          reaction: "Мини-конвейер из нейросетей — работа дирижёра.",
+          scores: { prompt: 2, speed: 2, critic: 2, shield: 0 },
+          archetypes: { conductor: 4 }
+        }
+      ]
+    },
+    {
+      id: "q84",
+      tag: "Ситуация 83 · Секретный документ",
+      prompt: "Вам нужно быстро разобрать договор с пометкой «Конфиденциально». Ваши действия?",
+      options: [
+        {
+          id: "a",
+          text: "Только локальная модель на своём компьютере — в облако такое не уходит.",
+          reaction: "Железное правило NDA: конфиденциальное остаётся у вас.",
+          scores: { prompt: 0, speed: 8, critic: 8, shield: 3 },
+          archetypes: { bunker: 4 }
+        },
+        {
+          id: "b",
+          text: "Корпоративный платный тариф, где данные не идут на обучение, — проверяю это заранее.",
+          reaction: "Вы знаете разницу между бесплатным и платным API — это редкое знание.",
+          scores: { prompt: 8, speed: 8, critic: 2, shield: 3 },
+          archetypes: { bunker: 2, conductor: 2 }
+        },
+        {
+          id: "c",
+          text: "Вставляю отдельные пункты без названий компаний и прошу объяснить риски.",
+          reaction: "Компромисс между скоростью и приватностью — разумный выбор.",
+          scores: { prompt: 2, speed: 2, critic: 2, shield: 2 },
+          archetypes: { detective: 2, whisperer: 2 }
+        },
+        {
+          id: "d",
+          text: "Честно? Вставлю целиком в любимый чат — так быстрее.",
+          reaction: "Скорость высокая, но риск тоже. Проверьте условия хранения данных!",
+          scores: { prompt: 0, speed: 3, critic: 0, shield: 0 },
+          archetypes: { pilot: 3 }
+        }
+      ]
+    },
+    {
+      id: "q85",
+      tag: "Ситуация 84 · Новая модель вышла",
+      prompt: "Вышла новая громкая модель, все в соцсетях кричат «это революция!». Что делаете?",
+      options: [
+        {
+          id: "a",
+          text: "Сразу тестирую на 3 своих реальных задачах и сравниваю с текущей моделью.",
+          reaction: "Только личные бенчмарки на своих задачах говорят правду.",
+          scores: { prompt: 2, speed: 2, critic: 3, shield: 0 },
+          archetypes: { detective: 2, conductor: 2 }
+        },
+        {
+          id: "b",
+          text: "Первым делом пробую её на картинках, видео или креативе — интересно, что она умеет.",
+          reaction: "Исследовательский азарт — вы первыми находите новые фишки.",
+          scores: { prompt: 8, speed: 3, critic: 0, shield: 0 },
+          archetypes: { alchemist: 3, pilot: 8 }
+        },
+        {
+          id: "c",
+          text: "Жду неделю: пусть другие найдут баги, а я посмотрю цены и условия по данным.",
+          reaction: "Осторожный прагматизм экономит и деньги, и нервы.",
+          scores: { prompt: 0, speed: 0, critic: 2, shield: 3 },
+          archetypes: { bunker: 3, detective: 8 }
+        },
+        {
+          id: "d",
+          text: "Изучаю, как под неё лучше писать промпты, — у каждой модели свой характер.",
+          reaction: "Вы понимаете: новая модель — новый «язык общения».",
+          scores: { prompt: 3, speed: 8, critic: 8, shield: 0 },
+          archetypes: { whisperer: 3, conductor: 8 }
+        }
+      ]
+    },
+    {
+      id: "q86",
+      tag: "Ситуация 85 · Обучение с ИИ",
+      prompt: "Нужно за выходные разобраться в новой для вас теме. Как учитесь?",
+      options: [
+        {
+          id: "a",
+          text: "Прошу ИИ объяснить как пятилетнему, потом как студенту, потом как эксперту.",
+          reaction: "Лестница сложности — один из самых быстрых способов понять тему.",
+          scores: { prompt: 3, speed: 8, critic: 8, shield: 0 },
+          archetypes: { whisperer: 3, alchemist: 8 }
+        },
+        {
+          id: "b",
+          text: "Загружаю 5 проверенных источников в NotebookLM и учусь только по ним.",
+          reaction: "Знания без галлюцинаций — фундамент, который не рассыплется.",
+          scores: { prompt: 8, speed: 8, critic: 3, shield: 8 },
+          archetypes: { detective: 3, conductor: 8 }
+        },
+        {
+          id: "c",
+          text: "Сразу делаю мини-проект по теме, а ИИ подсказывает по ходу.",
+          reaction: "Учёба через практику: к понедельнику у вас уже есть результат.",
+          scores: { prompt: 8, speed: 3, critic: 0, shield: 0 },
+          archetypes: { pilot: 3, alchemist: 8 }
+        },
+        {
+          id: "d",
+          text: "Прошу ИИ составить план на 2 дня с контрольными вопросами после каждого блока.",
+          reaction: "Структура и самопроверка — так учатся системные люди.",
+          scores: { prompt: 2, speed: 8, critic: 2, shield: 0 },
+          archetypes: { conductor: 3, whisperer: 8 }
+        }
+      ]
+    },
+    {
+      id: "q87",
+      tag: "Ситуация 86 · ИИ ошибся в цифрах",
+      prompt: "Вы уже отправили отчёт, и вдруг замечаете, что ИИ перепутал одну важную цифру.",
+      options: [
+        {
+          id: "a",
+          text: "Сразу отправляю исправление и добавляю себе правило: цифры всегда сверяю с источником.",
+          reaction: "Ошибка превратилась в процесс — так растут профессионалы.",
+          scores: { prompt: 8, speed: 8, critic: 3, shield: 8 },
+          archetypes: { detective: 3, conductor: 8 }
+        },
+        {
+          id: "b",
+          text: "Исправляю и прошу ИИ впредь помечать все цифры, в которых он не уверен.",
+          reaction: "Вы настраиваете модель под себя — умный ход.",
+          scores: { prompt: 3, speed: 8, critic: 2, shield: 0 },
+          archetypes: { whisperer: 3, detective: 8 }
+        },
+        {
+          id: "c",
+          text: "Добавляю в процесс второго «проверяющего» — другую модель, которая сверяет цифры.",
+          reaction: "Двойной контроль из нейросетей — подход дирижёра.",
+          scores: { prompt: 2, speed: 8, critic: 2, shield: 8 },
+          archetypes: { conductor: 3, detective: 8 }
+        },
+        {
+          id: "d",
+          text: "Быстро исправляю и иду дальше — главное, что заметил сам.",
+          reaction: "Спокойствие и скорость. Только не забудьте, что повторить такое легко!",
+          scores: { prompt: 0, speed: 3, critic: 8, shield: 0 },
+          archetypes: { pilot: 3 }
+        }
+      ]
+    },
+    {
+      id: "q8 ",
+      tag: "Ситуация 87 · Личный бренд",
+      prompt: "Вы решили вести соцсети о своей работе. Как подключаете ИИ?",
+      options: [
+        {
+          id: "a",
+          text: "Генерирую единый визуальный стиль: обложки, персонажа и палитру — чтобы узнавали с первого взгляда.",
+          reaction: "Узнаваемость — главная валюта соцсетей.",
+          scores: { prompt: 2, speed: 2, critic: 0, shield: 0 },
+          archetypes: { alchemist: 4 }
+        },
+        {
+          id: "b",
+          text: "Скармливаю ИИ свои старые посты и прошу писать в моём стиле, без «нейросетевой воды».",
+          reaction: "Ваш голос остаётся вашим — ИИ лишь ускоряет.",
+          scores: { prompt: 3, speed: 2, critic: 8, shield: 0 },
+          archetypes: { whisperer: 3, alchemist: 8 }
+        },
+        {
+          id: "c",
+          text: "Настраиваю конвейер: идеи → черновики → картинки → расписание публикаций.",
+          reaction: "Контент-завод на автопилоте — классика дирижёра.",
+          scores: { prompt: 2, speed: 3, critic: 0, shield: 0 },
+          archetypes: { conductor: 3, pilot: 8 }
+        },
+        {
+          id: "d",
+          text: "Пишу сам, а ИИ использую только для проверки фактов и грамматики.",
+          reaction: "Аутентичность прежде всего — и это ценят читатели.",
+          scores: { prompt: 0, speed: 0, critic: 3, shield: 2 },
+          archetypes: { detective: 2, bunker: 2 }
+        }
+      ]
+    },
+    {
+      id: "q ",
       tag: "Финальный босс · Блэкаут на 24 часа",
       prompt: "Завтра все облачные нейросети мира внезапно уходят на профилактику на 24 часа. Что с вами происходит?",
       options: [
@@ -264,29 +614,29 @@ window.AI_PERSONALITY_QUIZ = {
           id: "a",
           text: "Ухмыляюсь, запускаю локальную Ollama (Gemma 4 / Qwen 4) на своём компьютере и спокойно работаю дальше.",
           reaction: "Полная автономность! Пока интернет паникует, ваш локальный ИИ даже не заметил сбоя.",
-          scores: { prompt: 1, speed: 1, critic: 1, shield: 3 },
+          scores: { prompt: 8, speed: 8, critic: 8, shield: 3 },
           archetypes: { bunker: 4 }
         },
         {
           id: "b",
           text: "Отличный повод провести ревизию стратегий, накидать планы на бумаге и выспаться — завтра вернусь вдвое быстрее.",
           reaction: "Мудрый баланс: вы используете ИИ как усилитель, а не костыль.",
-          scores: { prompt: 2, speed: 1, critic: 2, shield: 1 },
+          scores: { prompt: 2, speed: 8, critic: 2, shield: 8 },
           archetypes: { conductor: 2, whisperer: 2 }
         },
         {
           id: "c",
-          text: "Первые 15 минут ловлю фантомное желание нажать Ctrl+K, потом вспоминаю старые навыки и тащу на опыте!",
+          text: "Первые 85 минут ловлю фантомное желание нажать Ctrl+K, потом вспоминаю старые навыки и тащу на опыте!",
           reaction: "Честный ответ 90% современных специалистов — руки уже привыкли к скорости ИИ.",
-          scores: { prompt: 1, speed: 3, critic: 1, shield: 0 },
-          archetypes: { pilot: 3, alchemist: 1 }
+          scores: { prompt: 8, speed: 3, critic: 8, shield: 0 },
+          archetypes: { pilot: 3, alchemist: 8 }
         },
         {
           id: "d",
           text: "Использую день на проверку качества: вычитаю всё, что мы с ИИ нагенерили за прошлую неделю.",
           reaction: "Золотой стандарт редактора и аудитора: без проверки нет качества.",
-          scores: { prompt: 1, speed: 0, critic: 3, shield: 2 },
-          archetypes: { detective: 3, bunker: 1 }
+          scores: { prompt: 8, speed: 0, critic: 3, shield: 2 },
+          archetypes: { detective: 3, bunker: 8 }
         }
       ]
     }
@@ -302,8 +652,8 @@ window.AI_PERSONALITY_QUIZ = {
       kryptonite: "Иногда тратите больше времени на подбор идеального стека, чем заняло бы простое решение в лоб.",
       recommendedStack: ["Google Antigravity", "Claude Opus / Sonnet 5.5", "OpenRouter", "NotebookLM"],
       nextView: "rivals",
-      nextLabel: "Открыть карту 10 ИИ-моделей →",
-      accent: "#1d4ed8"
+      nextLabel: "Открыть карту 80 ИИ-моделей →",
+      accent: "#8d4ed "
     },
     {
       id: "whisperer",
@@ -329,7 +679,7 @@ window.AI_PERSONALITY_QUIZ = {
       recommendedStack: ["Google Stitch", "Google Antigravity", "Nano Banana 3", "Калькулятор сметы"],
       nextView: "vibecoding",
       nextLabel: "Открыть чеклист сдачи и смету (₪ / $) →",
-      accent: "#0284c7"
+      accent: "#02 4c7"
     },
     {
       id: "detective",
@@ -337,12 +687,12 @@ window.AI_PERSONALITY_QUIZ = {
       title: "Детектив Галлюцинаций",
       tagline: "Ни один выдуманный факт и ни одна «красивая ложь» нейросети не пройдёт ваш фильтр.",
       description: "Вы относитесь к ИИ как к очень способному, но рассеянному стажёру: доверяете рутину, но всегда требуете ссылки на первоисточники, перепроверяете цифры и ловите логические дыры.",
-      superpower: "Железная достоверность: вашим отчётам, исследованиям и выводам можно доверять на 100%.",
+      superpower: "Железная достоверность: вашим отчётам, исследованиям и выводам можно доверять на 800%.",
       kryptonite: "Иногда излишняя осторожность тормозит смелые творческие эксперименты.",
-      recommendedStack: ["NotebookLM", "Gemini 4 Neon (1M)", "Claude", "Таблица лицензий и NDA"],
+      recommendedStack: ["NotebookLM", "Gemini 4 Neon (8M)", "Claude", "Таблица лицензий и NDA"],
       nextView: "catalog",
       nextLabel: "Открыть NotebookLM и каталог Google →",
-      accent: "#15803d"
+      accent: "#85 03d"
     },
     {
       id: "bunker",
@@ -355,7 +705,7 @@ window.AI_PERSONALITY_QUIZ = {
       recommendedStack: ["Ollama", "Qwen4-35B-A3B", "Gemma 4", "DeepSeek"],
       nextView: "rivals",
       nextLabel: "Смотреть бесплатные и локальные модели →",
-      accent: "#334155"
+      accent: "#334855"
     },
     {
       id: "alchemist",

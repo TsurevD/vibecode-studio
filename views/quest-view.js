@@ -235,7 +235,7 @@
           <p>${esc(quiz.subtitle)}</p>
           <div class="quest-hud-bar">
             <div class="quest-hud-pill"><span>Прогресс:</span> <strong>${res.answered}/${questions.length} (${pct}%)</strong></div>
-            <div class="quest-hud-pill"><span>Время:</span> <strong>~2 минуты</strong></div>
+            <div class="quest-hud-pill"><span>Время:</span> <strong>~4 минуты</strong></div>
             <div class="quest-hud-pill"><span>Архетипов:</span> <strong>6</strong></div>
           </div>
         </div>
@@ -552,7 +552,7 @@
   function renderQuestView() {
     document.getElementById("view-quest").innerHTML = `
       <div class="workspace-tabs" role="tablist" aria-label="Выбор интерактива">
-        <button class="workspace-tab ${activeMode === "personality" ? "active" : ""}" type="button" data-arena-mode="personality">★ Квиз для всех: Кто ты в мире ИИ? (8 ситуаций)</button>
+        <button class="workspace-tab ${activeMode === "personality" ? "active" : ""}" type="button" data-arena-mode="personality">★ Квиз для всех: Кто ты в мире ИИ? (18 ситуаций)</button>
         <button class="workspace-tab ${activeMode === "architect" ? "active" : ""}" type="button" data-arena-mode="architect">Боевой квест: Архитектор ИИ-стека (7 миссий)</button>
       </div>
 
@@ -635,7 +635,7 @@
       const qCopy = document.getElementById("btn-quiz-copy");
       if (qCopy && res.winner) {
         qCopy.addEventListener("click", () => {
-          const text = `Мой ИИ-архетип в VibeCode Studio: «${res.winner.title}»!\n${res.winner.tagline}\nСуперсила: ${res.winner.superpower}\nМой стек 2026: ${(res.winner.recommendedStack || []).join(", ")}\nУзнай свой архетип за 2 минуты: https://tsurevd.github.io/vibecode-studio/#quest`;
+          const text = `Мой ИИ-архетип в VibeCode Studio: «${res.winner.title}»!\n${res.winner.tagline}\nСуперсила: ${res.winner.superpower}\nМой стек 2026: ${(res.winner.recommendedStack || []).join(", ")}\nУзнай свой архетип за 4 минуты: https://tsurevd.github.io/vibecode-studio/#quest`;
           copyText(text, "ИИ-паспорт скопирован в буфер!");
         });
       }
