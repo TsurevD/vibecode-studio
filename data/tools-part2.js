@@ -619,54 +619,58 @@ window.GOOGLE_TOOLS_PART2 = [
   },
   {
     id: "imagen",
-    name: "Imagen / Nano Banana (Image Generation & Editing)",
+    name: "Nano Banana 3 / Imagen (Image, Layers & SVG)",
     officialUrl: "https://deepmind.google/technologies/imagen/",
     categoryId: "media-gen",
     status: "VERIFIED",
-    lastChecked: "2026-12-04",
+    lastChecked: "2026-12-08",
     sources: ["SRC-029"],
-    simpleExplanation: "Семейство моделей Google для генерации и точного редактирования изображений (включая рендеринг читаемого текста на картинках, логотипов и иллюстраций).",
+    simpleExplanation: "Флагманская модель Google декабря 2026 для генерации и точечного редактирования графики (gemini-nano-banana-3): умеет раскладывать картинку на слои, выдавать редактируемые SVG с живым текстом, вырезать объекты на прозрачном фоне и рендерить до 4K (апскейл до 8K).",
     capabilities: [
-      "Фотореалистичная генерация изображений и иллюстраций с точным отображением текста",
-      "Итеративное редактирование областей, замена фона и сохранение консистентности объектов (в Flow)",
-      "Доступ через Gemini App, AI Studio, Google Flow и программный API"
+      "Точечное редактирование объектов и областей (выделение/маска/набросок) без перерисовки остального кадра",
+      "Разделение плоской картинки на отдельные слои (фон, объекты, графика, текст) с автоматической достройкой фона",
+      "Генерация многослойных SVG с живым редактируемым текстом и точными HEX-цветами через API",
+      "Нативный прозрачный фон (alpha cutouts) для иконок, стикеров и карточек товаров + 4K нативно / 8K апскейл",
+      "Доступ в Gemini App, Google AI Studio, Gemini API (gemini-nano-banana-3) и Google Flow"
     ],
     bestFor: [
-      "Обложек статей, баннеров, мокапов продуктов, иконок и рекламных изображений"
+      "Дизайна баннеров, карточек товаров, иконок на прозрачном фоне, инфографики и редактируемых SVG для сайтов"
     ],
     useCases: [
-      "Сгенерировать серию карточек товаров в едином визуальном стиле без фотосессии"
+      "Сгенерировать серию карточек товаров на прозрачном фоне с единым персонажем и точными бренд-цветами по HEX",
+      "Разложить готовый макет на слои и получить многослойный SVG с живым текстом через Gemini API"
     ],
     pros: [
-      "Отличная работа с текстом на изображениях и высокая детализация",
-      "Доступна бесплатно в Gemini App и по кредитам Flow"
+      "Редактирование по слоям и вывод живых SVG снимают главную боль AI-картинок (невозможность поправить текст/элемент)",
+      "Прозрачный фон из коробки, 4K/8K, точная типографика и высокая консистентность в диалоге",
+      "Доступна в Gemini App, AI Studio и через официальный API"
     ],
     cons: [
-      "Для сложных макетов UI всё ещё требует доработки дизайнером в Figma/Canva"
+      "Нативные многослойные SVG и массовый 4K/8K рендер ориентированы в первую очередь на API и платные лимиты"
     ],
-    pricingAndFreeLimits: "Базовая генерация доступна бесплатно в Gemini App и через 50 ежедневных кредитов Google Flow; массовый продакшен и апскейл — через Google AI Pro/Ultra или платный API [Проверено 2026-12-04].",
+    pricingAndFreeLimits: "Nano Banana 3 разворачивается в Gemini App, Google AI Studio, Gemini API (gemini-nano-banana-3) и бизнес-тарифах; базовая генерация доступна бесплатно, а массовый API/4K-продакшен — по тарифам Gemini API и Google AI Pro/Ultra [Проверено 2026-12-08].",
     limitationsAndReqs: [
-      "Встроенная маркировка SynthID"
+      "Встроенная маркировка SynthID + метаданные C2PA Content Credentials"
     ],
     analogues: {
-      google: ["google-flow", "gemini-app"],
-      competitors: ["GPT Image / DALL-E", "Midjourney", "Flux (Open Source)"]
+      google: ["google-flow", "google-stitch", "gemini-app"],
+      competitors: ["GPT Image", "Midjourney", "Flux (Open Source)"]
     },
-    integrations: ["gemini-app", "google-flow", "google-ai-studio", "gemini-api"],
+    integrations: ["gemini-app", "google-flow", "google-ai-studio", "gemini-api", "google-stitch"],
     projectExamples: [
-      "Визуалы для лендинга, блога и рекламных кампаний"
+      "Визуалы и иконки с прозрачным фоном для лендингов, e-commerce карточек и рекламных кампаний"
     ],
-    verdict: "Рекомендую использовать",
-    verdictReason: "Быстро закрывает потребность в качественных иллюстрациях и рекламных картинках прямо внутри Gemini и AI Studio.",
+    verdict: "Обязательно использовать",
+    verdictReason: "С выходом Nano Banana 3 (слои, прозрачный фон, живой SVG и 4K/8K) это один из самых практичных генераторов графики для веб-разработки и коммерческого дизайна.",
     costTier: 1,
     scores: {
-      practicality: 8,
+      practicality: 9,
       simplicity: 9,
       costValue: 8,
-      timeSaving: 9,
-      integration: 8,
-      commercialPotential: 8,
-      uniqueness: 7
+      timeSaving: 10,
+      integration: 9,
+      commercialPotential: 9,
+      uniqueness: 9
     },
     overlaps: ["google-flow"]
   },

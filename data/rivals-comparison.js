@@ -550,6 +550,16 @@ window.ECOSYSTEM_RIVALS = {
   twoWeekDigest: [
     {
       date: "2026-12-08",
+      scope: "google",
+      platform: "Google Nano Banana 3 (Gemini Image)",
+      severity: "HIGH",
+      title: "Релиз Nano Banana 3: разложение на слои, живые SVG через API, прозрачный фон и 4K/8K",
+      summary: "Google выпустила флагманскую модель генерации и редактирования изображений Nano Banana 3 (gemini-nano-banana-3) в Gemini App, AI Studio и Gemini API. Главные прорывы: точечное редактирование объектов без перерисовки сцены, автоматическое разложение картинки на отдельные слои (фон/объекты/текст), вывод многослойных SVG с живым редактируемым текстом через API, нативный прозрачный фон (alpha cutouts), управление цветами по HEX, 4K нативно / 8K апскейл и маркировка SynthID + C2PA.",
+      actionForBuilder: "Для лендингов, иконок, баннеров и e-commerce карточек используйте Nano Banana 3 вместо обычных генераторов: прозрачный фон и слои/SVG резко сокращают ручную доработку в Figma.",
+      toolIds: ["imagen", "google-ai-studio", "gemini-api", "google-stitch"]
+    },
+    {
+      date: "2026-12-08",
       scope: "rivals",
       platform: "Claude Code / Vertex AI / Bedrock",
       severity: "HIGH",
