@@ -61,10 +61,21 @@
       dimPct[k] = answered ? Math.min(100, Math.max(12, Math.round((dimTotals[k] / maxPossiblePerDim) * 100))) : 0;
     });
 
+    // Нормализация: у архетипов разный суммарный «вес» в вариантах ответов,
+    // поэтому сравниваем долю набранного от максимально возможного по каждому архетипу.
+    const globalTotals = {};
+    questions.forEach((qq) => {
+      qq.options.forEach((o) => {
+        Object.entries(o.archetypes || {}).forEach(([k, v]) => {
+          globalTotals[k] = (globalTotals[k] || 0) + v;
+        });
+      });
+    });
+
     let winner = (quiz.archetypes || [])[0];
     let bestScore = -1;
     (quiz.archetypes || []).forEach((a) => {
-      const s = archTotals[a.id] || 0;
+      const s = (archTotals[a.id] || 0) / Math.max(1, globalTotals[a.id] || 1);
       if (s > bestScore) {
         bestScore = s;
         winner = a;
