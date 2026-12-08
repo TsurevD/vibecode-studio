@@ -13,12 +13,12 @@ window.AI_MODELS_QUEST = {
       options: [
         {
           id: "a",
-          label: "Claude Pro / API (Sonnet 4.6) + локальный Ollama для чувствительных сниппетов",
+          label: "Claude Pro / API (Sonnet 5.5) + локальный Ollama для чувствительных сниппетов",
           tier: "optimal",
           xp: 150,
           metrics: { code: 10, value: 8, nda: 10, speed: 9 },
           verdict: "Идеальное попадание (+150 XP)",
-          explanation: "Коммерческий API Anthropic и платные бизнес-тарифы гарантируют Zero Data Retention / отсутствие обучения на данных клиента, а Claude Sonnet 4.6 держит топ-1 по чистому рефакторингу. Локальная Ollama (Qwen 3 / Gemma 4) полностью закрывает работу с реальными выписками без выхода в сеть."
+          explanation: "Коммерческий API Anthropic и платные бизнес-тарифы гарантируют Zero Data Retention / отсутствие обучения на данных клиента, а Claude Sonnet 5.5 держит топ-1 по чистому рефакторингу. Локальная Ollama (Qwen 3 / Gemma 4) полностью закрывает работу с реальными выписками без выхода в сеть."
         },
         {
           id: "b",
@@ -36,7 +36,7 @@ window.AI_MODELS_QUEST = {
           xp: 110,
           metrics: { code: 9, value: 9, nda: 9, speed: 9 },
           verdict: "Надёжный коммерческий выбор (+110 XP)",
-          explanation: "На платном уровне Gemini API и Vertex AI данные не используются для обучения моделей. Antigravity ускоряет сборку, но по сложной архитектуре и строгому код-ревью связка с Claude 4.6 часто даёт ещё меньше багов с первого прохода."
+          explanation: "На платном уровне Gemini API и Vertex AI данные не используются для обучения моделей. Antigravity ускоряет сборку, но по сложной архитектуре и строгому код-ревью связка с Claude 5.5 часто даёт ещё меньше багов с первого прохода."
         },
         {
           id: "d",
@@ -114,12 +114,12 @@ window.AI_MODELS_QUEST = {
         },
         {
           id: "b",
-          label: "Grok 4 — спросить в чате с поиском по X/Twitter",
+          label: "Grok 4.7 — спросить в чате с поиском по X/Twitter",
           tier: "trap",
           xp: 25,
           metrics: { code: 5, value: 6, nda: 5, speed: 6 },
           verdict: "Не тот инструмент (+25 XP)",
-          explanation: "Grok 4 силён в реальном времени по новостям X и быстрой генерации, но не предназначен для строгого цитирования пачки из 40 приватных PDF-документов."
+          explanation: "Grok 4.7 силён в реальном времени по новостям X и быстрой генерации, но не предназначен для строгого цитирования пачки из 40 приватных PDF-документов."
         },
         {
           id: "c",
@@ -151,12 +151,12 @@ window.AI_MODELS_QUEST = {
       options: [
         {
           id: "a",
-          label: "DeepSeek V3.2 API или Gemini 4 Hydrogen / Flash + Batch API + Prompt Caching",
+          label: "DeepSeek V4.1-Flash API или Gemini 4 Hydrogen + Batch API + Prompt Caching",
           tier: "optimal",
           xp: 150,
           metrics: { code: 9, value: 10, nda: 8, speed: 10 },
           verdict: "Экономия в 10–20 раз без потери качества (+150 XP)",
-          explanation: "Лёгкие модели нового поколения (Gemini 4 Hydrogen/Flash, DeepSeek V3.2) стоят доли доллара за 1M токенов, а Batch API (-50%) и кэширование системного промпта (-75%..90%) сводят чек за 500k классификаций к считанным долларам."
+          explanation: "Лёгкие модели нового поколения (DeepSeek V4.1-Flash от $0.15/$0.60 off-peak, Claude Haiku 5.5 $0.10/$0.50, Gemini 4 Hydrogen $1.50/$7.50) стоят от центов до пары долларов за 1M токенов, а Batch API (-50%) и кэширование системного промпта (-75%..90%) сводят чек за 500k классификаций к считанным долларам."
         },
         {
           id: "b",
@@ -197,12 +197,12 @@ window.AI_MODELS_QUEST = {
       options: [
         {
           id: "a",
-          label: "Claude 4.6 (Sonnet / Opus) + GPT-5.4 / Codex для перекрёстного код-ревью",
+          label: "Claude 5.5 (Sonnet / Opus) + GPT-6 Astra / Codex для перекрёстного код-ревью",
           tier: "optimal",
           xp: 150,
           metrics: { code: 10, value: 8, nda: 10, speed: 9 },
           verdict: "Инженерный золотой стандарт (+150 XP)",
-          explanation: "Claude 4.6 лучше всех держит многофайловую архитектуру и аккуратно правит сложный код, а независимое ревью через GPT-5.4 / Codex ловит скрытые edge-cases и ошибки в платёжной логике."
+          explanation: "Claude 5.5 лучше всех держит многофайловую архитектуру и аккуратно правит сложный код, а независимое ревью через GPT-6 Astra / Codex ловит скрытые edge-cases и ошибки в платёжной логике."
         },
         {
           id: "b",
@@ -224,12 +224,12 @@ window.AI_MODELS_QUEST = {
         },
         {
           id: "d",
-          label: "Kimi K2.5 / Qwen 3 Coder — прогнать через длинный контекст и тесты",
+          label: "Kimi K3 / Qwen4-Max — прогнать через длинный контекст и тесты",
           tier: "good",
           xp: 105,
           metrics: { code: 8, value: 10, nda: 7, speed: 8 },
           verdict: "Сильная бюджетная альтернатива (+105 XP)",
-          explanation: "Kimi K2.5 и Qwen 3 Coder показывают очень высокий уровень в кодинге за минимальные деньги, но на критичной платёжной логике всё равно важно делать финальное ревью и проверять политику хранения данных."
+          explanation: "Kimi K3 и Qwen4-Max показывают очень высокий уровень в кодинге за минимальные деньги, но на критичной платёжной логике всё равно важно делать финальное ревью и проверять политику хранения данных."
         }
       ]
     },
@@ -243,12 +243,12 @@ window.AI_MODELS_QUEST = {
       options: [
         {
           id: "a",
-          label: "Ollama + открытые веса Gemma 4 / Qwen 3 (локально на сервере клиники)",
+          label: "Ollama + открытые веса Gemma 4 / Qwen4-35B-A3B (локально на сервере клиники)",
           tier: "optimal",
           xp: 150,
           metrics: { code: 9, value: 10, nda: 10, speed: 9 },
           verdict: "Полная автономность и 0 утечек (+150 XP)",
-          explanation: "Ollama разворачивается за 5 минут в изолированной сети без интернета, а открытые модели Gemma 4 и Qwen 3 отлично работают с русским, ивритом и английским на 24–48 GB VRAM за $0 за токены."
+          explanation: "Ollama разворачивается за 5 минут в изолированной сети без интернета, а открытые модели Gemma 4 и Qwen4-35B-A3B (Apache 2.0) отлично работают с русским, ивритом и английским на 24–48 GB VRAM за $0 за токены."
         },
         {
           id: "b",
@@ -261,7 +261,7 @@ window.AI_MODELS_QUEST = {
         },
         {
           id: "c",
-          label: "DeepSeek R1 Distill / Qwen 3 через локальный vLLM",
+          label: "DeepSeek V4.1-Flash / Qwen4 через локальный vLLM",
           tier: "good",
           xp: 130,
           metrics: { code: 9, value: 10, nda: 10, speed: 10 },

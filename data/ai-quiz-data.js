@@ -300,7 +300,7 @@ window.AI_PERSONALITY_QUIZ = {
       description: "Ваша сильная сторона — системное мышление. Вы легко комбинируете модели: одну ставите на анализ документов, вторую — на сложную логику, третью — на быстрый черновик, экономя и время, и бюджет.",
       superpower: "Умеете разбить хаотичную задачу на чёткие этапы и выбрать оптимальный инструмент под каждый шаг.",
       kryptonite: "Иногда тратите больше времени на подбор идеального стека, чем заняло бы простое решение в лоб.",
-      recommendedStack: ["Google Antigravity", "Claude 4.6 / 5.5", "OpenRouter", "NotebookLM"],
+      recommendedStack: ["Google Antigravity", "Claude Opus / Sonnet 5.5", "OpenRouter", "NotebookLM"],
       nextView: "rivals",
       nextLabel: "Открыть карту 10 ИИ-моделей →",
       accent: "#1d4ed8"

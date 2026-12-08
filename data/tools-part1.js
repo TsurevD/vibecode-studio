@@ -65,17 +65,18 @@ window.GOOGLE_TOOLS_PART1 = [
   },
   {
     id: "gemini-4",
-    name: "Gemini 4 (Carbon / Neon / Hydrogen)",
+    name: "Gemini 4 (Carbon / Neon / Hydrogen / Live)",
     officialUrl: "https://ai.google.dev/gemini-api/docs",
     categoryId: "models-genai",
     status: "VERIFIED",
-    lastChecked: "2026-12-04",
+    lastChecked: "2026-12-08",
     sources: ["SRC-003", "SRC-004", "SRC-005"],
     simpleExplanation: "Главное поколение AI-моделей Google 2026 года: быстрая и экономичная Hydrogen для рутины, универсальная Neon и мощная Carbon для сложной инженерии.",
     capabilities: [
       "Единое контекстное окно 1 000 000 токенов (текст, код, изображения, PDF, длинное видео и аудио)",
       "Управление глубиной рассуждений thinking_level (low / medium / high / xhigh)",
       "Durable Implicit Caching (бесплатный кэш на SSD до 12 часов для повторяющихся контекстов)",
+      "Новая gemini-4-live для голосовых и живых ассистентов (TTFT в 3× быстрее при thinking_level: MINIMAL)",
       "Structured Outputs (строгий JSON Schema), tool calling и поиск Google Grounding"
     ],
     bestFor: [
@@ -168,7 +169,7 @@ window.GOOGLE_TOOLS_PART1 = [
     ],
     analogues: {
       google: ["gemini-4"],
-      competitors: ["Llama 4 (Scout/Maverick)", "Qwen 3.8 / Qwen 4", "DeepSeek-V4.1-Flash"]
+      competitors: ["Llama 4 (Scout/Maverick)", "Qwen 4 / Qwen4-35B-A3B", "DeepSeek-V4.1-Flash"]
     },
     integrations: ["kaggle", "google-colab", "vertex-ai", "gemini-api"],
     projectExamples: [

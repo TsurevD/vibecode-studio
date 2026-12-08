@@ -17,7 +17,7 @@
       firstStep: "Соберите UI-макеты в Google Stitch (экспорт в HTML/React), затем откройте проект в Antigravity.",
       targetView: "vibecoding",
       targetLabel: "Посчитать смету и взять SPEC.md →",
-      rivalTip: "Для сложного коммерческого бэкенда сравните Claude Pro, GPT-5.4 и DeepSeek."
+      rivalTip: "Для сложного коммерческого бэкенда сравните Claude Sonnet 5.5, GPT-6 Astra и DeepSeek V4."
     },
     {
       id: "chat",
@@ -29,7 +29,7 @@
       firstStep: "Для обычного диалога откройте Gemini App; для тонкой настройки системного промпта — AI Studio.",
       targetView: "rivals",
       targetLabel: "Сравнить с Claude и ChatGPT →",
-      rivalTip: "Для живой редактуры и копирайтинга также отлично подходят Claude 4.6 и ChatGPT."
+      rivalTip: "Для живой редактуры и копирайтинга также отлично подходят Claude 5.5 и ChatGPT (GPT-6)."
     },
     {
       id: "docs",
@@ -50,7 +50,7 @@
       sub: "Обложки для сайтов, рекламные креативы, монтаж сцен.",
       tools: ["imagen", "veo", "google-flow"],
       cost: "Есть бесплатные квоты и кредиты в тарифах Google AI Plus / Pro.",
-      firstStep: "Для графики откройте Imagen, для видеороликов со звуком — Veo и сцену в Google Flow.",
+      firstStep: "Для графики откройте Nano Banana 3 (слои, прозрачный фон, SVG), для видеороликов со звуком — Veo и сцену в Google Flow.",
       targetView: "catalog",
       targetLabel: "Смотреть медиа-сервисы →",
       rivalTip: "По физике движения и звуку в видео Google Veo держит топ-уровень среди платформ."
@@ -74,7 +74,7 @@
       sub: "100% офлайн под строгий NDA или ноутбуки с бесплатными T4.",
       tools: ["kaggle", "gemma-4"],
       cost: "Бесплатно ($0): 30+ ч/нед GPU T4 на Kaggle или локально через Ollama.",
-      firstStep: "Для облачных тестов откройте Kaggle Notebooks; для работы без интернета скачайте Ollama + Gemma 4 / Qwen 3.",
+      firstStep: "Для облачных тестов откройте Kaggle Notebooks; для работы без интернета скачайте Ollama + Gemma 4 / Qwen4-35B-A3B.",
       targetView: "rivals",
       targetLabel: "Смотреть локальные и $0 модели →",
       rivalTip: "Локальные веса (Ollama + Qwen/Gemma) — единственный вариант, где 0 байт уходит в облако."

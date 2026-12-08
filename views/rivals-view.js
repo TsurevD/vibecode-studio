@@ -53,7 +53,7 @@
       kimi: { text: "Kimi · 8.4", dx: 0, dy: -15, anchor: "middle" },
       google: { text: "Google AI · 9.0", dx: -22, dy: -14, anchor: "end", line: true },
       deepseek: { text: "DeepSeek · 8.9", dx: 18, dy: -6, anchor: "start", line: true },
-      qwen: { text: "Qwen 3 · 8.8", dx: -22, dy: 20, anchor: "end", line: true },
+      qwen: { text: "Qwen 4 · 8.8", dx: -22, dy: 20, anchor: "end", line: true },
       openrouter: { text: "OpenRouter / Groq · 8.0", dx: -22, dy: -10, anchor: "end", line: true },
       ollama: { text: "Ollama · 7.9", dx: 18, dy: 6, anchor: "start", line: true }
     };
