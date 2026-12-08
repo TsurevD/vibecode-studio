@@ -619,7 +619,7 @@ window.GOOGLE_TOOLS_PART2 = [
   },
   {
     id: "imagen",
-    name: "Nano Banana 3 / Imagen (Image, Layers & SVG)",
+    name: "Nano Banana 3 (Imagen)",
     officialUrl: "https://deepmind.google/technologies/imagen/",
     categoryId: "media-gen",
     status: "VERIFIED",

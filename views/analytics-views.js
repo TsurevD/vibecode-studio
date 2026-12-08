@@ -263,12 +263,12 @@
       .sort((a, b) => b.scores.costValue - a.scores.costValue || b.scores.practicality - a.scores.practicality)
       .map((t) => `
         <tr>
-          <td><button class="tool-chip" type="button" data-open-tool="${esc(t.id)}"><span class="dot" style="background:${catById[t.categoryId].color}"></span>${esc(t.name)}</button></td>
-          <td>${esc(costLabel(t.costTier))}</td>
-          <td><strong>${t.scores.costValue}/10</strong></td>
-          <td><strong>${t.scores.practicality}/10</strong></td>
-          <td style="font-size:12.5px;">${esc(t.pricingAndFreeLimits)}</td>
-          <td>${verdictPill(t.verdict)}</td>
+          <td class="mx-name-cell"><button class="tool-chip mx-tool-chip" type="button" data-open-tool="${esc(t.id)}"><span class="dot" style="background:${catById[t.categoryId].color}"></span><span>${esc(t.name)}</span></button></td>
+          <td class="mx-nowrap">${esc(costLabel(t.costTier))}</td>
+          <td class="mx-nowrap"><strong>${t.scores.costValue}/10</strong></td>
+          <td class="mx-nowrap"><strong>${t.scores.practicality}/10</strong></td>
+          <td class="mx-price-cell">${esc(t.pricingAndFreeLimits)}</td>
+          <td class="mx-verdict-cell">${verdictPill(t.verdict)}</td>
         </tr>`)
       .join("");
 

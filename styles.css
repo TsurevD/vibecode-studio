@@ -788,6 +788,35 @@ code {
   border-color: var(--text-muted);
 }
 
+/* Matrix table: readable name chips, no squeezed pills */
+.mx-name-cell {
+  min-width: 190px;
+}
+.mx-tool-chip {
+  border-radius: 10px;
+  padding: 6px 10px;
+  text-align: left;
+  line-height: 1.3;
+  font-weight: 600;
+  align-items: flex-start;
+}
+.mx-tool-chip .dot {
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.mx-nowrap {
+  white-space: nowrap;
+}
+.mx-price-cell {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-soft);
+  min-width: 280px;
+}
+.mx-verdict-cell .pill {
+  white-space: nowrap;
+}
+
 .dot {
   width: 7px;
   height: 7px;
