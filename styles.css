@@ -2442,6 +2442,221 @@ body.dark-theme .row-highlighted {
   }
 }
 
+/* ===== AI Personality Quiz ("Кто ты в мире ИИ?") ===== */
+.quiz-progress-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.quiz-dots-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.quiz-dot-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.quiz-dot-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.quiz-dot-btn.is-done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.quiz-dot-btn.is-current {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.quiz-dna-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.quiz-dna-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.quiz-dna-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.quiz-dna-track {
+  height: 8px;
+  background: var(--bg-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.quiz-dna-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.arch-passport-card {
+  background: var(--bg-card);
+  border: 2px solid var(--arch-accent, var(--accent));
+  border-radius: 18px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.arch-passport-top {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.arch-passport-emblem {
+  width: 124px;
+  height: 124px;
+  border-radius: 20px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+}
+.arch-emblem-svg {
+  width: 104px;
+  height: 104px;
+}
+.arch-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--arch-accent, var(--accent));
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.arch-passport-intro h3 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+.arch-tagline {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.arch-desc {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.arch-traits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.arch-trait-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.arch-trait-box.is-super {
+  border-left: 4px solid var(--success);
+}
+.arch-trait-box.is-krypto {
+  border-left: 4px solid var(--warn);
+}
+.arch-trait-lbl {
+  font-size: 11.5px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+.arch-trait-box p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.arch-stack-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.arch-stack-chip {
+  display: inline-block;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.arch-all-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.arch-mini-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.arch-mini-card.is-mine {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.arch-mini-card p {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .quiz-dna-strip,
+  .arch-traits-grid,
+  .arch-all-grid {
+    grid-template-columns: 1fr;
+  }
+  .arch-passport-top {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -279,14 +279,14 @@
 
         <div class="visual-banner-card quest-promo-card" style="margin-top:16px;margin-bottom:0;">
           <div class="visual-banner-media">
-            <img src="assets/quest-arena.jpg" alt="Квест по ИИ-моделям 2026" loading="lazy" />
+            <img src="assets/quiz-archetypes.jpg" alt="Неординарный квиз: Кто ты в мире ИИ?" loading="lazy" />
           </div>
           <div class="visual-banner-copy">
-            <span class="hero-kicker">Практика · 5 минут</span>
-            <h3 style="margin:4px 0 8px;font-size:20px;">Квест: Архитектор ИИ-стека 2026</h3>
-            <p>7 жизненных ситуаций: строгий финтех-NDA, запуск MVP за $0, разбор 40 PDF, 500k запросов по API и офлайн-клиника. Узнайте свой ранг и получите радар навыков.</p>
+            <span class="hero-kicker">Новинка · Подходит любому человеку, который работает с ИИ</span>
+            <h3 style="margin:4px 0 8px;font-size:20px;">Квиз «Кто ты в мире ИИ?» + Боевой квест на 7 миссий</h3>
+            <p>8 неординарных жизненных ситуаций без занудного кода: узнайте свой ИИ-архетип (от «Дирижёра Роя» до «Цифрового Бункерщика»), суперсилу, криптонит и персональный стек 2026. А для профи внутри ждёт боевой квест на 7 миссий.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
-              <button class="btn btn-primary" type="button" data-go-view="quest">${esc(getQuestProgressLabel())}</button>
+              <button class="btn btn-primary" type="button" data-go-view="quest">Узнать свой ИИ-архетип за 2 мин →</button>
             </div>
           </div>
         </div>
