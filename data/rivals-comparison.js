@@ -1,7 +1,7 @@
 // Объективное сравнение 10 ИИ-платформ, руководство по качественному вайбкодингу и законной продаже клиентам,
 // а также дайджест обновлений за последние 2 недели (21 ноября – 5 декабря 2026) с акцентом на Google.
 window.ECOSYSTEM_RIVALS = {
-  lastUpdated: "2026-12-07",
+  lastUpdated: "2026-12-08",
 
   taskFilters: [
     { id: "all", label: "Все 10 платформ" },
@@ -548,6 +548,26 @@ window.ECOSYSTEM_RIVALS = {
   },
 
   twoWeekDigest: [
+    {
+      date: "2026-12-08",
+      scope: "rivals",
+      platform: "Claude Code / Vertex AI / Bedrock",
+      severity: "HIGH",
+      title: "Claude Code v2.1.339 (Haiku 5.5 в Vertex AI и Bedrock), Terraform-провайдер и автокомпакт 400K",
+      summary: "В Claude Code v2.1.339 добавлена быстрая модель Haiku 5.5 в меню /model для Google Cloud Vertex AI, Amazon Bedrock и AWS Foundry, а также защита от случайной смены организации/аккаунта в активной сессии. Одновременно Anthropic открыла бета-провайдер Terraform (anthropics/anthropic) для описания управляемых агентов как кода и сдвинула автосжатие 1M-сессий к 400K токенов по умолчанию (переключается командой /autocompact 1M).",
+      actionForBuilder: "Подключайте быструю Haiku 5.5 через Vertex AI для дешёвых фоновых задач и учитывайте новый порог автокомпакта 400K на длинных сессиях.",
+      toolIds: ["vertex-ai"]
+    },
+    {
+      date: "2026-12-08",
+      scope: "rivals",
+      platform: "DeepSeek / Open-Weight",
+      severity: "MEDIUM",
+      title: "Открытый движок DeepInfer (Apache 2.0) и новая политика публикации весов DeepSeek",
+      summary: "DeepSeek опубликовала Systemic Risk Management Policy (будущие флагманские модели при высоком уровне системных рисков могут выходить без открытых весов до подтверждения запаса безопасности) и открыла высокопроизводительный инференс-движок DeepInfer под лицензией Apache 2.0 для дешёвого продакшена V4.1-Flash.",
+      actionForBuilder: "Для локальных и self-hosted NDA-проектов заранее фиксируйте проверенные открытые веса (Gemma 4, Qwen 4, текущие DeepSeek), не полагаясь на то, что все будущие флагманы останутся открытыми.",
+      toolIds: ["gemma-4"]
+    },
     {
       date: "2026-12-07",
       scope: "google",
