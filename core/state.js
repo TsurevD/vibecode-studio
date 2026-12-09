@@ -67,7 +67,7 @@
     rivalsTab: "overview",
     rivalsExpandAll: false,
     vibeTab: "calc",
-    updatesScope: "google",
+    updatesScope: "all",
     agyGroup: "all",
     agySearch: "",
     activeTemplateId: TOOLKIT.templates[0] ? TOOLKIT.templates[0].id : "spec",

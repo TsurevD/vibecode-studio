@@ -9,7 +9,7 @@
   function renderUpdatesView() {
     const sevColors = { CRITICAL: "#b91c1c", HIGH: "#b45309", MEDIUM: "#1d4ed8" };
     const digest = RIVALS.twoWeekDigest || [];
-    const scope = state.updatesScope || "google";
+    const scope = state.updatesScope || "all";
     const filteredDigest = scope === "all" ? digest : digest.filter((d) => d.scope === scope);
     const googleCount = digest.filter((d) => d.scope === "google").length;
     const rivalsCount = digest.filter((d) => d.scope === "rivals").length;
