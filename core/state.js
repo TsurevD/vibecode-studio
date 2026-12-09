@@ -188,6 +188,7 @@
     const groups = {
       models: [
         { id: "rivals", label: "Сравнение 10 ИИ-моделей" },
+        { id: "assistants", label: "ChatGPT и Claude: функции и экономия" },
         { id: "matrix", label: "Калькулятор API и лимиты $0" }
       ],
       projects: [

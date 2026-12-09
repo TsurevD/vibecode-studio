@@ -51,7 +51,7 @@
       state.view = "wizard";
       return;
     }
-    const allowed = new Set(["map", "rivals", "vibecoding", "agy-commands", "learn", "catalog", "compare", "graph", "matrix", "wizard", "updates", "quest"]);
+    const allowed = new Set(["map", "rivals", "vibecoding", "agy-commands", "learn", "catalog", "compare", "graph", "matrix", "wizard", "updates", "quest", "assistants"]);
     if (allowed.has(hash)) state.view = hash;
   }
 
@@ -59,6 +59,7 @@
     map: "map",
     rivals: "rivals",
     matrix: "rivals",
+    assistants: "rivals",
     vibecoding: "vibecoding",
     learn: "vibecoding",
     wizard: "vibecoding",

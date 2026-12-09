@@ -191,6 +191,7 @@
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" data-go-view="vibecoding">Рассчитать стоимость проекта</button>
             <button class="btn btn-outline" type="button" data-go-view="rivals">Рейтинг 10 ИИ-моделей</button>
+            <button class="btn btn-outline" type="button" data-go-view="assistants">ChatGPT и Claude: шпаргалка</button>
             <button class="btn btn-outline" type="button" data-go-view="quest">★ Квест по моделям</button>
           </div>
           <div class="hero-mini-kpis" aria-label="Ключевые разделы">

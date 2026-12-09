@@ -2696,3 +2696,26 @@ body.dark-theme .row-highlighted {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== ChatGPT & Claude cheat sheet ===== */
+.asst-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 20px; align-items: start; }
+.asst-search { min-width: 240px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-card); color: var(--text); font: inherit; font-size: 13.5px; }
+.asst-kw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.asst-kw-card { background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--asst-accent, var(--accent)); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px; }
+.asst-kw-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.asst-kw-term { font-size: 13.5px; font-weight: 700; color: var(--text); background: var(--bg-soft); padding: 3px 8px; }
+.asst-kw-plan { font-size: 11.5px; color: var(--text-muted); text-align: right; }
+.asst-kw-what { margin: 0; font-size: 13.5px; color: var(--text-soft); line-height: 1.5; }
+.asst-kw-tip { font-size: 12.5px; color: var(--text); background: var(--bg-soft); border-radius: 8px; padding: 7px 10px; }
+.asst-save-panel { position: sticky; top: 130px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow-sm); }
+.asst-save-panel h3 { margin: 0 0 12px; font-size: 16px; }
+.asst-save-item { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.asst-save-item:last-of-type { border-bottom: none; }
+.asst-save-item p { margin: 3px 0 0; font-size: 12.5px; color: var(--text-soft); line-height: 1.45; }
+.asst-save-item strong { font-size: 13.5px; }
+.asst-save-num { flex: 0 0 24px; height: 24px; border-radius: 7px; background: var(--success-bg); color: var(--success); font-size: 12px; font-weight: 750; display: grid; place-items: center; }
+@media (max-width: 900px) {
+  .asst-layout, .asst-kw-grid { grid-template-columns: 1fr; }
+  .asst-save-panel { position: static; }
+  .asst-search { min-width: 0; width: 100%; }
+}

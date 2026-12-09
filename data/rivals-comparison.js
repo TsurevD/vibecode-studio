@@ -552,6 +552,16 @@ window.ECOSYSTEM_RIVALS = {
     {
       date: "2026-12-09",
       scope: "rivals",
+      platform: "Anthropic Claude",
+      severity: "HIGH",
+      title: "Projects в Claude стали «координатором»: с 9 декабря включены по умолчанию в тарифе Team",
+      summary: "Обновлённые Projects больше не просто папки с файлами: вы описываете большую цель в одном разговоре, а Claude сам запускает параллельные подзадачи в отдельных облачных ветках, следит за ними и присылает итог. В Team включено по умолчанию с 9 декабря (админ может отключить), в Enterprise — по желанию. Рядом развиваются Skills (повторяемые сценарии), Cowork (задачи «под ключ» в чате), Artifacts и коннекторы к Google Workspace и Microsoft 365.",
+      actionForBuilder: "Для больших задач клиента описывайте цель целиком — Claude распределит работу сам. Подробная шпаргалка по функциям Claude и ChatGPT — в разделе «Модели и цены → ChatGPT и Claude».",
+      toolIds: []
+    },
+    {
+      date: "2026-12-09",
+      scope: "rivals",
       platform: "OpenAI ChatGPT · Dots",
       severity: "HIGH",
       title: "Агенты Dots получили свой email (@dotmail.com) и доступны в Plus, Pro, Business и Enterprise",
