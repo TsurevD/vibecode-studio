@@ -1,7 +1,7 @@
 // Объективное сравнение 10 ИИ-платформ, руководство по качественному вайбкодингу и законной продаже клиентам,
 // а также дайджест обновлений за последние 2 недели (21 ноября – 5 декабря 2026) с акцентом на Google.
 window.ECOSYSTEM_RIVALS = {
-  lastUpdated: "2026-12-11",
+  lastUpdated: "2026-12-13",
 
   taskFilters: [
     { id: "all", label: "Все 10 платформ" },
@@ -68,10 +68,10 @@ window.ECOSYSTEM_RIVALS = {
       categoryTag: "Универсальный стандарт",
       rankLabel: "Топ-универсал",
       tagline: "Сильный баланс между кодом (GPT-6 Astra / Sol), поиском, голосом GPT-Live и фоновыми агентами Dots, которые сами работают на своём облачном компьютере.",
-      models: "GPT-6 Astra (флагман), GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna · агенты Dots · голос GPT-Live",
+      models: "GPT-6.3 Astra (флагман, 24ч reasoning), GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna · агенты Dots · голос GPT-Live",
       freeTier: "$0: базовый доступ к лёгкой модели GPT-6 Luna и части инструментов.",
       paidPlan: "Лёгкий тариф ~$8/мес · ChatGPT Plus $20/мес · ChatGPT Pro $100–500/мес.",
-      apiPrice: "GPT-6.1 Sol — $2/$10 · флагман GPT-6 Astra — $10/$50 за 1M токенов.",
+      apiPrice: "GPT-6.1/6.2 Sol — $2/$10 · новый флагман GPT-6.3 Astra — $8/$40 за 1M токенов.",
       licenseAndNda: "Paid API и Business/Enterprise не обучаются на ваших данных по умолчанию. Обычный бесплатный чат для NDA-кода не подходит без отключения обучения.",
       ndaLevel: "safe",
       ndaLabel: "NDA: Безопасно (Paid/API)",
@@ -549,6 +549,26 @@ window.ECOSYSTEM_RIVALS = {
   },
 
   twoWeekDigest: [
+    {
+      date: "2026-12-13",
+      scope: "rivals",
+      platform: "OpenAI · GPT-6.3 Astra",
+      severity: "HIGH",
+      title: "Вышел флагман GPT-6.3 Astra: автономный reasoning до 24 часов, нативное аудио/видео и API $8/$40",
+      summary: "OpenAI запустила GPT-6.3 Astra (gpt-6.3-astra) в ChatGPT, Codex и API. Главная фишка — режим длительного автономного рассуждения (до 24 часов работы над сложной задачей), нативное понимание аудио и видео и заметный прирост в агентных тестах программирования (Terminal-Bench 4.1). Стандартная цена API — $8 вход / $40 выход за 1M токенов.",
+      actionForBuilder: "Для самых тяжёлых инженерных и многочасовых агентных задач в Codex / API тестируйте gpt-6.3-astra, но для рутины по-прежнему держите Sol ($2/$10) или Luna ($0.10/$0.50).",
+      toolIds: []
+    },
+    {
+      date: "2026-12-12",
+      scope: "google",
+      platform: "Google Gemini · Claude Code",
+      severity: "MEDIUM",
+      title: "Gemini Transcribe 1 (до 8 часов аудио с диаризацией) и усиление песочницы Claude Code",
+      summary: "Google представила специализированную модель Gemini Transcribe 1 для расшифровки длинных записей до 8 часов с точным разделением спикеров. Anthropic опубликовала декабрьский отчёт по безопасности внутренних тестов (Model 7) и обновила песочницу Claude Code на macOS (настройка sandbox.allowNewRepositories).",
+      actionForBuilder: "Для расшифровки длинных клиентских созвонов, интервью и вебинаров проверяйте Gemini Transcribe 1 вместо ручной нарезки аудио.",
+      toolIds: ["gemini-4", "gemini-api"]
+    },
     {
       date: "2026-12-11",
       scope: "google",
