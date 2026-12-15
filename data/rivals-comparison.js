@@ -1,7 +1,7 @@
 // Объективное сравнение 10 ИИ-платформ, руководство по качественному вайбкодингу и законной продаже клиентам,
 // а также дайджест обновлений за последние 2 недели (21 ноября – 5 декабря 2026) с акцентом на Google.
 window.ECOSYSTEM_RIVALS = {
-  lastUpdated: "2026-12-13",
+  lastUpdated: "2026-12-15",
 
   taskFilters: [
     { id: "all", label: "Все 10 платформ" },
@@ -141,7 +141,7 @@ window.ECOSYSTEM_RIVALS = {
       categoryTag: "Дёшево / Open-Weight",
       rankLabel: "№1 по цене/качеству",
       tagline: "Открытая модель под лицензией MIT: уровень сильных платных моделей за копейки по API (и бесплатно в веб-чате).",
-      models: "DeepSeek-V4 Pro, DeepSeek-V4.1-Flash (552B MoE, 1M контекст, мультимодальность)",
+      models: "DeepSeek-V4 Pro, DeepSeek-V4.1-Flash-1214 (MIT, 1M контекст, Computer Use + параллельные инструменты)",
       freeTier: "$0: бесплатный веб-чат на chat.deepseek.com без жёстких платных барьеров.",
       paidPlan: "Отдельной обязательной подписки нет — платите только по API по факту расхода.",
       apiPrice: "Flash: $0.15/$0.60 off-peak ($0.30/$1.20 peak, кэш от $0.003!) · V4 Pro: $0.66/$1.98 off-peak.",
@@ -549,6 +549,46 @@ window.ECOSYSTEM_RIVALS = {
   },
 
   twoWeekDigest: [
+    {
+      date: "2026-12-15",
+      scope: "google",
+      platform: "Google Gemini API · Gemini Agent",
+      severity: "CRITICAL",
+      title: "Сегодня отключён gemini-4-argon (автоперевод на Carbon $4/$20) + бесплатный Gemini Agent в приложении",
+      summary: "15 декабря Google официально вывела gemini-4-argon из Gemini API, AI Studio и Vertex AI — старые запросы автоматически маршрутизируются на Gemini 4 Carbon по тарифу $4/$20 за 1M токенов (плюс истекла поддержка старых образов Workbench на Python 3.10). Одновременно 14 декабря Google открыла бесплатный доступ к универсальному Gemini Agent на базе Gemini 4 Neon в приложении Gemini (старт в США, Канаде, Австралии и Южной Корее).",
+      actionForBuilder: "Проверьте конфиги проектов: если где-то остался ID gemini-4-argon, замените его на Hydrogen ($1.50/$7.50) или Neon ($3/$15), чтобы не переплачивать по ставке Carbon.",
+      toolIds: ["gemini-4", "gemini-api", "google-ai-studio", "vertex-ai"]
+    },
+    {
+      date: "2026-12-14",
+      scope: "rivals",
+      platform: "DeepSeek",
+      severity: "HIGH",
+      title: "Релиз DeepSeek-V4.1-Flash-1214 (MIT): Computer Use агент и параллельные вызовы инструментов за прежнюю цену",
+      summary: "DeepSeek выпустила открытую модель DeepSeek-V4.1-Flash-1214 под лицензией MIT (веб, приложение, API и Hugging Face). Модель получила долгосрочный Computer Use (управление десктопом по экрану) и параллельные вызовы инструментов, сохранив окно 1M токенов и копеечные ставки API ($0.15–$0.30/M вход).",
+      actionForBuilder: "Сильнейший бюджетный апгрейд для агентных пайплайнов и автоматизации десктопа: параллельные tool calls заметно ускоряют сложные цепочки.",
+      toolIds: []
+    },
+    {
+      date: "2026-12-14",
+      scope: "rivals",
+      platform: "OpenAI · Skydive & ChatGPT",
+      severity: "HIGH",
+      title: "Запуск Skydive (управление ПК по живому видео в 10× быстрее) и слияние Chat/Work со слайдером reasoning",
+      summary: "OpenAI представила нового агента управления компьютером Skydive: вместо редких скриншотов он смотрит непрерывный видеопоток экрана и кликает/печатает более чем в 10 раз быстрее прежних computer-use агентов. Также 14 декабря режимы Chat и Work в ChatGPT окончательно объединены с общим лимитом Codex и ползунком глубины рассуждений.",
+      actionForBuilder: "В шпаргалку «ChatGPT и Claude» добавлена карточка Skydive — для автоматизации веб- и десктоп-рутины это новый ориентир скорости.",
+      toolIds: []
+    },
+    {
+      date: "2026-12-14",
+      scope: "rivals",
+      platform: "Anthropic Claude · OpenRouter",
+      severity: "MEDIUM",
+      title: "Отдельный сайт Claude Design закрыт (всё внутри чата) + бета-субагенты в OpenRouter для экономии токенов",
+      summary: "14 декабря Anthropic окончательно закрыла отдельный веб-интерфейс claude.ai/design — все шаблоны Docs, Slides и Design теперь живут прямо внутри обычных чатов и Projects. OpenRouter запустил бету серверного инструмента Subagent: главная модель (например, Sonnet) может делегировать чтение большого контекста дешёвой модели-исполнителю (Haiku).",
+      actionForBuilder: "Используйте Subagent в OpenRouter, чтобы не сжигать дорогие токены флагмана на первичное чтение больших файлов и логов.",
+      toolIds: []
+    },
     {
       date: "2026-12-13",
       scope: "rivals",
