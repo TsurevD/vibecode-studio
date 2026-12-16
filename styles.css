@@ -2879,3 +2879,53 @@ body.dark-theme .row-highlighted {
     padding: 20px 18px 22px;
   }
 }
+
+/* ===== Article Cover & Inline Images ===== */
+.live-news-thumb {
+  margin: -16px -18px 14px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-soft);
+  aspect-ratio: 16 / 9;
+}
+.live-news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.article-cover-fig,
+.article-inline-fig {
+  margin: 0 0 20px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+.article-inline-fig {
+  margin: 8px 0;
+}
+.article-cover-fig img,
+.article-inline-fig img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  background: var(--bg-soft);
+}
+.article-inline-fig figcaption {
+  padding: 8px 14px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.article-reader-body h3 {
+  margin: 12px 0 2px;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--text);
+}

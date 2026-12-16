@@ -1,11 +1,11 @@
-// Единый экран «Новости ИИ»: лента + полноэкранное чтение каждой статьи внутри сайта, ссылка на оригинал только в конце
+// Единый экран «Новости ИИ»: карточки с обложками + полноэкранное чтение полной статьи с картинками внутри сайта
 (function () {
   "use strict";
   const ctx = window.ExplorerCtx;
   if (!ctx) return;
 
   const { esc, sectionSubnavHtml } = ctx;
-  let liveFilter = "all"; // "all" | "google" | "china" | "en" | "ru"
+  let liveFilter = "all";
   let activeArticleId = null;
 
   function formatSyncTime(iso) {
@@ -18,11 +18,31 @@
     }
   }
 
+  function renderArticleBody(item) {
+    const blocks =
+      Array.isArray(item.blocks) && item.blocks.length
+        ? item.blocks
+        : (item.paragraphs || (item.summary ? [item.summary] : [])).map((text) => ({ type: "p", text }));
+
+    return blocks
+      .map((b) => {
+        if (b.type === "h2") return `<h3>${esc(b.text)}</h3>`;
+        if (b.type === "img" && b.src) {
+          return `
+            <figure class="article-inline-fig">
+              <img src="${esc(b.src)}" alt="${esc(b.alt || item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'" />
+              ${b.alt ? `<figcaption>${esc(b.alt)}</figcaption>` : ""}
+            </figure>`;
+        }
+        return `<p>${esc(b.text)}</p>`;
+      })
+      .join("");
+  }
+
   function renderArticleReader(item, list) {
     const idx = list.findIndex((x) => x.id === item.id);
     const prevItem = idx > 0 ? list[idx - 1] : null;
     const nextItem = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
-    const paras = Array.isArray(item.paragraphs) && item.paragraphs.length ? item.paragraphs : item.summary ? [item.summary] : [];
 
     return `
       ${sectionSubnavHtml("google", "updates")}
@@ -37,10 +57,15 @@
 
         <header class="article-reader-header">
           <h2>${esc(item.title)}</h2>
+          ${
+            item.coverImage
+              ? `<figure class="article-cover-fig"><img src="${esc(item.coverImage)}" alt="${esc(item.title)}" loading="eager" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'" /></figure>`
+              : ""
+          }
         </header>
 
         <div class="article-reader-body">
-          ${paras.map((p) => `<p>${esc(p)}</p>`).join("")}
+          ${renderArticleBody(item)}
         </div>
 
         <div class="article-reader-nav">
@@ -127,6 +152,11 @@
             (item) => `
           <article class="live-news-card is-clickable" data-open-article="${esc(item.id)}" role="button" tabindex="0">
             <div>
+              ${
+                item.coverImage
+                  ? `<div class="live-news-thumb"><img src="${esc(item.coverImage)}" alt="${esc(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display='none'" /></div>`
+                  : ""
+              }
               <div class="live-news-meta">
                 <span class="pill" style="background:var(--accent-bg);color:var(--accent);">${esc(item.source)}</span>
                 <span class="live-news-date">${esc(item.date)}</span>
@@ -135,7 +165,7 @@
               ${item.summary ? `<p style="margin-top:8px;">${esc(item.summary)}</p>` : ""}
             </div>
             <div class="live-news-foot">
-              <span class="live-read-more">Развернуть статью полностью →</span>
+              <span class="live-read-more">Читать полностью с картинками →</span>
             </div>
           </article>`
           )
@@ -146,8 +176,8 @@
       ${sectionSubnavHtml("google", "updates")}
       <div class="section-header">
         <div>
-          <h2>Новости мира ИИ — чтение внутри сайта на русском</h2>
-          <p>Только новости про искусственный интеллект · Автосбор и перевод через GitHub Actions каждый вечер (~19:00)</p>
+          <h2>Новости мира ИИ — полные статьи внутри сайта</h2>
+          <p>Только про ИИ · Автосбор полных текстов с картинками и переводом через GitHub Actions каждый вечер (~19:00)</p>
         </div>
       </div>
 
@@ -155,7 +185,7 @@
         <div>
           <strong style="font-size:15px;">Последнее обновление: ${esc(formatSyncTime(live.updatedAt))}</strong>
           <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">
-            Источников: <strong>${(live.activeSources || []).length}</strong> · Нажмите на любую карточку, чтобы развернуть статью на всю страницу внутри сайта.
+            Источников: <strong>${(live.activeSources || []).length}</strong> · Нажмите на карточку, чтобы развернуть полную статью с картинками внутри сайта.
           </div>
         </div>
         <span class="pill" style="background:var(--success-bg);color:var(--success);">Только про ИИ · Авто</span>
