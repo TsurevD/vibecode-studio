@@ -45,39 +45,67 @@ function decodeEntities(str) {
 function stripHtml(str) {
   return decodeEntities(str)
     .replace(/<[^>]+>/g, " ")
-    .replace(/https?:\/\/\S+/gi, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function stripUrls(str) {
+  return String(str || "").replace(/https?:\/\/\S+/gi, "").replace(/\s+/g, " ").trim();
 }
 
 async function translateToRu(text) {
   const clean = String(text || "").trim();
   if (!clean) return "";
-  // Уже преимущественно на русском — не переводим
+  // Уже преимущественно на русском или короткая версия вроде "v0.40.23" — не переводим
   const cyr = (clean.match(/[а-яё]/gi) || []).length;
   const lat = (clean.match(/[a-z]/gi) || []).length;
-  if (cyr > lat && cyr >= 10) return clean;
+  if ((cyr > lat && cyr >= 8) || lat < 4) return clean;
 
+  // 1) MyMemory API (50k символов/день бесплатно при передаче de=)
+  try {
+    const mmUrl =
+      "https://api.mymemory.translated.net/get?q=" +
+      encodeURIComponent(clean.slice(0, 450)) +
+      "&langpair=en|ru&de=vibecode-studio@users.noreply.github.com";
+    const res = await fetch(mmUrl, {
+      headers: { "User-Agent": "VibeCodeStudio-NewsBot/1.0" },
+      signal: AbortSignal.timeout(10000)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const tr = data && data.responseData && data.responseData.translatedText;
+      if (tr && !/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(tr)) {
+        return decodeEntities(tr).replace(/\s+/g, " ").trim();
+      }
+    }
+  } catch {
+    // fallback below
+  }
+
+  // 2) Резервный переводчик (Google GTX)
   try {
     const url =
       "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ru&dt=t&q=" +
-      encodeURIComponent(clean.slice(0, 480));
+      encodeURIComponent(clean.slice(0, 450));
     const res = await fetch(url, {
-      headers: { "User-Agent": "VibeCodeStudio-NewsBot/1.0" },
+      headers: { "User-Agent": "Mozilla/5.0" },
       signal: AbortSignal.timeout(8000)
     });
-    if (!res.ok) return clean;
-    const data = await res.json();
-    if (!Array.isArray(data) || !Array.isArray(data[0])) return clean;
-    const translated = data[0]
-      .map((part) => (Array.isArray(part) && part[0] ? part[0] : ""))
-      .join("")
-      .replace(/\s+/g, " ")
-      .trim();
-    return translated || clean;
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && Array.isArray(data[0])) {
+        const translated = data[0]
+          .map((part) => (Array.isArray(part) && part[0] ? part[0] : ""))
+          .join("")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (translated) return translated;
+      }
+    }
   } catch {
-    return clean;
+    // fallback to original
   }
+  return clean;
 }
 
 function extractTag(block, tag) {
@@ -115,7 +143,7 @@ function parseFeedXml(xml, feed) {
 
     if (!title || !url || !/^https?:\/\//i.test(url)) continue;
 
-    let summary = stripHtml(rawDesc);
+    let summary = stripUrls(stripHtml(rawDesc));
     if (summary.length > 220) summary = summary.slice(0, 217).replace(/\s+\S*$/, "") + "…";
 
     if (feed.filterAi && !AI_KEYWORD_RE.test(`${title} ${summary}`)) continue;

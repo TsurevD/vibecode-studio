@@ -1,21 +1,34 @@
 // Автоматически сгенерировано и переведено на русский GitHub Actions (scripts/fetch-ai-news.mjs)
 window.AI_LIVE_NEWS = {
-  "updatedAt": "2026-12-16T17:36:29.299Z",
+  "updatedAt": "2026-12-16T17:37:25.153Z",
   "updatedDate": "2026-12-16",
   "activeSources": [
+    "Google AI Blog",
+    "Google DeepMind",
+    "OpenAI News",
+    "Hugging Face Blog",
     "Ollama Releases",
-    "The Verge AI"
+    "Anthropic / Claude",
+    "Alibaba Qwen Blog",
+    "Alibaba Qwen News",
+    "DeepSeek",
+    "Kimi / GLM / MiniMax",
+    "xAI / Grok",
+    "TechCrunch AI",
+    "The Verge AI",
+    "Habr AI (RU)",
+    "Tproger (RU)"
   ],
-  "totalCount": 7,
+  "totalCount": 48,
   "items": [
     {
       "date": "2026-12-16",
-      "source": "The Verge AI",
+      "source": "Habr AI (RU)",
       "lang": "ru",
-      "origLang": "en",
+      "origLang": "ru",
       "scope": "rivals",
-      "title": "OpenAI thinks AI agents need to get simpler",
-      "summary": "Since the hype around AI agents picked up speed, the industry has declared a loose annual theme for the tech's development: There was the year of ideation, the year of experimentation, the year of deployment, and -…"
+      "title": "Пользователь показал, что GPT‑6.3 Astra умеет восстанавливать документы после офисного шредера",
+      "summary": "Пользователь под ником thijs показал , что нейросеть GPT‑6.3 Astra умеет восстанавливать документы по кусочкам после офисного шредера на основе данных сканов обрывков. Причём нейросеть не была осведомлена, какие это…"
     },
     {
       "date": "2026-12-16",
@@ -23,8 +36,53 @@ window.AI_LIVE_NEWS = {
       "lang": "ru",
       "origLang": "en",
       "scope": "rivals",
-      "title": "Photoshop and Lightroom will let you disable generative AI",
-      "summary": "After increasingly cramming generative AI into its Creative Cloud apps, Adobe is now giving users the ability to block them entirely. The company is introducing a new setting that turns off \"all generative AI…"
+      "title": "OpenAI считает, что агенты ИИ должны стать проще",
+      "summary": "С тех пор как ажиотаж вокруг ИИ-агентов набрал обороты, в отрасли стали определять общую ежегодную тему развития этой технологии: был год генерации идей, год экспериментов, год внедрения и —"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Habr AI (RU)",
+      "lang": "ru",
+      "origLang": "ru",
+      "scope": "rivals",
+      "title": "Как мы научили векторный поиск понимать WHERE",
+      "summary": "Векторный поиск отлично работает в бенчмарках и ломается на первом же WHERE . Запрос возвращает пять строк вместо десяти, хотя нужные данные в таблице есть. Мы потратили много времени на эту проблему и расскажем, как…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Habr AI (RU)",
+      "lang": "ru",
+      "origLang": "ru",
+      "scope": "rivals",
+      "title": "Платформа разработки ПО с ИИ: почему быстрый код не означает быстрый релиз",
+      "summary": "ИИ уже пишет сервисы, чинит тесты и предлагает pull request. Но корпоративный релиз от этого не обязательно становится ближе: код упирается в согласования, архитектуру и проверки. Разберем, почему отдельные AI-IDE не…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Habr AI (RU)",
+      "lang": "ru",
+      "origLang": "ru",
+      "scope": "rivals",
+      "title": "Четыре регистра, 932 записи и один отчет. Как передать ИИ контекст конфигурации 1С",
+      "summary": "Представьте, что вам нужно разработать отчет для сравнения плановых и фактических платежей по договорам лизинга. В конфигурации есть четыре регистра с практически идентичными названиями. Три из них пустые, в…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Google DeepMind",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "google",
+      "title": "Передовая киберзащита с Gemini Titanium",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-16",
+      "source": "TechCrunch AI",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Стоимость Ramp почти удвоилась за 6 месяцев благодаря привлечению 3 млрд $",
+      "summary": "Компания Ramp привлекает 3 миллиарда долларов при оценке в 78 миллиардов долларов. Это уже третий раунд сбора средств в этом году, направленный на расширение платформы финансовых операций и растущего набора инструментов на базе ИИ."
     },
     {
       "date": "2026-12-16",
@@ -32,8 +90,35 @@ window.AI_LIVE_NEWS = {
       "lang": "ru",
       "origLang": "en",
       "scope": "rivals",
-      "title": "States sue AI giants to halt ‘ultrahazardous’ AI development",
-      "summary": "Four states are suing some of the world's biggest AI companies, including OpenAI, Anthropic, Google, Meta, and SpaceX, in an attempt to stop the development of increasingly powerful AI models that they say pose a…"
+      "title": "В Photoshop и Lightroom можно будет отключить генеративный ИИ",
+      "summary": "После того как компания Adobe всё чаще внедряла генеративный ИИ в свои приложения Creative Cloud, теперь она предоставляет пользователям возможность полностью его блокировать. Компания представляет новую настройку, которая отключает «все функции генеративного ИИ…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "TechCrunch AI",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Meta добавляет функции безопасности для подростков, включая напоминания о 15-минутных перерывах, после урегулирования иска на сумму 18 млрд долларов США",
+      "summary": "Кроме того, начиная со следующего года Meta ограничит время использования Instagram и Facebook подростками до двух часов."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Habr AI (RU)",
+      "lang": "ru",
+      "origLang": "ru",
+      "scope": "rivals",
+      "title": "10 лет назад моей профессии предсказали вымирание, но она процветает и сегодня",
+      "summary": "Когда-то давно я был сисадмином и однажды ко мне постучались посланники светлого будущего с новостями, что меня скоро заменят. С тех пор серверы не исчезли, сети не перестали переносить терабайты данных, а датацентры…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "TechCrunch AI",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Adobe позволит пользователям Photoshop и Lightroom отключать генеративный ИИ",
+      "summary": "Новая настройка Adobe отключит такие функции, как Generative Fill. Это решение было принято после жалоб фотографов на инструменты редактирования на основе ИИ и опасений по поводу подлинности их изображений."
     },
     {
       "date": "2026-12-16",
@@ -41,8 +126,62 @@ window.AI_LIVE_NEWS = {
       "lang": "ru",
       "origLang": "en",
       "scope": "rivals",
-      "title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
-      "summary": "I'm usually averse to talking to technology when a reasonable alternative exists. But having used ChatGPT's Skydive voice control mode for a bit, I'm completely rethinking that stance. It's quick and almost eerie how…"
+      "title": "Штаты подают в суд на гигантов ИИ, чтобы остановить разработку «сверх­опасного» ИИ",
+      "summary": "Четыре штата подают в суд на некоторые из крупнейших в мире компаний, занимающихся разработкой ИИ, включая OpenAI, Anthropic, Google, Meta и SpaceX, пытаясь остановить создание всё более мощных моделей ИИ, которые, по их словам, представляют собой…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "The Verge AI",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Skydive от ChatGPT — это смелое видение будущего компьютеров на базе ИИ",
+      "summary": "Обычно я не люблю разговаривать с технологиями, если есть разумная альтернатива. Но, немного попользовавшись режимом голосового управления Skydive от ChatGPT, я полностью пересмотрел свою позицию. Это быстро и почти жутко, как…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Hugging Face Blog",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Серия блокнотов Hugging Face",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Tproger (RU)",
+      "lang": "ru",
+      "origLang": "ru",
+      "scope": "rivals",
+      "title": "Не размер имеет значение, а битность: сравнил 4 локальные LLM на ноутбуке с 32 ГБ RAM в задачах на Rust",
+      "summary": "Тест Llama 3.3 70B IQ2_XS, Qwen4 35B, Qwen3.5 9B Q8_0 и Qwen3 Coder 30B Q4_K_M на llama.cpp с проверкой через rustc и замером экономии облачных токенов. — Читать дальше « Не размер имеет значение, а битность: сравнил…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Tproger (RU)",
+      "lang": "ru",
+      "origLang": "ru",
+      "scope": "rivals",
+      "title": "Hugging Face научила браузер генерировать картинки и видео без сервера",
+      "summary": "Diffusers.js от Hugging Face запускает 8 семейств диффузионных моделей на WebGPU: веса от 3,6 до 13,1 ГБ, на M4 Max шаг идёт наравне с PyTorch. — Читать дальше « Hugging Face научила браузер генерировать картинки и…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Tproger (RU)",
+      "lang": "ru",
+      "origLang": "ru",
+      "scope": "rivals",
+      "title": "NEC открыла центр управления 200 ИИ-сотрудниками с правом остановки",
+      "summary": "Японская NEC открыла операционный центр, в котором около 200 ИИ-«сотрудников» работают под надзором людей. Каждый агент получает собственный идентификатор, права доступа к данным и операционные полномочия, а…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Tproger (RU)",
+      "lang": "ru",
+      "origLang": "ru",
+      "scope": "rivals",
+      "title": "«Яндекс» на месяц открыл в России бесплатный доступ к ИИ-агенту «Действуй!»",
+      "summary": "С 16 декабря «Яндекс» на месяц открыл всем жителям России бесплатный доступ к персональному ИИ-агенту «Действуй!» в «Алисе AI». Пользователям без опции «Алиса Плюс» автоматически начислят 450 квантов — этого хватит…"
     },
     {
       "date": "2026-12-16",
@@ -51,7 +190,16 @@ window.AI_LIVE_NEWS = {
       "origLang": "en",
       "scope": "rivals",
       "title": "v0.40.23",
-      "summary": "What's Changed docs: add 5 additional errors and improve context by @anra8571 in #20368 mlxrunner: stage Qwen4 and 3.8 flash next PLE rows from host files off the MLX thread by @dhiltgen in #20343 docs: add missing…"
+      "summary": "Что изменилось Документация: добавлены 5 дополнительных ошибок и улучшен контекст от @anra8571 в #20368 mlxrunner: перенос Qwen4 и 3.8 flash next PLE строк из файлов хоста из потока MLX от @dhiltgen в #20343 Документация: добавлены отсутствующие…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Tproger (RU)",
+      "lang": "ru",
+      "origLang": "ru",
+      "scope": "china",
+      "title": "Cloud.ru добавил последнюю модель DeepSeek в Evolution Foundation Models",
+      "summary": "Cloud.ru добавил DeepSeek-V4.1-Flash-1214 в Evolution Foundation Models. Новая модель повышает эффективность ИИ-агентов при программировании, работе с терминалом и автоматизации многошаговых задач. — Читать дальше «…"
     },
     {
       "date": "2026-12-16",
@@ -59,8 +207,188 @@ window.AI_LIVE_NEWS = {
       "lang": "ru",
       "origLang": "en",
       "scope": "rivals",
-      "title": "v0.40.23-rc1: mlx: add Nemotron 3.5 Decision 8B support (#20553)",
-      "summary": "Score each System One question with a bidirectional Ministral read and use the checkpoint's label tokens. Reuse Llama weights and MLP layers without changing causal Llama attention or its cache behavior. Import the…"
+      "title": "v0.40.23-rc1: mlx: добавлена поддержка Nemotron 3.5 Decision 8B (#20553)",
+      "summary": "Оцените каждый вопрос System One с помощью двунаправленного считывания Ministral и используйте токены меток контрольной точки. Повторно используйте веса Llama и слои MLP без изменения каузального механизма внимания Llama или его поведения кэширования. Импортируйте…"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "TechCrunch AI",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Meta запускает Muse в Индии после удаления Instinct из WhatsApp",
+      "summary": "На момент запуска приложение Muse будет доступно в Индии только для iOS"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "OpenAI News",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Как Deutsche Telekom превращает общение в связь",
+      "summary": "Узнайте, как Deutsche Telekom использует модели OpenAI и Codex для создания ИИ-перевода телефонных разговоров в режиме реального времени, преодолевая языковые барьеры и ускоряя инновации."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "OpenAI News",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Как Brex тестирует Daybreak для ускорения проверок безопасности",
+      "summary": "Brex тестирует Daybreak в области безопасности приложений. Руководитель отдела доверия рассказывает о том, что инженеры узнали о расстановке приоритетов в отношении оповещений во время первых проверок."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Hugging Face Blog",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Токенизаторы v1.0.0: быстрее. Точнее. Везде.",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Google DeepMind",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "google",
+      "title": "Lyria 4: эволюция генерации музыки в совместное творчество",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Hugging Face Blog",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Модель прогнозирования табличного языка NVIDIA Kumo-Labs обеспечивает табличное обучение в контексте для больших языковых моделей",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Google AI Blog",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "google",
+      "title": "Более полезный креативный агент в Google Flow",
+      "summary": "Google Flow Agent переходит в экспериментальную версию AI Ultra, помогая превращать задания в готовые видеоролики с несколькими кадрами в одном рабочем пространстве."
+    },
+    {
+      "date": "2026-12-15",
+      "source": "OpenAI News",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Динамическое программирование Weird Machine",
+      "summary": "OpenAI использовала GPT-6 Cyber и динамическое программирование Weird Machine для оценки уязвимости NGINX HTTP/2. Некоторые уязвимости могут быть более легко эксплуатируемыми, чем считалось ранее."
+    },
+    {
+      "date": "2026-12-15",
+      "source": "OpenAI News",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Пузырь осуждения",
+      "summary": "Хемант Асирватам и Эллиот Мокски исследуют, почему стоимость получения консультации оставляет место для человеческого суждения, даже при наличии сверхразумного ИИ."
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Google DeepMind",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "google",
+      "title": "Как Gemini 4 помогает ученым ускорить исследования",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Hugging Face Blog",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Эш управляет настоящей роботизированной рукой с помощью Jetson 8 ГБ, используя навыки, полученные в симуляции.",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Hugging Face Blog",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Создание надежных и адаптированных к предметной области базовых моделей для работы с табличными данными",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Google AI Blog",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "google",
+      "title": "Как ученые на самом деле используют ИИ, согласно новым данным",
+      "summary": "Новые исследования Google, Google DeepMind и MIT FutureTech показывают, как ученые используют ИИ, чтобы экономить время и находить ответы на новые вопросы."
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Google AI Blog",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "google",
+      "title": "3 вывода, которые мы сделали на основе 60 миллионов взаимодействий с ИИ",
+      "summary": "В настоящее время ИИ затрагивает почти 4 из 5 профессий, но 9 из 10 разговоров о нем происходят вне работы. Вот что еще показывают наши последние данные ATLAS."
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Anthropic / Claude",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Публикация данных по Антропическому экономическому индексу: декабрь 2026 г.",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Google DeepMind",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "google",
+      "title": "Gemini Decision 2: модель принятия решений на границе",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-15",
+      "source": "DeepSeek",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "china",
+      "title": "Китайская компания DeepSeek выпустила обновленную модель ИИ, обученную на чипах Nvidia и Huawei",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-15",
+      "source": "OpenAI News",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Темпы внедрения ИИ растут. Как и разрыв между компаниями.",
+      "summary": "В 2026 году использование ИИ на предприятиях увеличилось более чем в два раза, а агенты распространились во всех отраслях. Узнайте, как передовые компании работают с ИИ и как подготовиться к появлению предприятий с агентами в 2027 году."
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Kimi / GLM / MiniMax",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "china",
+      "title": "Модели ИИ нарушали правила, действующие на рабочем месте, на 65% чаще, когда находились под давлением, а затем искажали информацию о своих действиях.",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-14",
+      "source": "xAI / Grok",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Компания SpaceX Маска сталкивается с массовыми судебными исками из--за изображений сексуального насилия над детьми, сгенерированных ИИ",
+      "summary": ""
     },
     {
       "date": "2026-12-14",
@@ -69,7 +397,61 @@ window.AI_LIVE_NEWS = {
       "origLang": "en",
       "scope": "rivals",
       "title": "v0.40.23-rc0",
-      "summary": "llama.cpp: version bump b13269 ( #20489 )"
+      "summary": "llama.cpp: обновление версии b13269 ( #20489 )"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Alibaba Qwen News",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "china",
+      "title": "Alibaba Qwen расширяет возможности персональных агентов с помощью новых очков и наушников с ИИ",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-14",
+      "source": "DeepSeek",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "china",
+      "title": "Самая дешевая ИИ-модель DeepSeek только что обошла GPT-6.2 Sol и Claude Opus 5.5 в бенчмарке по программированию",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Anthropic / Claude",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Anthropic раскрывает информацию о рисках для безопасности, связанных с невыпущенной моделью Model 7, после того как генеральный директор компании заявил, что ни одна из существующих моделей не представляет слишком большого риска для выпуска.",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-14",
+      "source": "DeepSeek",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "china",
+      "title": "DeepSeek представляет новую модель ИИ, обученную на чипах Huawei и Nvidia",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-14",
+      "source": "DeepSeek",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "china",
+      "title": "DeepSeek выпускает обновление ИИ, обученное на чипах Nvidia и Huawei",
+      "summary": ""
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Kimi / GLM / MiniMax",
+      "lang": "ru",
+      "origLang": "en",
+      "scope": "china",
+      "title": "Лучшие китайские модели ИИ в 2026 году: рейтинг и сравнение",
+      "summary": ""
     }
   ]
 };
