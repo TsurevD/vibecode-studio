@@ -1,7 +1,7 @@
 // Объективное сравнение 10 ИИ-платформ, руководство по качественному вайбкодингу и законной продаже клиентам,
 // а также дайджест обновлений за последние 2 недели (21 ноября – 5 декабря 2026) с акцентом на Google.
 window.ECOSYSTEM_RIVALS = {
-  lastUpdated: "2026-12-15",
+  lastUpdated: "2026-12-16",
 
   taskFilters: [
     { id: "all", label: "Все 10 платформ" },
@@ -549,6 +549,16 @@ window.ECOSYSTEM_RIVALS = {
   },
 
   twoWeekDigest: [
+    {
+      date: "2026-12-16",
+      scope: "rivals",
+      platform: "Hugging Face · Diffusers.js (WebGPU)",
+      severity: "HIGH",
+      title: "Diffusers.js: генерация картинок, видео и музыки прямо в браузере без сервера и API-ключей ($0)",
+      summary: "Hugging Face выпустила библиотеку Diffusers.js на базе кастомных WebGPU-ядер (@huggingface/kernels): модели запускаются прямо на видеокарте пользователя в браузере, без отправки промптов и файлов на сервер. Веса грузятся с Hugging Face напрямую в safetensors/GGUF/MLX без конвертации. На старте поддержаны 8 семейств: картинки и апскейл (Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image, Kandinsky ImageSR 2.0), видео (Wan 2.1) и музыка (ACE-Step 1.5).",
+      actionForBuilder: "Отличный бесплатный вариант ($0 за сервер и токены) для веб-приложений, редакторов и приватных клиентских инструментов, где картинки/видео должны создаваться локально на устройстве пользователя.",
+      toolIds: ["imagen", "veo"]
+    },
     {
       date: "2026-12-15",
       scope: "google",
