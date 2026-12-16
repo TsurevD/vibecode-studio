@@ -198,7 +198,7 @@
       ],
       google: [
         { id: "catalog", label: `Каталог (${TOOLS.length})` },
-        { id: "updates", label: `Обновления за 2 нед. (${(RIVALS.twoWeekDigest || []).length})` },
+        { id: "updates", label: `Новости ИИ (${((window.AI_LIVE_NEWS && window.AI_LIVE_NEWS.items) || []).length})` },
         { id: "graph", label: "Схема связей" },
         { id: "compare", label: `Сравнить выбранные (${state.compareIds.length}/3)` }
       ]

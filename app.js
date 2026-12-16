@@ -348,7 +348,8 @@
   });
 
   applyTheme(loadSavedTheme());
-  document.getElementById("meta-updated").textContent = RIVALS.lastUpdated || META.lastUpdated;
+  const liveDate = window.AI_LIVE_NEWS && window.AI_LIVE_NEWS.updatedDate;
+  document.getElementById("meta-updated").textContent = liveDate || RIVALS.lastUpdated || META.lastUpdated;
   window.addEventListener("hashchange", () => {
     applyHashOnLoad();
     renderCurrentView();

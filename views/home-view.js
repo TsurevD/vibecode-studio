@@ -147,13 +147,13 @@
       })
       .join("");
 
-    const topGoogleDigest = (RIVALS.twoWeekDigest || [])
-      .filter((d) => d.scope === "google")
+    const liveItems = (window.AI_LIVE_NEWS && window.AI_LIVE_NEWS.items) || [];
+    const topGoogleDigest = liveItems
       .slice(0, 3)
       .map(
         (d) => `
       <div class="digest-mini-item">
-        <div class="digest-mini-date">${esc(d.date)} · ${esc(d.platform)}</div>
+        <div class="digest-mini-date">${esc(d.date)} · ${esc(d.source)}</div>
         <strong>${esc(d.title)}</strong>
       </div>`
       )
@@ -320,8 +320,8 @@
           <div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-                <h4 style="margin:0;font-size:16px;">Свежие изменения платформ</h4>
-                <button class="btn btn-sm btn-outline" type="button" data-go-view="updates">Все 10 →</button>
+                <h4 style="margin:0;font-size:16px;">Свежие новости мира ИИ</h4>
+                <button class="btn btn-sm btn-outline" type="button" data-go-view="updates">Все ${liveItems.length} →</button>
               </div>
               <div class="digest-stack">${topGoogleDigest}</div>
             </div>

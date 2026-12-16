@@ -258,13 +258,23 @@ async function main() {
     finalItems.push(...translatedChunk);
   }
 
+  // Финальная дедупликация после перевода (исключаем одинаковые русские заголовки из разных источников)
+  const seenRu = new Set();
+  const uniqueFinal = [];
+  for (const it of finalItems) {
+    const norm = it.title.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, "").slice(0, 48);
+    if (norm.length > 10 && seenRu.has(norm)) continue;
+    if (norm.length > 10) seenRu.add(norm);
+    uniqueFinal.push(it);
+  }
+
   const nowIso = new Date().toISOString();
   const payload = {
     updatedAt: nowIso,
     updatedDate: nowIso.slice(0, 10),
     activeSources: okSources,
-    totalCount: finalItems.length,
-    items: finalItems
+    totalCount: uniqueFinal.length,
+    items: uniqueFinal
   };
 
   const out =
@@ -274,7 +284,7 @@ async function main() {
     ";\n";
 
   fs.writeFileSync(OUT_FILE, out, "utf8");
-  console.log(`\nSaved ${finalItems.length} RU items (without links) from ${okSources.length}/${FEEDS.length} sources to ${OUT_FILE}`);
+  console.log(`\nSaved ${uniqueFinal.length} unique RU items (without links) from ${okSources.length}/${FEEDS.length} sources to ${OUT_FILE}`);
 }
 
 main().catch((err) => {
