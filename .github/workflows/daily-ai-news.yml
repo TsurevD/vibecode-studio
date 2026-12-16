@@ -1,0 +1,49 @@
+name: Daily AI News Parser
+
+on:
+  schedule:
+    # Каждый день в 17:00 UTC (19:00 по Израилю зимой / 20:00 летом)
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ai-news
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run AI news parser (10 RSS/Atom feeds)
+        run: node scripts/fetch-ai-news.mjs
+
+      - name: Validate generated JS syntax
+        run: node --check data/live-news.js
+
+      - name: Update sitemap lastmod
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          sed -i "s|<lastmod>[^<]*</lastmod>|<lastmod>${TODAY}</lastmod>|g" sitemap.xml
+
+      - name: Commit and push if news changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data/live-news.js sitemap.xml; then
+            echo "No news changes detected."
+            exit 0
+          fi
+          git add data/live-news.js sitemap.xml
+          git commit -m "Auto-update AI news feed ($(date -u +%Y-%m-%d))"
+          git push origin main

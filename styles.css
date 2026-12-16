@@ -2719,3 +2719,71 @@ body.dark-theme .row-highlighted {
   .asst-save-panel { position: static; }
   .asst-search { min-width: 0; width: 100%; }
 }
+
+/* ===== Live Auto-Parsed AI News Feed (GitHub Actions) ===== */
+.live-news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.live-news-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.live-news-card:hover {
+  border-color: var(--border-strong);
+}
+.live-news-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.live-news-lang {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--text-muted);
+}
+.live-news-date {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.live-news-card h4 {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.38;
+}
+.live-news-card h4 a {
+  color: var(--text);
+}
+.live-news-card h4 a:hover {
+  color: var(--accent);
+}
+.live-news-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.live-news-foot {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+@media (max-width: 900px) {
+  .live-news-grid {
+    grid-template-columns: 1fr;
+  }
+}

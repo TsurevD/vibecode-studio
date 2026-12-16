@@ -1,12 +1,84 @@
-// Экран «Обновления (2 нед.)»: дайджест по Google-платформам и конкурентам + архив
+// Экран «Обновления и автолента ИИ»: ежедневный GitHub Actions парсер + кураторский дайджест
 (function () {
   "use strict";
   const ctx = window.ExplorerCtx;
   if (!ctx) return;
 
   const { META, RIVALS, state, esc, toolChip, sectionSubnavHtml } = ctx;
+  let updatesMode = "live"; // "live" | "curated"
+  let liveFilter = "all"; // "all" | "ru" | "google" | "en"
 
-  function renderUpdatesView() {
+  function formatSyncTime(iso) {
+    if (!iso) return "ожидается запуск";
+    try {
+      const d = new Date(iso);
+      return d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    } catch {
+      return String(iso).slice(0, 16);
+    }
+  }
+
+  function renderLiveSection() {
+    const live = window.AI_LIVE_NEWS || { updatedAt: "", activeSources: [], items: [] };
+    const allItems = live.items || [];
+    const ruCount = allItems.filter((x) => x.lang === "ru").length;
+    const googleCount = allItems.filter((x) => x.scope === "google").length;
+    const enCount = allItems.filter((x) => x.lang !== "ru").length;
+
+    const filtered = allItems.filter((x) => {
+      if (liveFilter === "ru") return x.lang === "ru";
+      if (liveFilter === "google") return x.scope === "google";
+      if (liveFilter === "en") return x.lang !== "ru";
+      return true;
+    });
+
+    const filterBtns = [
+      { id: "all", label: `Все источники (${allItems.length})` },
+      { id: "ru", label: `На русском · Habr / Tproger (${ruCount})` },
+      { id: "google", label: `Google / DeepMind (${googleCount})` },
+      { id: "en", label: `Мировые лаборатории и медиа (${enCount})` }
+    ]
+      .map(
+        (b) => `<button class="cat-filter-btn ${liveFilter === b.id ? "active" : ""}" type="button" data-live-filter="${b.id}">${esc(b.label)}</button>`
+      )
+      .join("");
+
+    const cardsHtml = filtered.length
+      ? filtered
+          .map(
+            (item) => `
+          <article class="live-news-card">
+            <div class="live-news-meta">
+              <span class="pill" style="background:var(--accent-bg);color:var(--accent);">${esc(item.source)}</span>
+              <span class="live-news-lang">${item.lang === "ru" ? "RU" : "EN"}</span>
+              <span class="live-news-date">${esc(item.date)}</span>
+            </div>
+            <h4><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h4>
+            ${item.summary ? `<p>${esc(item.summary)}</p>` : ""}
+            <div class="live-news-foot">
+              <a class="btn btn-sm btn-outline" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a>
+            </div>
+          </article>`
+          )
+          .join("")
+      : `<div class="panel">Пока нет новостей под этот фильтр.</div>`;
+
+    return `
+      <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div>
+          <strong style="font-size:15px;">Автопарсер GitHub Actions работает каждый вечер (~19:00)</strong>
+          <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">
+            Последний сбор: <strong>${esc(formatSyncTime(live.updatedAt))}</strong> · Источников: <strong>${(live.activeSources || []).length}</strong> (OpenAI, Google AI, DeepMind, Hugging Face, Ollama, Claude, TechCrunch, The Verge, Habr, Tproger)
+          </div>
+        </div>
+        <span class="pill" style="background:var(--success-bg);color:var(--success);">Автообновление активно</span>
+      </div>
+      <div class="cat-pills-row">${filterBtns}</div>
+      <div class="live-news-grid">${cardsHtml}</div>
+    `;
+  }
+
+  function renderCuratedSection() {
     const sevColors = { CRITICAL: "#b91c1c", HIGH: "#b45309", MEDIUM: "#1d4ed8" };
     const digest = RIVALS.twoWeekDigest || [];
     const scope = state.updatesScope || "all";
@@ -15,8 +87,8 @@
     const rivalsCount = digest.filter((d) => d.scope === "rivals").length;
 
     const digestBtns = [
-      { id: "google", label: `Акцент: Google-платформы (${googleCount})` },
-      { id: "all", label: `Все обновления за 2 недели (${digest.length})` },
+      { id: "all", label: `Все разборы (${digest.length})` },
+      { id: "google", label: `Google-платформы (${googleCount})` },
       { id: "rivals", label: `Конкуренты и IDE (${rivalsCount})` }
     ]
       .map(
@@ -62,26 +134,53 @@
       })
       .join("");
 
-    document.getElementById("view-updates").innerHTML = `
-      ${sectionSubnavHtml("google", "updates")}
-      <div class="section-header">
-        <div>
-          <h2>Обновления за последние 2 недели (21 ноя – 5 дек 2026)</h2>
-          <p>Главный фокус на платформах Google (Flow, Gemini 4 / 2.5 Pro, Vertex AI, Antigravity, Firebase) + важные релизы конкурентов</p>
-        </div>
-      </div>
-
+    return `
       <div class="cat-pills-row">${digestBtns}</div>
       ${digestHtml}
-
-      <details class="details-box">
+      <details class="details-box" style="margin-top:18px;">
         <summary>
-          <span>Показать полный архив изменений и отключений (${META.updatesFeed.length} записей)</span>
-          <span style="font-size:12.5px;color:var(--text-muted);">Нажмите, чтобы развернуть</span>
+          <span>Показать архив ранних изменений и отключений (${META.updatesFeed.length} записей)</span>
+          <span style="font-size:12.5px;color:var(--text-muted);">Развернуть ↓</span>
         </summary>
         <div style="margin-top:16px;">${archiveHtml}</div>
       </details>
     `;
+  }
+
+  function renderUpdatesView() {
+    const liveCount = ((window.AI_LIVE_NEWS && window.AI_LIVE_NEWS.items) || []).length;
+    const curatedCount = (RIVALS.twoWeekDigest || []).length;
+
+    document.getElementById("view-updates").innerHTML = `
+      ${sectionSubnavHtml("google", "updates")}
+      <div class="section-header">
+        <div>
+          <h2>Новости и обновления мира ИИ (актуально на ${esc(RIVALS.lastUpdated || "2026-12-16")})</h2>
+          <p>Ежедневная автолента из 10 официальных RSS/Atom-источников + кураторский разбор важных релизов и отключений</p>
+        </div>
+      </div>
+
+      <div class="workspace-tabs" role="tablist" aria-label="Режим ленты новостей">
+        <button class="workspace-tab ${updatesMode === "live" ? "active" : ""}" type="button" data-upd-mode="live">Автолента ИИ каждый вечер (${liveCount})</button>
+        <button class="workspace-tab ${updatesMode === "curated" ? "active" : ""}" type="button" data-upd-mode="curated">Кураторский дайджест с выводами (${curatedCount})</button>
+      </div>
+
+      ${updatesMode === "live" ? renderLiveSection() : renderCuratedSection()}
+    `;
+
+    document.querySelectorAll("[data-upd-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        updatesMode = btn.dataset.updMode;
+        renderUpdatesView();
+      });
+    });
+
+    document.querySelectorAll("[data-live-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        liveFilter = btn.dataset.liveFilter;
+        renderUpdatesView();
+      });
+    });
 
     document.querySelectorAll("[data-update-scope]").forEach((btn) => {
       btn.addEventListener("click", () => {
