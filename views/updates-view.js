@@ -21,25 +21,25 @@
   function renderLiveSection() {
     const live = window.AI_LIVE_NEWS || { updatedAt: "", activeSources: [], items: [] };
     const allItems = live.items || [];
-    const ruCount = allItems.filter((x) => x.lang === "ru").length;
+    const ruCount = allItems.filter((x) => (x.origLang || x.lang) === "ru").length;
     const googleCount = allItems.filter((x) => x.scope === "google").length;
     const chinaCount = allItems.filter((x) => x.scope === "china").length;
-    const enCount = allItems.filter((x) => x.lang !== "ru").length;
+    const enCount = allItems.filter((x) => (x.origLang || x.lang) !== "ru").length;
 
     const filtered = allItems.filter((x) => {
-      if (liveFilter === "ru") return x.lang === "ru";
+      if (liveFilter === "ru") return (x.origLang || x.lang) === "ru";
       if (liveFilter === "google") return x.scope === "google";
       if (liveFilter === "china") return x.scope === "china";
-      if (liveFilter === "en") return x.lang !== "ru";
+      if (liveFilter === "en") return (x.origLang || x.lang) !== "ru";
       return true;
     });
 
     const filterBtns = [
-      { id: "all", label: `Все источники (${allItems.length})` },
-      { id: "ru", label: `На русском · Habr / Tproger (${ruCount})` },
+      { id: "all", label: `Все новости (${allItems.length})` },
       { id: "china", label: `Китайские ИИ · Qwen / DeepSeek / Kimi (${chinaCount})` },
       { id: "google", label: `Google / DeepMind (${googleCount})` },
-      { id: "en", label: `США и мир (${enCount})` }
+      { id: "ru", label: `Habr / Tproger (${ruCount})` },
+      { id: "en", label: `США и мировые лаборатории (${enCount})` }
     ]
       .map(
         (b) => `<button class="cat-filter-btn ${liveFilter === b.id ? "active" : ""}" type="button" data-live-filter="${b.id}">${esc(b.label)}</button>`
@@ -51,15 +51,13 @@
           .map(
             (item) => `
           <article class="live-news-card">
-            <div class="live-news-meta">
-              <span class="pill" style="background:var(--accent-bg);color:var(--accent);">${esc(item.source)}</span>
-              <span class="live-news-lang">${item.lang === "ru" ? "RU" : "EN"}</span>
-              <span class="live-news-date">${esc(item.date)}</span>
-            </div>
-            <h4><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h4>
-            ${item.summary ? `<p>${esc(item.summary)}</p>` : ""}
-            <div class="live-news-foot">
-              <a class="btn btn-sm btn-outline" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a>
+            <div>
+              <div class="live-news-meta">
+                <span class="pill" style="background:var(--accent-bg);color:var(--accent);">${esc(item.source)}</span>
+                <span class="live-news-date">${esc(item.date)}</span>
+              </div>
+              <h4 style="margin-top:10px;">${esc(item.title)}</h4>
+              ${item.summary ? `<p style="margin-top:8px;">${esc(item.summary)}</p>` : ""}
             </div>
           </article>`
           )

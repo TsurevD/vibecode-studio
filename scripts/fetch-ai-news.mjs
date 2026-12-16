@@ -45,8 +45,39 @@ function decodeEntities(str) {
 function stripHtml(str) {
   return decodeEntities(str)
     .replace(/<[^>]+>/g, " ")
+    .replace(/https?:\/\/\S+/gi, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+async function translateToRu(text) {
+  const clean = String(text || "").trim();
+  if (!clean) return "";
+  // Уже преимущественно на русском — не переводим
+  const cyr = (clean.match(/[а-яё]/gi) || []).length;
+  const lat = (clean.match(/[a-z]/gi) || []).length;
+  if (cyr > lat && cyr >= 10) return clean;
+
+  try {
+    const url =
+      "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ru&dt=t&q=" +
+      encodeURIComponent(clean.slice(0, 480));
+    const res = await fetch(url, {
+      headers: { "User-Agent": "VibeCodeStudio-NewsBot/1.0" },
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!res.ok) return clean;
+    const data = await res.json();
+    if (!Array.isArray(data) || !Array.isArray(data[0])) return clean;
+    const translated = data[0]
+      .map((part) => (Array.isArray(part) && part[0] ? part[0] : ""))
+      .join("")
+      .replace(/\s+/g, " ")
+      .trim();
+    return translated || clean;
+  } catch {
+    return clean;
+  }
 }
 
 function extractTag(block, tag) {
@@ -164,7 +195,41 @@ async function main() {
     });
   }
 
-  const finalItems = deduped.slice(0, 48);
+  const sliced = deduped.slice(0, 48);
+
+  // Переводим англоязычные заголовки и описания на русский небольшими пачками
+  const finalItems = [];
+  const BATCH = 6;
+  for (let i = 0; i < sliced.length; i += BATCH) {
+    const chunk = sliced.slice(i, i + BATCH);
+    const translatedChunk = await Promise.all(
+      chunk.map(async (item) => {
+        // Убираем хвост вида " - TechCrunch" из Google News
+        const rawTitle = item.title.replace(/\s+-\s+[^-]{2,40}$/, "").trim();
+        let rawSummary = item.summary;
+        // Если описание совпадает с заголовком (как часто бывает в Google News RSS) — не дублируем
+        if (rawSummary && rawSummary.toLowerCase().startsWith(rawTitle.toLowerCase().slice(0, 35))) {
+          rawSummary = "";
+        }
+        const [ruTitle, ruSummary] =
+          item.lang === "ru"
+            ? [rawTitle, rawSummary]
+            : await Promise.all([translateToRu(rawTitle), rawSummary ? translateToRu(rawSummary) : Promise.resolve("")]);
+
+        return {
+          date: item.date,
+          source: item.source,
+          lang: "ru",
+          origLang: item.lang,
+          scope: item.scope,
+          title: ruTitle,
+          summary: ruSummary
+        };
+      })
+    );
+    finalItems.push(...translatedChunk);
+  }
+
   const nowIso = new Date().toISOString();
   const payload = {
     updatedAt: nowIso,
@@ -175,13 +240,13 @@ async function main() {
   };
 
   const out =
-    "// Автоматически сгенерировано GitHub Actions (scripts/fetch-ai-news.mjs)\n" +
+    "// Автоматически сгенерировано и переведено на русский GitHub Actions (scripts/fetch-ai-news.mjs)\n" +
     "window.AI_LIVE_NEWS = " +
     JSON.stringify(payload, null, 2) +
     ";\n";
 
   fs.writeFileSync(OUT_FILE, out, "utf8");
-  console.log(`\nSaved ${finalItems.length} items from ${okSources.length}/${FEEDS.length} sources to ${OUT_FILE}`);
+  console.log(`\nSaved ${finalItems.length} RU items (without links) from ${okSources.length}/${FEEDS.length} sources to ${OUT_FILE}`);
 }
 
 main().catch((err) => {
