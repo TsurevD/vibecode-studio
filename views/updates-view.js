@@ -23,11 +23,13 @@
     const allItems = live.items || [];
     const ruCount = allItems.filter((x) => x.lang === "ru").length;
     const googleCount = allItems.filter((x) => x.scope === "google").length;
+    const chinaCount = allItems.filter((x) => x.scope === "china").length;
     const enCount = allItems.filter((x) => x.lang !== "ru").length;
 
     const filtered = allItems.filter((x) => {
       if (liveFilter === "ru") return x.lang === "ru";
       if (liveFilter === "google") return x.scope === "google";
+      if (liveFilter === "china") return x.scope === "china";
       if (liveFilter === "en") return x.lang !== "ru";
       return true;
     });
@@ -35,8 +37,9 @@
     const filterBtns = [
       { id: "all", label: `Все источники (${allItems.length})` },
       { id: "ru", label: `На русском · Habr / Tproger (${ruCount})` },
+      { id: "china", label: `Китайские ИИ · Qwen / DeepSeek / Kimi (${chinaCount})` },
       { id: "google", label: `Google / DeepMind (${googleCount})` },
-      { id: "en", label: `Мировые лаборатории и медиа (${enCount})` }
+      { id: "en", label: `США и мир (${enCount})` }
     ]
       .map(
         (b) => `<button class="cat-filter-btn ${liveFilter === b.id ? "active" : ""}" type="button" data-live-filter="${b.id}">${esc(b.label)}</button>`
@@ -68,7 +71,7 @@
         <div>
           <strong style="font-size:15px;">Автопарсер GitHub Actions работает каждый вечер (~19:00)</strong>
           <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">
-            Последний сбор: <strong>${esc(formatSyncTime(live.updatedAt))}</strong> · Источников: <strong>${(live.activeSources || []).length}</strong> (OpenAI, Google AI, DeepMind, Hugging Face, Ollama, Claude, TechCrunch, The Verge, Habr, Tproger)
+            Последний сбор: <strong>${esc(formatSyncTime(live.updatedAt))}</strong> · Источников: <strong>${(live.activeSources || []).length}</strong> (Google, OpenAI, Claude, Alibaba Qwen, DeepSeek, Kimi/GLM/MiniMax, xAI Grok, Hugging Face, Ollama, Habr, Tproger, TechCrunch, The Verge)
           </div>
         </div>
         <span class="pill" style="background:var(--success-bg);color:var(--success);">Автообновление активно</span>

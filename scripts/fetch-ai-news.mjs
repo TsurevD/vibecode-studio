@@ -12,16 +12,21 @@ const AI_KEYWORD_RE =
   /(^|\W)(ai|llm|gpt|chatgpt|openai|claude|anthropic|gemini|deepmind|antigravity|deepseek|qwen|kimi|grok|xai|ollama|hugging\s?face|diffusers|webgpu|openrouter|manus|midjourney|flux|sora|veo|imagen|banana|agent|rag|mcp)(\W|$)|нейросет|искусственн\w+ интеллект|ии-|вайбкод|чат-бот|модел\w+ ии/i;
 
 const FEEDS = [
-  { name: "Google AI Blog", url: "https://blog.google/technology/ai/rss/", scope: "google", lang: "en", maxItems: 6 },
-  { name: "Google DeepMind", url: "https://deepmind.google/blog/rss.xml", scope: "google", lang: "en", maxItems: 5 },
-  { name: "OpenAI News", url: "https://openai.com/news/rss.xml", scope: "rivals", lang: "en", maxItems: 6 },
-  { name: "Hugging Face Blog", url: "https://huggingface.co/blog/feed.xml", scope: "rivals", lang: "en", maxItems: 6 },
+  { name: "Google AI Blog", url: "https://blog.google/technology/ai/rss/", scope: "google", lang: "en", maxItems: 5 },
+  { name: "Google DeepMind", url: "https://deepmind.google/blog/rss.xml", scope: "google", lang: "en", maxItems: 4 },
+  { name: "OpenAI News", url: "https://openai.com/news/rss.xml", scope: "rivals", lang: "en", maxItems: 5 },
+  { name: "Hugging Face Blog", url: "https://huggingface.co/blog/feed.xml", scope: "rivals", lang: "en", maxItems: 5 },
   { name: "Ollama Releases", url: "https://github.com/ollama/ollama/releases.atom", scope: "rivals", lang: "en", maxItems: 3 },
-  { name: "Anthropic / Claude", url: "https://news.google.com/rss/search?q=Anthropic+OR+Claude+AI+release+when:7d&hl=en-US&gl=US&ceid=US:en", scope: "rivals", lang: "en", maxItems: 5 },
-  { name: "TechCrunch AI", url: "https://techcrunch.com/category/artificial-intelligence/feed/", scope: "rivals", lang: "en", maxItems: 5 },
-  { name: "The Verge AI", url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", scope: "rivals", lang: "en", maxItems: 5 },
-  { name: "Habr AI (RU)", url: "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/?fl=ru", scope: "rivals", lang: "ru", maxItems: 6 },
-  { name: "Tproger (RU)", url: "https://tproger.ru/feed/", scope: "rivals", lang: "ru", filterAi: true, maxItems: 6 }
+  { name: "Anthropic / Claude", url: "https://news.google.com/rss/search?q=Anthropic+OR+Claude+AI+release+when:7d&hl=en-US&gl=US&ceid=US:en", scope: "rivals", lang: "en", maxItems: 4 },
+  { name: "Alibaba Qwen Blog", url: "https://qwenlm.github.io/blog/index.xml", scope: "china", lang: "en", maxItems: 4 },
+  { name: "Alibaba Qwen News", url: "https://news.google.com/rss/search?q=Alibaba+Qwen+AI+when:14d&hl=en-US&gl=US&ceid=US:en", scope: "china", lang: "en", maxItems: 4 },
+  { name: "DeepSeek", url: "https://news.google.com/rss/search?q=DeepSeek+AI+model+OR+release+when:14d&hl=en-US&gl=US&ceid=US:en", scope: "china", lang: "en", maxItems: 5 },
+  { name: "Kimi / GLM / MiniMax", url: "https://news.google.com/rss/search?q=(Moonshot+Kimi)+OR+(Zhipu+GLM)+OR+(MiniMax+AI)+OR+(ByteDance+Seed)+when:14d&hl=en-US&gl=US&ceid=US:en", scope: "china", lang: "en", maxItems: 5 },
+  { name: "xAI / Grok", url: "https://news.google.com/rss/search?q=xAI+Grok+AI+when:14d&hl=en-US&gl=US&ceid=US:en", scope: "rivals", lang: "en", maxItems: 4 },
+  { name: "TechCrunch AI", url: "https://techcrunch.com/category/artificial-intelligence/feed/", scope: "rivals", lang: "en", maxItems: 4 },
+  { name: "The Verge AI", url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", scope: "rivals", lang: "en", maxItems: 4 },
+  { name: "Habr AI (RU)", url: "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/?fl=ru", scope: "rivals", lang: "ru", maxItems: 5 },
+  { name: "Tproger (RU)", url: "https://tproger.ru/feed/", scope: "rivals", lang: "ru", filterAi: true, maxItems: 5 }
 ];
 
 function decodeEntities(str) {
@@ -89,9 +94,13 @@ function parseFeedXml(xml, feed) {
     const isoDate = validDate.toISOString().slice(0, 10);
 
     const textForScope = `${feed.name} ${title}`.toLowerCase();
+    const isChina =
+      feed.scope === "china" || /\b(qwen|alibaba|deepseek|kimi|moonshot|zhipu|glm|minimax|bytedance|doubao|baidu|ernie|hunyuan)\b/i.test(textForScope);
     const scope =
       feed.scope === "google" || /\b(google|gemini|deepmind|antigravity|vertex|nano banana|stitch|gemma)\b/i.test(textForScope)
         ? "google"
+        : isChina
+        ? "china"
         : "rivals";
 
     items.push({
@@ -155,7 +164,7 @@ async function main() {
     });
   }
 
-  const finalItems = deduped.slice(0, 36);
+  const finalItems = deduped.slice(0, 48);
   const nowIso = new Date().toISOString();
   const payload = {
     updatedAt: nowIso,

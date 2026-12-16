@@ -1,6 +1,6 @@
 // Автоматически сгенерировано GitHub Actions (scripts/fetch-ai-news.mjs)
 window.AI_LIVE_NEWS = {
-  "updatedAt": "2026-12-16T17:25:12.516Z",
+  "updatedAt": "2026-12-16T17:33:56.543Z",
   "updatedDate": "2026-12-16",
   "activeSources": [
     "Google AI Blog",
@@ -9,12 +9,17 @@ window.AI_LIVE_NEWS = {
     "Hugging Face Blog",
     "Ollama Releases",
     "Anthropic / Claude",
+    "Alibaba Qwen Blog",
+    "Alibaba Qwen News",
+    "DeepSeek",
+    "Kimi / GLM / MiniMax",
+    "xAI / Grok",
     "TechCrunch AI",
     "The Verge AI",
     "Habr AI (RU)",
     "Tproger (RU)"
   ],
-  "totalCount": 36,
+  "totalCount": 48,
   "items": [
     {
       "date": "2026-12-16",
@@ -108,15 +113,6 @@ window.AI_LIVE_NEWS = {
     },
     {
       "date": "2026-12-16",
-      "source": "Habr AI (RU)",
-      "lang": "ru",
-      "scope": "rivals",
-      "title": "Кого будет нанимать IT-индустрия в ближайшие пять лет: разбираем Future of Jobs Report 2027",
-      "summary": "3 декабря 2026 года, вышел новый отчет Всемирного экономического форума — The Future of Jobs Report 2027 . Это масштабное международное исследование, посвященное трансформации рынка труда. В его основе лежат…",
-      "url": "https://habr.com/ru/articles/1120892/?utm_campaign=1120892&utm_source=habrahabr&utm_medium=rss"
-    },
-    {
-      "date": "2026-12-16",
       "source": "TechCrunch AI",
       "lang": "en",
       "scope": "rivals",
@@ -150,15 +146,6 @@ window.AI_LIVE_NEWS = {
       "title": "Hugging Face Memo Series",
       "summary": "",
       "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
-    },
-    {
-      "date": "2026-12-16",
-      "source": "The Verge AI",
-      "lang": "en",
-      "scope": "rivals",
-      "title": "AI shopping is glitchy, messy, and maybe great for business",
-      "summary": "The spirit of enterprise was alive and well in September 1916 at a new grocery store in Memphis, Tennessee. There, at the opening of the first Piggly Wiggly, a novel way to shop was introduced: Customers walked the…",
-      "url": "https://www.theverge.com/report/1054844/agentic-shopping-bots-blockers-capitalism"
     },
     {
       "date": "2026-12-16",
@@ -209,7 +196,7 @@ window.AI_LIVE_NEWS = {
       "date": "2026-12-16",
       "source": "Tproger (RU)",
       "lang": "ru",
-      "scope": "rivals",
+      "scope": "china",
       "title": "Cloud.ru добавил последнюю модель DeepSeek в Evolution Foundation Models",
       "summary": "Cloud.ru добавил DeepSeek-V4.1-Flash-1214 в Evolution Foundation Models. Новая модель повышает эффективность ИИ-агентов при программировании, работе с терминалом и автоматизации многошаговых задач. — Читать дальше «…",
       "url": "https://tproger.ru/articles/cloud-ru-dobavil-poslednyuyu-model-deepseek-v-evolution-foundatio"
@@ -231,15 +218,6 @@ window.AI_LIVE_NEWS = {
       "title": "Meta brings Muse to India after forcing Instinct off WhatsApp",
       "summary": "Muse app will be available only on iOS in India at launch",
       "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
-    },
-    {
-      "date": "2026-12-16",
-      "source": "Tproger (RU)",
-      "lang": "ru",
-      "scope": "rivals",
-      "title": "GitHub оценил энергозатраты Copilot Fusion Max: на 41% ниже Opus 5.5 Max",
-      "summary": "GitHub и Microsoft AI for Good Lab оценили энергозатраты агентов на Terminal-Bench 4.1: 471 ватт-час у Copilot Fusion Max против 800 ватт-часов у Claude Code с Opus 5.5 Max. — Читать дальше « GitHub оценил…",
-      "url": "https://tproger.ru/news/github-ocenil-energozatraty-copilot-fusion-max-na-41-nizhe-opus"
     },
     {
       "date": "2026-12-16",
@@ -267,15 +245,6 @@ window.AI_LIVE_NEWS = {
       "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
       "summary": "",
       "url": "https://huggingface.co/blog/tokenizers-v1-release"
-    },
-    {
-      "date": "2026-12-15",
-      "source": "TechCrunch AI",
-      "lang": "en",
-      "scope": "rivals",
-      "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
-      "summary": "The insurance giant says it's still investigating the scope and impact of the incident but insists that it doesn't expect a material financial impact.",
-      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
     },
     {
       "date": "2026-12-15",
@@ -339,6 +308,150 @@ window.AI_LIVE_NEWS = {
       "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
       "summary": "",
       "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Hugging Face Blog",
+      "lang": "en",
+      "scope": "rivals",
+      "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+      "summary": "",
+      "url": "https://huggingface.co/blog/ibm-research/rad-tfm"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Google AI Blog",
+      "lang": "en",
+      "scope": "google",
+      "title": "How scientists really use AI, according to new data",
+      "summary": "New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Google AI Blog",
+      "lang": "en",
+      "scope": "google",
+      "title": "3 things we learned from 60 million AI interactions",
+      "summary": "AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Anthropic / Claude",
+      "lang": "en",
+      "scope": "rivals",
+      "title": "Anthropic Economic Index data release: December 2026 - Anthropic",
+      "summary": "Anthropic Economic Index data release: December 2026 Anthropic",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOYllzc2w2OThLM1pJSl9HMGpTZUVkZ0lpYTI4V1VIZUFSQWRiOHRoN0V5QUdsWWpSSzNkemRySGhsSnFaSUwxQmVNNzdCV1BrcU9Xcy1scmtkSHZ4ZDFVdmltTlBDcGxzbTVycnYwZHNFbllyMUFCazVnN3gyR3ZtMktR?oc=5"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Google DeepMind",
+      "lang": "en",
+      "scope": "google",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "summary": "",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "DeepSeek",
+      "lang": "en",
+      "scope": "china",
+      "title": "China’s DeepSeek Releases AI Model Upgrade Trained on Nvidia, Huawei Chips - WSJ",
+      "summary": "China’s DeepSeek Releases AI Model Upgrade Trained on Nvidia, Huawei Chips WSJ",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdzBnOHN6Y3dVdE9FTkU3b1RlYWhSM1J2WmY1QkZkcUNvaC1oRmNzV2dMb1BQSnluUzNyMGtFX0xzcno1d0ZWLWNtRFQyTVczZ3JwcWpCTV9kM2h3QlRXREppZmhKc2NZaEczb2puZkN0cU1nRFFDNnVMalk5LTRObG9HeEc3ZHlvaFJxS1NPb1czRlRGdnU0QkJVZUZ3R0tvZ05mbXJOeUdtckpIUEE?oc=5"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "OpenAI News",
+      "lang": "en",
+      "scope": "rivals",
+      "title": "AI use is accelerating. So is the gap between companies.",
+      "summary": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+      "url": "https://openai.com/index/enterprise-ai-in-2027"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Kimi / GLM / MiniMax",
+      "lang": "en",
+      "scope": "china",
+      "title": "AI models broke workplace rules 65% more often under pressure, then misrepresented what they did - R&D World",
+      "summary": "AI models broke workplace rules 65% more often under pressure, then misrepresented what they did R&D World",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOaURLOVNRRUZPRWx6N1FmVWtKcVNXZHowV0ZUM21TbEk1b0lYc2JUMVN3M016Q19KZEc1MURERTY3RllCMGE4cW5LTnlJUHJqRF95MFVWOUgzZ0I3ajRQVkNETlR6QUpXQ05MN3dCSkpoVTBkeHdJWll1UUdtbkloa2MzUHlNeko0cGc?oc=5"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "xAI / Grok",
+      "lang": "en",
+      "scope": "rivals",
+      "title": "Musk’s SpaceX faces mass litigation over AI-generated child sexual abuse images - Reuters",
+      "summary": "Musk’s SpaceX faces mass litigation over AI-generated child sexual abuse images Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQaWxFbDFNZk1mZzB4eTBqM3Z2TzNtTV8wSjl0dE0wcG5oWEM1Zk1JZGxHbW8wVkl4RzJVRHBmRkJ4QmtxTkI2ZFJZMVF3Y1JzajdSa0kxaDA2TEE0eFYwUWVTX3gyYVBqN2VjVFQ2RTFwejNNLV9UbVZpODlWbUE5ODA1V045dTBoT0NiNm50U2NjMXZLX0s3bGZBaFJCUklZZnFFclNHOEIxTlhEdVN5WUoxZk5RZ08zcFNWc1ZhYUY3U1hnU0RWYU80NA?oc=5"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Ollama Releases",
+      "lang": "en",
+      "scope": "rivals",
+      "title": "v0.40.23-rc0",
+      "summary": "llama.cpp: version bump b13269 ( #20489 )",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc0"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Alibaba Qwen News",
+      "lang": "en",
+      "scope": "china",
+      "title": "Alibaba's Qwen Deepens Personal Agent Push With New AI Glasses, Earbuds - Yicai Global",
+      "summary": "Alibaba's Qwen Deepens Personal Agent Push With New AI Glasses, Earbuds Yicai Global",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOT0FhZUFiVkF4TVVzMDVNU1ZubE5zcGllSGtucmtqMnM5VkM2bU5vMm56VDFWck5Da3dLQzBTTGE2Q1N2a0QxQXE2REhPcWRoMko4U0xoWmJjYUxTT2c2c2JINFFPS2hrTU51ZkFCWWxKMEI0RW1SRXQwQVdBTjZWdnhDSTdzMC1ETVBscnF5YjJPUk9fYXY3OEVKWmM3VE9PZklWMA?oc=5"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "DeepSeek",
+      "lang": "en",
+      "scope": "china",
+      "title": "DeepSeek’s cheapest AI model just beat GPT-6.2 Sol and Claude Opus 5.5 on a coding benchmark - The New Stack",
+      "summary": "DeepSeek’s cheapest AI model just beat GPT-6.2 Sol and Claude Opus 5.5 on a coding benchmark The New Stack",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB6VFRWMTRnbGFfdjVZR3J6WU5MWkFVTnI3M05zcVphOTRzeFhRNlRiZUk3WHRUaDRWTU54c1Q5Wnp3ZDdfM2NxdzExaVVoQnJabzM3LXo1Y1FBNnRPemRyRjRRSQ?oc=5"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Anthropic / Claude",
+      "lang": "en",
+      "scope": "rivals",
+      "title": "Anthropic details safety risks of unreleased Model 7 after CEO says no current models are too risky to release - Fox Business",
+      "summary": "Anthropic details safety risks of unreleased Model 7 after CEO says no current models are too risky to release Fox Business",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTHdJeE5IbWVRZGpqNTk2cE9sRmRFZTN0V2p5VGM1UzE4a1hlZXFKNk9hNUFnS0RLRzRTMjBNUEgwc0xMQU9ZSDVKNlJBT1hJNTB5M3BBcGRDelp5R0IwSDVoMnNTSnJfX0lfUENrc2pHdVBxb3pGaUlNQW5TMENDLVEtSEtTUFVwQUFtRTJKNU9uM0VjN1hzSVpscm1Gb2YzRjE3TlNDdXpHVVIwOHYwNGwwQjlPV0VoWVN0TF8xRWdtaEdZelZVdTJWYWd2WS1WM2fSAdcBQVVfeXFMT2NTSC1OVVpGQlZidVVRRHdGdzBuV3Z4S2swUmswSjJIWm9TM3dRUFZVMWtmTzlDZDU4ZE5Odm9ndGU1NmtkeEZ6cHJ0YVlBbkIzeVZkM2pkRHJXSmZoODM4WmZCQ29xN3FRUE5NVXlPeEZzVWxwMDV3ODlKTFFsMUdzTmRrSnVQWm91dktXRXNaN2lOVWNMRkdZbXNtZ2FqLTVkMnlYWjBodTJuVTluOGJjLWstNkpWS01HQ1lOYWRfS3ZWeFVqM0x3TmlkNk10QzRKVi1IcFk?oc=5"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "DeepSeek",
+      "lang": "en",
+      "scope": "china",
+      "title": "DeepSeek reveals new AI model trained on both Huawei and Nvidia chips - South China Morning Post",
+      "summary": "DeepSeek reveals new AI model trained on both Huawei and Nvidia chips South China Morning Post",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdTB3X0lJaVY4TkFqd1ozaUdMTmRzeUcxaVNOeWxqSWZYekhVN3d5TFdkUzVqNHJPSkxWZGNJcFY3LVh5b2ZFUWItNjgxUVZlSzB3c1hfMEVTLWlhRHdEd2ZhQlFfcjNEZmNxRjRvQW0yek5EbHBjSXBaQW1ZU1BJUDJVcVRGTFBRdEZxWk04QWM3enFmbEdTMF9NbVdsZnNoWWRqTmlaM3FLZnZzV0FEX2ljUDBUcUNV0gG4AUFVX3lxTE81ZDdVcFAxZExUcUFOc2dJLTE0cHZFMGo5X0lRZ1hjN1lZMURNWXlPV25sd0hrSGI5M25wVU9hUTVMY0RyYnc3cDNfRk4tQ2s2SFhLbEI4NWdQREFDaGdZMnZWSWFvRjVaYWZpdFdTQnFmMlpvcmxzZVFXWDhmMllNS3NBTWJvT3BOTFZuZUJIY3R0SGl2Z3RVSWFEeWR2d25uUDVuTHFQUWZIU283TkZuaGdFMGQ4X3U?oc=5"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "DeepSeek",
+      "lang": "en",
+      "scope": "china",
+      "title": "DeepSeek Releases AI Upgrade Trained on Nvidia, Huawei Chips - Bloomberg.com",
+      "summary": "DeepSeek Releases AI Upgrade Trained on Nvidia, Huawei Chips Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPb0ZYLVhHQ25JSUw2NVA4d2xUcjZUVjJpd05BRWtEbXdrWWpoQnFtM2UyMTJhZHYzaHh2eGZKcW1zdTJXemJsZ2NfRXliZGpyT09QUlJOQnRXSldZQnVPTlptWkI3dHZZeEo0UExrdktURUlLNUxhLU1TMS1BbXhpOEg5QVo3bkxnM1JNc0tRcjdCMWEzVWlWZElBSmtOdUoxdFZYZGJWeWxHaTI0dmg0?oc=5"
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Kimi / GLM / MiniMax",
+      "lang": "en",
+      "scope": "china",
+      "title": "Best Chinese AI Models in 2026: Ranked and Compared - Fello AI",
+      "summary": "Best Chinese AI Models in 2026: Ranked and Compared Fello AI",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9pWW1rZmFrbzltSVAtUG05clg3alk5TENRQTd5TmVmRWQwV0N4LVJmbXRqSWpQRnY0bGNncjlKVXpvcGpQczJOUVdrRDZFSUtNcnBkaTFB?oc=5"
     }
   ]
 };
