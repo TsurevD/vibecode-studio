@@ -1,6 +1,6 @@
 // Автоматически сгенерировано GitHub Actions (scripts/fetch-ai-news.mjs)
 window.AI_LIVE_NEWS = {
-  "updatedAt": "2026-12-16T17:23:51.577Z",
+  "updatedAt": "2026-12-16T17:25:12.516Z",
   "updatedDate": "2026-12-16",
   "activeSources": [
     "Google AI Blog",
