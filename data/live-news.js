@@ -1,7 +1,7 @@
 // Автоматически сгенерировано и переведено на русский GitHub Actions (scripts/fetch-ai-news.mjs)
 window.AI_LIVE_NEWS = {
-  "updatedAt": "2026-12-20T20:33:59.800Z",
-  "updatedDate": "2026-12-20",
+  "updatedAt": "2026-12-21T19:46:03.064Z",
+  "updatedDate": "2026-12-21",
   "activeSources": [
     "Google AI Blog",
     "Google DeepMind",
@@ -19,8 +19,37 @@ window.AI_LIVE_NEWS = {
     "Habr AI (RU)",
     "Tproger (RU)"
   ],
-  "totalCount": 24,
+  "totalCount": 25,
   "items": [
+    {
+      "id": "news-2026-12-21-claude-56",
+      "date": "2026-12-21",
+      "source": "Anthropic / Claude",
+      "origLang": "en",
+      "scope": "rivals",
+      "title": "Anthropic выпустила Claude Opus 5.6 и Sonnet 5.6 — цены API прежние ($4/$20 и $2/$10), встроенный thinking и новые ограничения",
+      "summary": "21 декабря 2026 года Anthropic официально представила модели Claude Opus 5.6 (claude-opus-5-6) и Claude Sonnet 5.6 (claude-sonnet-5-6). Обе доступны в подписках, по API и в облаках AWS, Google Cloud и Microsoft Foundry.",
+      "coverImage": "",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "21 декабря 2026 года Anthropic официально выпустила Claude Opus 5.6 (claude-opus-5-6) и Claude Sonnet 5.6 (claude-sonnet-5-6). Обе модели получили заметное усиление в программировании, научных исследованиях, 3D-проектировании и робототехнике; в системной карте старшая Opus 5.6 сопоставляется с GPT-6.3 Astra."
+        },
+        {
+          "type": "p",
+          "text": "Цены API сохранены на уровне 5.5: Claude Opus 5.6 стоит $4 вход / $20 выход за 1 млн токенов (быстрый режим Fast до 2.5× быстрее — $8 / $40), Claude Sonnet 5.6 — $2 вход / $10 выход за 1 млн токенов."
+        },
+        {
+          "type": "p",
+          "text": "Sonnet 5.6 стал моделью по умолчанию даже на бесплатном тарифе Claude Free. Встроенный режим рассуждений (thinking) теперь постоянно включён по умолчанию в обеих моделях."
+        },
+        {
+          "type": "p",
+          "text": "Из-за возросшей мощности Anthropic ввела дополнительные ограничения безопасности: моделям запрещено помогать в разработке и обучении других нейросетей."
+        }
+      ],
+      "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+    },
     {
       "id": "news-2026-12-20-1",
       "date": "2026-12-20",
